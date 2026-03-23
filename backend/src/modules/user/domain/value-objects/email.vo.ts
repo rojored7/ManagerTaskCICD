@@ -1,32 +1,40 @@
-import { ValueObject } from '@/common/domain/value-object';
-import { Result } from '@/common/core/result';
+import { Result } from '../../../common/core/result';
 
-interface EmailProps {
-  value: string;
-}
+export class Email {
+  private readonly _value: string;
 
-export class Email extends ValueObject<EmailProps> {
-  private static readonly EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  get value(): string {
-    return this.props.value;
+  private constructor(value: string) {
+    this._value = value;
+    Object.freeze(this);
   }
 
-  private constructor(props: EmailProps) {
-    super(props);
+  get value(): string {
+    return this._value;
   }
 
   public static create(email: string): Result<Email> {
     if (!email || email.trim().length === 0) {
-      return Result.fail<Email>('Email cannot be empty');
+      return Result.fail<Email>('Email address cannot be empty');
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
-
-    if (!this.EMAIL_REGEX.test(normalizedEmail)) {
+    if (!this.isValidEmail(email)) {
       return Result.fail<Email>('Invalid email format');
     }
 
-    return Result.ok<Email>(new Email({ value: normalizedEmail }));
+    return Result.ok<Email>(new Email(email.toLowerCase().trim()));
+  }
+
+  private static isValidEmail(email: string): boolean {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
+  public equals(email: Email): boolean {
+    if (!email) return false;
+    return this._value === email.value;
+  }
+
+  public toString(): string {
+    return this._value;
   }
 }

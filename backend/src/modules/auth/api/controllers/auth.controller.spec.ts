@@ -1,199 +1,162 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthController } from './auth.controller';
 import { AuthService } from '../../application/services/auth.service';
-import { JwtAuthGuard } from '../guards/jwt-auth.guard';
-import { LoginDto, RegisterDto } from '../dto';
-import { UnauthorizedException, BadRequestException } from '@nestjs/common';
+import { Result } from '../../../common/core/result';
+import { BadRequestException, UnauthorizedException } from '@nestjs/common';
 
 describe('AuthController', () => {
   let controller: AuthController;
-  let authService: AuthService;
-
-  const mockAuthService = {
-    login: jest.fn(),
-    register: jest.fn(),
-    refreshToken: jest.fn(),
-    logout: jest.fn(),
-    getCurrentUser: jest.fn(),
-  };
-
-  const mockUser = {
-    id: 'test-user-id',
-    email: 'test@example.com',
-    firstName: 'John',
-    lastName: 'Doe',
-    isEmailVerified: true,
-  };
+  let authService: jest.Mocked<AuthService>;
 
   beforeEach(async () => {
+    const mockAuthService = {
+      register: jest.fn(),
+      login: jest.fn(),
+      logout: jest.fn(),
+    };
+
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AuthController],
       providers: [
-        {
-          provide: AuthService,
-          useValue: mockAuthService,
-        },
+        { provide: AuthService, useValue: mockAuthService },
       ],
-    })
-      .overrideGuard(JwtAuthGuard)
-      .useValue({ canActivate: jest.fn(() => true) })
-      .compile();
+    }).compile();
 
     controller = module.get<AuthController>(AuthController);
-    authService = module.get<AuthService>(AuthService);
-
-    jest.clearAllMocks();
+    authService = module.get(AuthService) as jest.Mocked<AuthService>;
   });
 
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
-  });
-
-  describe('login', () => {
-    it('should return auth tokens on successful login', async () => {
-      const loginDto: LoginDto = {
+  describe('POST /api/auth/register', () => {
+    it('debe retornar 201 Created en registro exitoso', async () => {
+      const dto = {
         email: 'test@example.com',
-        password: 'ValidP@ss8',
-        rememberMe: false,
+        password: 'Test1234',
+        name: 'Test User',
       };
 
-      const expectedResponse = {
-        accessToken: 'test-access-token',
-        refreshToken: 'test-refresh-token',
-        user: mockUser,
+      const mockUser = {
+        id: 'user-123',
+        email: { value: 'test@example.com' },
+        name: 'Test User',
+        isEmailVerified: false,
       };
 
-      mockAuthService.login.mockResolvedValue(expectedResponse);
+      authService.register.mockResolvedValue(Result.ok(mockUser as any));
 
-      const result = await controller.login(loginDto);
+      const result = await controller.register(dto);
 
-      expect(result).toEqual(expectedResponse);
-      expect(mockAuthService.login).toHaveBeenCalledWith(loginDto);
+      expect(result).toBeDefined();
+      expect(result.id).toBe('user-123');
+      expect(result.email).toBe('test@example.com');
+      expect(authService.register).toHaveBeenCalledWith(dto);
     });
 
-    it('should throw UnauthorizedException for invalid credentials', async () => {
-      const loginDto: LoginDto = {
+    it('debe retornar 400 Bad Request en error de validación', async () => {
+      const dto = {
         email: 'test@example.com',
-        password: 'WrongPassword',
-        rememberMe: false,
+        password: 'Test1234',
+        name: 'Test',
       };
 
-      mockAuthService.login.mockRejectedValue(
-        new UnauthorizedException('Invalid credentials')
-      );
+      authService.register.mockResolvedValue(Result.fail('Invalid email format'));
 
-      await expect(controller.login(loginDto)).rejects.toThrow(
-        UnauthorizedException
-      );
+      await expect(controller.register(dto)).rejects.toThrow(BadRequestException);
+    });
+
+    it('debe lanzar BadRequestException cuando email ya existe', async () => {
+      const dto = {
+        email: 'existing@example.com',
+        password: 'Test1234',
+        name: 'Test User',
+      };
+
+      authService.register.mockResolvedValue(Result.fail('Email already exists'));
+
+      await expect(controller.register(dto)).rejects.toThrow(BadRequestException);
+      await expect(controller.register(dto)).rejects.toThrow('Email already exists');
     });
   });
 
-  describe('register', () => {
-    it('should register a new user successfully', async () => {
-      const registerDto: RegisterDto = {
-        email: 'newuser@example.com',
-        password: 'ValidP@ss8',
-        firstName: 'Jane',
-        lastName: 'Doe',
+  describe('POST /api/auth/login', () => {
+    it('debe retornar tokens en login exitoso', async () => {
+      const dto = {
+        email: 'test@example.com',
+        password: 'Test1234',
       };
 
-      const expectedResponse = {
-        message: 'Registration successful. Please check your email to verify your account.',
+      const mockResponse = {
+        accessToken: 'access-token',
+        refreshToken: 'refresh-token',
         user: {
-          id: 'new-user-id',
-          email: registerDto.email,
-          firstName: registerDto.firstName,
-          lastName: registerDto.lastName,
+          id: 'user-123',
+          email: 'test@example.com',
+          name: 'Test User',
+          isVerified: true
         },
       };
 
-      mockAuthService.register.mockResolvedValue(expectedResponse);
+      authService.login.mockResolvedValue(Result.ok(mockResponse));
 
-      const result = await controller.register(registerDto);
+      const result = await controller.login(dto);
 
-      expect(result).toEqual(expectedResponse);
-      expect(mockAuthService.register).toHaveBeenCalledWith(registerDto);
+      expect(result.accessToken).toBe('access-token');
+      expect(result.refreshToken).toBe('refresh-token');
+      expect(result.user.id).toBe('user-123');
     });
 
-    it('should throw BadRequestException for duplicate email', async () => {
-      const registerDto: RegisterDto = {
-        email: 'existing@example.com',
-        password: 'ValidP@ss8',
-        firstName: 'Jane',
-        lastName: 'Doe',
+    it('debe retornar 401 Unauthorized con credenciales incorrectas', async () => {
+      const dto = {
+        email: 'test@example.com',
+        password: 'wrong',
       };
 
-      mockAuthService.register.mockRejectedValue(
-        new BadRequestException('Email already exists')
-      );
+      authService.login.mockResolvedValue(Result.fail('Invalid credentials'));
 
-      await expect(controller.register(registerDto)).rejects.toThrow(
-        BadRequestException
-      );
+      await expect(controller.login(dto)).rejects.toThrow(UnauthorizedException);
     });
-  });
 
-  describe('refresh', () => {
-    it('should refresh access token successfully', async () => {
-      const refreshToken = 'valid-refresh-token';
-      const expectedResponse = {
-        accessToken: 'new-access-token',
-        refreshToken: 'new-refresh-token',
+    it('debe lanzar UnauthorizedException cuando usuario no existe', async () => {
+      const dto = {
+        email: 'nonexistent@example.com',
+        password: 'Test1234',
       };
 
-      mockAuthService.refreshToken.mockResolvedValue(expectedResponse);
+      authService.login.mockResolvedValue(Result.fail('User not found'));
 
-      const result = await controller.refresh({ refreshToken });
-
-      expect(result).toEqual(expectedResponse);
-      expect(mockAuthService.refreshToken).toHaveBeenCalledWith(refreshToken);
-    });
-
-    it('should throw UnauthorizedException for invalid refresh token', async () => {
-      const refreshToken = 'invalid-refresh-token';
-
-      mockAuthService.refreshToken.mockRejectedValue(
-        new UnauthorizedException('Invalid refresh token')
-      );
-
-      await expect(controller.refresh({ refreshToken })).rejects.toThrow(
-        UnauthorizedException
-      );
+      await expect(controller.login(dto)).rejects.toThrow(UnauthorizedException);
+      await expect(controller.login(dto)).rejects.toThrow('User not found');
     });
   });
 
-  describe('logout', () => {
-    it('should logout user successfully', async () => {
-      const req = { user: { id: 'test-user-id' } };
+  describe('POST /api/auth/logout', () => {
+    it('debe revocar token correctamente', async () => {
+      const req = { headers: { authorization: 'Bearer valid-token' } };
 
-      await controller.logout(req);
+      authService.logout.mockResolvedValue();
 
-      expect(mockAuthService.logout).toHaveBeenCalledWith('test-user-id');
-    });
-  });
+      await controller.logout(req as any);
 
-  describe('getProfile', () => {
-    it('should return current user profile', async () => {
-      const req = { user: { id: 'test-user-id' } };
-
-      mockAuthService.getCurrentUser.mockResolvedValue(mockUser);
-
-      const result = await controller.getProfile(req);
-
-      expect(result).toEqual(mockUser);
-      expect(mockAuthService.getCurrentUser).toHaveBeenCalledWith('test-user-id');
+      expect(authService.logout).toHaveBeenCalledWith('valid-token');
     });
 
-    it('should throw UnauthorizedException for invalid user', async () => {
-      const req = { user: { id: 'invalid-user-id' } };
+    it('debe manejar logout sin token', async () => {
+      const req = { headers: {} };
 
-      mockAuthService.getCurrentUser.mockRejectedValue(
-        new UnauthorizedException('User not found')
-      );
+      authService.logout.mockResolvedValue();
 
-      await expect(controller.getProfile(req)).rejects.toThrow(
-        UnauthorizedException
-      );
+      await controller.logout(req as any);
+
+      expect(authService.logout).not.toHaveBeenCalled();
+    });
+
+    it('debe manejar logout con header Authorization malformado', async () => {
+      const req = { headers: { authorization: 'invalid-format' } };
+
+      authService.logout.mockResolvedValue();
+
+      await controller.logout(req as any);
+
+      expect(authService.logout).toHaveBeenCalledWith('invalid-format');
     });
   });
 });
