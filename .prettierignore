@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+coverage/
+
+# Environment files
+.env
+.env.*
+
+# Docker volumes
+data/
+
+# Generated files
+*.generated.*
+*.gen.ts
+*.gen.js
+
+# Documentation
+*.md
+!README.md
+!CONTRIBUTING.md
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Infrastructure
+infra/scripts/*.sh

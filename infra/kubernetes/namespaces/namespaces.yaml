@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: taskmanager-staging
+  labels:
+    name: taskmanager-staging
+    environment: staging
+    app: taskmanager
+  annotations:
+    description: "Task Manager staging environment"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: taskmanager-production
+  labels:
+    name: taskmanager-production
+    environment: production
+    app: taskmanager
+  annotations:
+    description: "Task Manager production environment"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: taskmanager-monitoring
+  labels:
+    name: taskmanager-monitoring
+    environment: all
+    app: taskmanager
+  annotations:
+    description: "Monitoring and observability for Task Manager"

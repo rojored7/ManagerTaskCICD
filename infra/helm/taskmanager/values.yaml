@@ -1,0 +1,306 @@
+# Default values for Task Manager Helm Chart
+global:
+  environment: staging
+  domain: staging.taskmanager.com
+  imageRegistry: ""
+  imagePullSecrets: []
+  storageClass: fast-ssd
+
+# Backend API Service
+backend:
+  enabled: true
+  replicaCount: 3
+  image:
+    repository: taskmanager/backend
+    tag: latest
+    pullPolicy: Always
+
+  service:
+    type: ClusterIP
+    port: 8011
+    targetPort: 8011
+    annotations: {}
+
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+
+  env:
+    NODE_ENV: production
+    PORT: "8011"
+    LOG_LEVEL: info
+    JWT_ACCESS_EXPIRATION: 15m
+    JWT_REFRESH_EXPIRATION: 7d
+    CORS_ORIGIN: https://staging.taskmanager.com
+    RATE_LIMIT_WINDOW: 15m
+    RATE_LIMIT_MAX: "100"
+
+  secrets:
+    database:
+      existingSecret: database-secret
+    jwt:
+      existingSecret: jwt-secret
+    email:
+      existingSecret: email-secret
+
+  health:
+    liveness:
+      path: /api/health/liveness
+      initialDelaySeconds: 30
+      periodSeconds: 10
+    readiness:
+      path: /api/health/readiness
+      initialDelaySeconds: 10
+      periodSeconds: 5
+    startup:
+      path: /api/health/startup
+      failureThreshold: 30
+
+# Frontend Web Application
+frontend:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: taskmanager/frontend
+    tag: latest
+    pullPolicy: Always
+
+  service:
+    type: ClusterIP
+    port: 3011
+    targetPort: 3011
+    annotations: {}
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 8
+    targetCPUUtilizationPercentage: 60
+    targetMemoryUtilizationPercentage: 75
+
+  env:
+    NODE_ENV: production
+    PORT: "3011"
+    VITE_APP_NAME: "Task Manager"
+    VITE_APP_VERSION: "1.0.0"
+    VITE_ENABLE_ANALYTICS: "true"
+
+  config:
+    apiUrl: http://backend-service:8011/api
+    wsUrl: ws://backend-service:8011
+
+# PostgreSQL Database
+postgresql:
+  enabled: true
+  auth:
+    database: taskmanager_dev
+    username: taskmanager_user
+    existingSecret: database-secret
+    secretKeys:
+      adminPasswordKey: postgres-password
+      userPasswordKey: password
+
+  primary:
+    persistence:
+      enabled: true
+      size: 10Gi
+      storageClass: fast-ssd
+
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: 2000m
+        memory: 2Gi
+
+    configuration: |
+      shared_buffers = 256MB
+      effective_cache_size = 1GB
+      maintenance_work_mem = 64MB
+      work_mem = 4MB
+      max_connections = 200
+      random_page_cost = 1.1
+      effective_io_concurrency = 200
+      wal_buffers = 16MB
+      checkpoint_completion_target = 0.9
+      max_wal_size = 2GB
+      min_wal_size = 1GB
+
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+
+# Redis Cache
+redis:
+  enabled: true
+  architecture: standalone
+  auth:
+    enabled: true
+    existingSecret: redis-secret
+    existingSecretPasswordKey: password
+
+  master:
+    persistence:
+      enabled: true
+      size: 1Gi
+      storageClass: fast-ssd
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+    configuration: |
+      maxmemory 512mb
+      maxmemory-policy allkeys-lru
+      timeout 300
+      tcp-keepalive 60
+
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+
+# Ingress Configuration
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+
+  hosts:
+    - host: staging.taskmanager.com
+      paths:
+        - path: /
+          pathType: Prefix
+          service: frontend
+    - host: api.staging.taskmanager.com
+      paths:
+        - path: /
+          pathType: Prefix
+          service: backend
+
+  tls:
+    - secretName: taskmanager-tls
+      hosts:
+        - staging.taskmanager.com
+        - api.staging.taskmanager.com
+
+# Monitoring
+monitoring:
+  enabled: true
+  prometheus:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      interval: 30s
+
+  grafana:
+    enabled: false
+    dashboards:
+      enabled: true
+
+  alerts:
+    enabled: true
+    rules:
+      - highErrorRate:
+          threshold: 0.05
+          duration: 5m
+      - highResponseTime:
+          threshold: 500ms
+          duration: 5m
+      - highMemoryUsage:
+          threshold: 0.9
+          duration: 5m
+
+# Security
+security:
+  networkPolicies:
+    enabled: true
+
+  podSecurityPolicy:
+    enabled: false
+
+  rbac:
+    create: true
+
+  serviceAccount:
+    create: true
+    annotations: {}
+
+# Backup Configuration
+backup:
+  enabled: false
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  retention: 30  # Days
+  storage:
+    type: s3
+    bucket: taskmanager-backups
+    region: us-east-1
+
+# Resource Quotas
+resourceQuota:
+  enabled: true
+  limits:
+    cpu: "20"
+    memory: "20Gi"
+    persistentvolumeclaims: "10"
+    pods: "50"
+
+# Node Affinity
+nodeSelector: {}
+
+# Tolerations
+tolerations: []
+
+# Pod Disruption Budget
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# Priority Class
+priorityClassName: ""
+
+# Extra ConfigMaps
+extraConfigMaps: {}
+
+# Extra Secrets
+extraSecrets: {}
+
+# Extra Environment Variables
+extraEnvVars: []
+
+# Extra Volume Mounts
+extraVolumeMounts: []
+
+# Extra Volumes
+extraVolumes: []

@@ -1,0 +1,175 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: taskmanager-staging
+  labels:
+    app: backend
+    component: taskmanager
+data:
+  # Application configuration
+  app.name: "Task Manager API"
+  app.version: "1.0.0"
+  app.environment: "staging"
+
+  # CORS configuration
+  cors.origin: "https://staging.taskmanager.com"
+  cors.credentials: "true"
+  cors.max.age: "86400"
+
+  # Logging configuration
+  log.level: "info"
+  log.format: "json"
+  log.pretty: "false"
+
+  # Rate limiting
+  rate.limit.window: "15m"
+  rate.limit.max: "100"
+
+  # Pagination defaults
+  pagination.default.limit: "20"
+  pagination.max.limit: "100"
+
+  # File upload settings
+  upload.max.size: "10485760"  # 10MB in bytes
+  upload.allowed.mimetypes: "image/jpeg,image/png,image/gif,application/pdf"
+
+  # Session configuration
+  session.timeout: "3600"  # 1 hour in seconds
+  session.extend.on.activity: "true"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: taskmanager-staging
+  labels:
+    app: frontend
+    component: taskmanager
+data:
+  # Application configuration
+  app.name: "Task Manager"
+  app.version: "1.0.0"
+  app.environment: "staging"
+
+  # Feature flags
+  feature.oauth.enabled: "true"
+  feature.analytics.enabled: "true"
+  feature.offline.mode: "false"
+  feature.dark.mode: "true"
+  feature.notifications: "true"
+
+  # Analytics configuration
+  analytics.enabled: "true"
+  analytics.sample.rate: "0.1"
+
+  # Performance settings
+  cache.ttl: "3600"
+  api.timeout: "30000"
+  api.retry.attempts: "3"
+
+  # UI Configuration
+  ui.items.per.page: "20"
+  ui.max.file.size: "10485760"
+  ui.session.warning: "300"  # 5 minutes before timeout
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init-scripts
+  namespace: taskmanager-staging
+  labels:
+    app: postgres
+    component: taskmanager
+data:
+  01-init-db.sql: |
+    -- Create schemas
+    CREATE SCHEMA IF NOT EXISTS task_management;
+    CREATE SCHEMA IF NOT EXISTS user_management;
+    CREATE SCHEMA IF NOT EXISTS collaboration;
+    CREATE SCHEMA IF NOT EXISTS analytics;
+    CREATE SCHEMA IF NOT EXISTS notification;
+    CREATE SCHEMA IF NOT EXISTS integration;
+
+    -- Create extensions
+    CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+    CREATE EXTENSION IF NOT EXISTS "pg_trgm";
+    CREATE EXTENSION IF NOT EXISTS "btree_gin";
+    CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+    -- Set default search path
+    ALTER DATABASE taskmanager_dev SET search_path TO task_management, user_management, collaboration, public;
+
+    -- Create read-only user for analytics
+    CREATE USER analytics_readonly WITH PASSWORD 'analytics_readonly_pass';
+    GRANT CONNECT ON DATABASE taskmanager_dev TO analytics_readonly;
+    GRANT USAGE ON SCHEMA analytics TO analytics_readonly;
+    GRANT SELECT ON ALL TABLES IN SCHEMA analytics TO analytics_readonly;
+    ALTER DEFAULT PRIVILEGES IN SCHEMA analytics GRANT SELECT ON TABLES TO analytics_readonly;
+
+  02-performance-tuning.sql: |
+    -- Performance tuning settings
+    ALTER SYSTEM SET shared_buffers = '256MB';
+    ALTER SYSTEM SET effective_cache_size = '1GB';
+    ALTER SYSTEM SET maintenance_work_mem = '64MB';
+    ALTER SYSTEM SET work_mem = '4MB';
+    ALTER SYSTEM SET max_connections = 200;
+    ALTER SYSTEM SET random_page_cost = 1.1;
+    ALTER SYSTEM SET effective_io_concurrency = 200;
+    ALTER SYSTEM SET wal_buffers = '16MB';
+    ALTER SYSTEM SET checkpoint_completion_target = 0.9;
+    ALTER SYSTEM SET max_wal_size = '2GB';
+    ALTER SYSTEM SET min_wal_size = '1GB';
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: redis-config
+  namespace: taskmanager-staging
+  labels:
+    app: redis
+    component: taskmanager
+data:
+  redis.conf: |
+    # Redis configuration for Task Manager
+
+    # Network
+    bind 0.0.0.0
+    protected-mode no
+    port 6379
+    tcp-backlog 511
+    timeout 0
+    tcp-keepalive 300
+
+    # Memory management
+    maxmemory 512mb
+    maxmemory-policy allkeys-lru
+
+    # Persistence
+    save 900 1
+    save 300 10
+    save 60 10000
+    stop-writes-on-bgsave-error yes
+    rdbcompression yes
+    rdbchecksum yes
+    dbfilename dump.rdb
+    dir /data
+
+    # Append only file
+    appendonly yes
+    appendfilename "appendonly.aof"
+    appendfsync everysec
+    no-appendfsync-on-rewrite no
+    auto-aof-rewrite-percentage 100
+    auto-aof-rewrite-min-size 64mb
+
+    # Logging
+    loglevel notice
+    logfile ""
+
+    # Slow log
+    slowlog-log-slower-than 10000
+    slowlog-max-len 128
+
+    # Client management
+    maxclients 10000

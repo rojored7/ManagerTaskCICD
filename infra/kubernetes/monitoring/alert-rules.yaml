@@ -1,0 +1,200 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-rules
+  namespace: taskmanager-monitoring
+  labels:
+    app: prometheus
+    component: monitoring
+data:
+  taskmanager-alerts.yml: |
+    groups:
+      - name: taskmanager.rules
+        interval: 30s
+        rules:
+          # High Error Rate Alert
+          - alert: HighErrorRate
+            expr: |
+              (
+                sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)
+                /
+                sum(rate(http_requests_total[5m])) by (service)
+              ) > 0.05
+            for: 5m
+            labels:
+              severity: critical
+              component: api
+            annotations:
+              summary: "High error rate on {{ $labels.service }}"
+              description: "Service {{ $labels.service }} has error rate of {{ $value | humanizePercentage }}"
+
+          # High Response Time Alert
+          - alert: HighResponseTime
+            expr: |
+              histogram_quantile(0.95,
+                sum(rate(http_request_duration_seconds_bucket[5m])) by (service, le)
+              ) > 0.5
+            for: 5m
+            labels:
+              severity: warning
+              component: api
+            annotations:
+              summary: "High response time on {{ $labels.service }}"
+              description: "95th percentile response time is {{ $value }}s for {{ $labels.service }}"
+
+          # Pod Memory Usage Alert
+          - alert: HighMemoryUsage
+            expr: |
+              (
+                container_memory_usage_bytes{namespace="taskmanager-staging"}
+                / container_spec_memory_limit_bytes{namespace="taskmanager-staging"}
+              ) > 0.9
+            for: 5m
+            labels:
+              severity: warning
+              component: infrastructure
+            annotations:
+              summary: "High memory usage in pod {{ $labels.pod }}"
+              description: "Pod {{ $labels.pod }} is using {{ $value | humanizePercentage }} of memory limit"
+
+          # Pod CPU Usage Alert
+          - alert: HighCPUUsage
+            expr: |
+              (
+                rate(container_cpu_usage_seconds_total{namespace="taskmanager-staging"}[5m])
+                * 100
+              ) > 80
+            for: 5m
+            labels:
+              severity: warning
+              component: infrastructure
+            annotations:
+              summary: "High CPU usage in pod {{ $labels.pod }}"
+              description: "Pod {{ $labels.pod }} is using {{ $value }}% CPU"
+
+          # Pod CrashLooping Alert
+          - alert: PodCrashLooping
+            expr: |
+              rate(kube_pod_container_status_restarts_total{namespace="taskmanager-staging"}[15m]) > 0
+            for: 5m
+            labels:
+              severity: critical
+              component: infrastructure
+            annotations:
+              summary: "Pod {{ $labels.pod }} is crash looping"
+              description: "Pod {{ $labels.pod }} has restarted {{ $value }} times in the last 15 minutes"
+
+          # Database Connection Pool Alert
+          - alert: DatabaseConnectionPoolExhausted
+            expr: |
+              pg_stat_database_numbackends{datname="taskmanager_dev"}
+              / pg_settings_max_connections > 0.8
+            for: 5m
+            labels:
+              severity: warning
+              component: database
+            annotations:
+              summary: "Database connection pool near exhaustion"
+              description: "Database is using {{ $value | humanizePercentage }} of max connections"
+
+          # Disk Space Alert
+          - alert: LowDiskSpace
+            expr: |
+              (
+                node_filesystem_avail_bytes{mountpoint="/"}
+                / node_filesystem_size_bytes{mountpoint="/"}
+              ) < 0.1
+            for: 5m
+            labels:
+              severity: critical
+              component: infrastructure
+            annotations:
+              summary: "Low disk space on node {{ $labels.node }}"
+              description: "Node {{ $labels.node }} has only {{ $value | humanizePercentage }} disk space remaining"
+
+          # Redis Memory Usage Alert
+          - alert: RedisHighMemoryUsage
+            expr: |
+              redis_memory_used_bytes / redis_memory_max_bytes > 0.9
+            for: 5m
+            labels:
+              severity: warning
+              component: cache
+            annotations:
+              summary: "Redis memory usage is high"
+              description: "Redis is using {{ $value | humanizePercentage }} of max memory"
+
+          # Service Down Alert
+          - alert: ServiceDown
+            expr: |
+              up{namespace="taskmanager-staging"} == 0
+            for: 1m
+            labels:
+              severity: critical
+              component: infrastructure
+            annotations:
+              summary: "Service {{ $labels.job }} is down"
+              description: "Service {{ $labels.job }} in {{ $labels.namespace }} is not responding"
+
+          # SSL Certificate Expiry Alert
+          - alert: SSLCertificateExpiringSoon
+            expr: |
+              certmanager_certificate_expiration_timestamp_seconds - time() < 7 * 24 * 60 * 60
+            for: 1h
+            labels:
+              severity: warning
+              component: security
+            annotations:
+              summary: "SSL certificate expiring soon"
+              description: "SSL certificate for {{ $labels.name }} expires in {{ $value | humanizeDuration }}"
+
+          # API Rate Limit Alert
+          - alert: APIRateLimitExceeded
+            expr: |
+              sum(rate(nginx_ingress_controller_requests{status="429"}[5m])) by (ingress) > 10
+            for: 5m
+            labels:
+              severity: warning
+              component: api
+            annotations:
+              summary: "API rate limit being exceeded"
+              description: "{{ $value }} requests per second are being rate limited on {{ $labels.ingress }}"
+
+          # Long Running Queries Alert
+          - alert: DatabaseSlowQueries
+            expr: |
+              pg_stat_activity_max_tx_duration{datname="taskmanager_dev"} > 60
+            for: 5m
+            labels:
+              severity: warning
+              component: database
+            annotations:
+              summary: "Long running database queries detected"
+              description: "Query running for {{ $value }}s in database"
+
+          # Kubernetes Node Not Ready
+          - alert: KubernetesNodeNotReady
+            expr: |
+              kube_node_status_condition{condition="Ready",status="true"} == 0
+            for: 5m
+            labels:
+              severity: critical
+              component: infrastructure
+            annotations:
+              summary: "Kubernetes node {{ $labels.node }} is not ready"
+              description: "Node {{ $labels.node }} has been unready for more than 5 minutes"
+
+          # Persistent Volume Space Alert
+          - alert: PersistentVolumeLowSpace
+            expr: |
+              (
+                kubelet_volume_stats_available_bytes{namespace="taskmanager-staging"}
+                / kubelet_volume_stats_capacity_bytes{namespace="taskmanager-staging"}
+              ) < 0.1
+            for: 5m
+            labels:
+              severity: warning
+              component: storage
+            annotations:
+              summary: "PVC {{ $labels.persistentvolumeclaim }} has low space"
+              description: "PVC {{ $labels.persistentvolumeclaim }} has only {{ $value | humanizePercentage }} space remaining"

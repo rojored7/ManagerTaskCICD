@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "Running pre-push checks..."
+
+# Run type checking
+echo "Checking TypeScript types..."
+if [ -d "backend" ]; then
+  cd backend && npm run type-check || exit 1
+  cd ..
+fi
+
+if [ -d "frontend" ]; then
+  cd frontend && npm run type-check || exit 1
+  cd ..
+fi
+
+# Run tests
+echo "Running tests..."
+npm test
+
+echo "✅ Pre-push checks passed"

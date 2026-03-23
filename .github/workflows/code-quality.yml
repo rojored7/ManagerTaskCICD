@@ -1,0 +1,294 @@
+name: Code Quality
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+env:
+  NODE_VERSION: '20'
+  MIN_COVERAGE_BACKEND: 80
+  MIN_COVERAGE_FRONTEND: 70
+
+jobs:
+  # Security Vulnerability Scanning
+  security-scan:
+    name: Security Vulnerability Scan
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          ignore-unfixed: true
+
+      - name: Upload Trivy results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+      - name: Check for critical vulnerabilities
+        run: |
+          if trivy fs --severity CRITICAL --exit-code 1 . ; then
+            echo "No critical vulnerabilities found"
+          else
+            echo "Critical vulnerabilities detected!"
+            exit 1
+          fi
+
+  # Dependency Audit
+  dependency-audit:
+    name: Dependency Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Audit Backend Dependencies
+        working-directory: ./backend
+        run: |
+          npm audit --audit-level=high
+          npx better-npm-audit audit || true
+
+      - name: Audit Frontend Dependencies
+        working-directory: ./frontend
+        run: |
+          npm audit --audit-level=high
+          npx better-npm-audit audit || true
+
+      - name: Check for outdated dependencies
+        run: |
+          echo "## Outdated Dependencies Report" > outdated-report.md
+          echo "### Backend" >> outdated-report.md
+          cd backend && npx npm-check-updates >> ../outdated-report.md || true
+          echo "### Frontend" >> ../outdated-report.md
+          cd ../frontend && npx npm-check-updates >> ../outdated-report.md || true
+
+      - name: Upload outdated dependencies report
+        uses: actions/upload-artifact@v3
+        with:
+          name: outdated-dependencies
+          path: outdated-report.md
+
+  # Code Coverage Check
+  code-coverage:
+    name: Code Coverage Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install and test backend with coverage
+        working-directory: ./backend
+        run: |
+          npm ci
+          npm run test:cov
+
+          # Extract coverage percentage
+          COVERAGE=$(cat coverage/coverage-summary.json | jq '.total.lines.pct')
+          echo "Backend coverage: $COVERAGE%"
+
+          # Check against threshold
+          if (( $(echo "$COVERAGE < $MIN_COVERAGE_BACKEND" | bc -l) )); then
+            echo "❌ Backend coverage ($COVERAGE%) is below threshold ($MIN_COVERAGE_BACKEND%)"
+            exit 1
+          else
+            echo "✅ Backend coverage ($COVERAGE%) meets threshold"
+          fi
+
+      - name: Install and test frontend with coverage
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run test:coverage || true
+
+          # Extract coverage percentage if available
+          if [ -f coverage/coverage-summary.json ]; then
+            COVERAGE=$(cat coverage/coverage-summary.json | jq '.total.lines.pct')
+            echo "Frontend coverage: $COVERAGE%"
+
+            # Check against threshold
+            if (( $(echo "$COVERAGE < $MIN_COVERAGE_FRONTEND" | bc -l) )); then
+              echo "⚠️ Frontend coverage ($COVERAGE%) is below threshold ($MIN_COVERAGE_FRONTEND%)"
+            else
+              echo "✅ Frontend coverage ($COVERAGE%) meets threshold"
+            fi
+          else
+            echo "⚠️ Frontend coverage data not available"
+          fi
+
+      - name: Generate coverage badges
+        run: |
+          echo "## Coverage Report" > coverage-report.md
+          echo "- Backend: See Codecov for detailed report" >> coverage-report.md
+          echo "- Frontend: See Codecov for detailed report" >> coverage-report.md
+
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-reports
+          path: |
+            backend/coverage/
+            frontend/coverage/
+            coverage-report.md
+
+  # Code Quality Analysis
+  code-analysis:
+    name: Static Code Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Run ESLint on Backend
+        working-directory: ./backend
+        run: |
+          npm ci
+          npm run lint -- --format json --output-file eslint-report.json || true
+          npm run lint -- --format stylish
+
+      - name: Run ESLint on Frontend
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run lint -- --format json --output-file eslint-report.json || true
+          npm run lint -- --format stylish
+
+      - name: Check TypeScript types
+        run: |
+          echo "## TypeScript Type Check" > type-check-report.md
+          echo "### Backend" >> type-check-report.md
+          cd backend && npm run type-check >> ../type-check-report.md 2>&1 || true
+          echo "### Frontend" >> ../type-check-report.md
+          cd ../frontend && npm run type-check >> ../type-check-report.md 2>&1 || true
+
+      - name: Check code complexity
+        run: |
+          echo "## Code Complexity Report" > complexity-report.md
+          cd backend
+          npx code-complexity . --limit 10 --format markdown >> ../complexity-report.md || true
+          cd ../frontend
+          npx code-complexity . --limit 10 --format markdown >> ../complexity-report.md || true
+
+      - name: Upload analysis reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: code-analysis
+          path: |
+            backend/eslint-report.json
+            frontend/eslint-report.json
+            type-check-report.md
+            complexity-report.md
+
+  # License Compliance Check
+  license-check:
+    name: License Compliance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check backend licenses
+        working-directory: ./backend
+        run: |
+          npm ci
+          npx license-checker --production --summary --out ../backend-licenses.txt
+          npx license-checker --production --onlyAllow 'MIT;Apache-2.0;BSD-3-Clause;BSD-2-Clause;ISC;CC0-1.0;CC-BY-4.0' || echo "⚠️ Non-standard licenses detected in backend"
+
+      - name: Check frontend licenses
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npx license-checker --production --summary --out ../frontend-licenses.txt
+          npx license-checker --production --onlyAllow 'MIT;Apache-2.0;BSD-3-Clause;BSD-2-Clause;ISC;CC0-1.0;CC-BY-4.0' || echo "⚠️ Non-standard licenses detected in frontend"
+
+      - name: Upload license reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: license-reports
+          path: |
+            backend-licenses.txt
+            frontend-licenses.txt
+
+  # Bundle Size Check (Frontend only)
+  bundle-size:
+    name: Bundle Size Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Build and analyze frontend bundle
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run build
+
+          # Analyze bundle size
+          npx webpack-bundle-analyzer build/static/js/*.js --mode static --report bundle-report.html --no-open || true
+
+          # Check bundle size limits
+          echo "## Bundle Size Report" > ../bundle-size.md
+          du -sh build/ >> ../bundle-size.md
+          find build/static/js -name "*.js" -exec du -h {} \; | sort -hr >> ../bundle-size.md
+
+      - name: Upload bundle analysis
+        uses: actions/upload-artifact@v3
+        with:
+          name: bundle-analysis
+          path: |
+            bundle-size.md
+            frontend/bundle-report.html
+
+  # Quality Gates Summary
+  quality-summary:
+    name: Quality Gates Summary
+    runs-on: ubuntu-latest
+    needs: [security-scan, dependency-audit, code-coverage, code-analysis, license-check, bundle-size]
+    if: always()
+    steps:
+      - name: Quality Summary
+        run: |
+          echo "## Code Quality Gates Summary"
+          echo ""
+          echo "### Status"
+          echo "- Security Scan: ${{ needs.security-scan.result }}"
+          echo "- Dependency Audit: ${{ needs.dependency-audit.result }}"
+          echo "- Code Coverage: ${{ needs.code-coverage.result }}"
+          echo "- Code Analysis: ${{ needs.code-analysis.result }}"
+          echo "- License Check: ${{ needs.license-check.result }}"
+          echo "- Bundle Size: ${{ needs.bundle-size.result }}"
+          echo ""
+
+          # Determine overall status
+          if [[ "${{ needs.security-scan.result }}" == "failure" ]] || \
+             [[ "${{ needs.code-coverage.result }}" == "failure" ]]; then
+            echo "❌ Quality gates failed - blocking merge"
+            exit 1
+          else
+            echo "✅ Quality gates passed"
+          fi

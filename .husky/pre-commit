@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Run lint-staged for code formatting and linting
+npx lint-staged
+
+# Check for console.log statements in production code
+echo "Checking for console.log statements..."
+if grep -r "console\.log" --include="*.ts" --include="*.tsx" --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=build backend/ frontend/ | grep -v "// eslint-disable-line" | grep -v "// TODO:" | grep -v "test" | grep -v "spec"; then
+  echo "❌ Error: console.log statements found in production code"
+  echo "Please remove or replace with proper logging"
+  exit 1
+fi
+
+echo "✅ Pre-commit checks passed"

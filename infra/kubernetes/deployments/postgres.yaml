@@ -1,0 +1,198 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: taskmanager-staging
+  labels:
+    app: postgres
+    tier: database
+    component: taskmanager
+spec:
+  serviceName: postgres-service
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+      tier: database
+  template:
+    metadata:
+      labels:
+        app: postgres
+        tier: database
+        component: taskmanager
+    spec:
+      serviceAccountName: taskmanager-postgres
+      containers:
+      - name: postgres
+        image: postgres:15-alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5432
+          name: postgres
+          protocol: TCP
+        env:
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              name: database-secret
+              key: database
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: database-secret
+              key: username
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: database-secret
+              key: password
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        - name: POSTGRES_INITDB_ARGS
+          value: "--encoding=UTF8 --locale=en_US.UTF-8"
+        args:
+        - -c
+        - shared_buffers=256MB
+        - -c
+        - effective_cache_size=1GB
+        - -c
+        - maintenance_work_mem=64MB
+        - -c
+        - work_mem=4MB
+        - -c
+        - max_connections=200
+        - -c
+        - random_page_cost=1.1
+        - -c
+        - effective_io_concurrency=200
+        - -c
+        - wal_buffers=16MB
+        - -c
+        - checkpoint_completion_target=0.9
+        - -c
+        - max_wal_size=2GB
+        - -c
+        - min_wal_size=1GB
+        - -c
+        - log_statement=all
+        - -c
+        - log_duration=on
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "1Gi"
+          limits:
+            cpu: "2000m"
+            memory: "2Gi"
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - $(POSTGRES_USER)
+            - -d
+            - $(POSTGRES_DB)
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+          successThreshold: 1
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - $(POSTGRES_USER)
+            - -d
+            - $(POSTGRES_DB)
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+          successThreshold: 1
+        volumeMounts:
+        - name: postgres-data
+          mountPath: /var/lib/postgresql/data
+        - name: postgres-config
+          mountPath: /docker-entrypoint-initdb.d
+          readOnly: true
+        - name: postgres-backup
+          mountPath: /backup
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 999
+          fsGroup: 999
+          allowPrivilegeEscalation: false
+      volumes:
+      - name: postgres-config
+        configMap:
+          name: postgres-init-scripts
+          defaultMode: 0755
+      - name: postgres-backup
+        emptyDir: {}
+  volumeClaimTemplates:
+  - metadata:
+      name: postgres-data
+      labels:
+        app: postgres
+        component: taskmanager
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      storageClassName: fast-ssd
+      resources:
+        requests:
+          storage: 10Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+  namespace: taskmanager-staging
+  labels:
+    app: postgres
+    tier: database
+    component: taskmanager
+spec:
+  selector:
+    app: postgres
+    tier: database
+  ports:
+  - name: postgres
+    protocol: TCP
+    port: 5432
+    targetPort: 5432
+  type: ClusterIP
+  clusterIP: None
+  sessionAffinity: None
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-read
+  namespace: taskmanager-staging
+  labels:
+    app: postgres
+    tier: database
+    component: taskmanager
+    type: read-replica
+spec:
+  selector:
+    app: postgres
+    tier: database
+  ports:
+  - name: postgres
+    protocol: TCP
+    port: 5432
+    targetPort: 5432
+  type: ClusterIP
+  sessionAffinity: None
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: taskmanager-postgres
+  namespace: taskmanager-staging
+  labels:
+    app: postgres
+    component: taskmanager
