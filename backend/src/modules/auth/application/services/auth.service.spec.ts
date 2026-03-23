@@ -1,384 +1,228 @@
+import { AuthService } from './auth.service';
 import { Test, TestingModule } from '@nestjs/testing';
-import { getRepositoryToken } from '@nestjs/typeorm';
-import { UnauthorizedException, BadRequestException } from '@nestjs/common';
-import { AuthService, LoginDto, AuthResponse } from './auth.service';
+import { IUserRepository } from '../../../user/application/ports/user.repository.interface';
 import { JwtService } from './jwt.service';
-import { User } from '@/modules/user/domain/entities/user.entity';
-import { Password } from '@/modules/user/domain/value-objects/password.vo';
+import { Email } from '../../../user/domain/value-objects/email.vo';
+import { Password } from '../../../user/domain/value-objects/password.vo';
+import { User } from '../../../user/domain/entities/user.entity';
 
 describe('AuthService', () => {
-  let authService: AuthService;
-
-  const mockUser = {
-    id: 'test-user-id',
-    email: 'test@example.com',
-    firstName: 'John',
-    lastName: 'Doe',
-    password: '$2b$10$hashedPassword',
-    isEmailVerified: true,
-    failedLoginAttempts: 0,
-    lockedUntil: null,
-    lastLogin: null,
-    isAccountLocked: jest.fn().mockReturnValue(false),
-    incrementLoginAttempts: jest.fn(),
-    resetLoginAttempts: jest.fn(),
-    updateLastLogin: jest.fn()
-  };
-
-  const mockUserRepository = {
-    findOne: jest.fn(),
-    save: jest.fn(),
-    create: jest.fn(),
-    update: jest.fn()
-  };
-
-  const mockJwtService = {
-    generateAccessToken: jest.fn(),
-    generateRefreshToken: jest.fn(),
-    generateTokenPair: jest.fn(),
-    refreshTokens: jest.fn(),
-    revokeAllRefreshTokens: jest.fn(),
-    validateAccessToken: jest.fn(),
-    validateRefreshToken: jest.fn()
-  };
+  let service: AuthService;
+  let userRepository: jest.Mocked<IUserRepository>;
+  let jwtService: jest.Mocked<JwtService>;
 
   beforeEach(async () => {
+    const mockUserRepository = {
+      save: jest.fn(),
+      findByEmail: jest.fn(),
+      findById: jest.fn(),
+      exists: jest.fn(),
+      delete: jest.fn(),
+    };
+
+    const mockJwtService = {
+      generateAccessToken: jest.fn(),
+      generateRefreshToken: jest.fn(),
+      verifyAccessToken: jest.fn(),
+      verifyRefreshToken: jest.fn(),
+      revokeToken: jest.fn(),
+      isTokenRevoked: jest.fn(),
+    };
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
-        {
-          provide: getRepositoryToken(User),
-          useValue: mockUserRepository
-        },
-        {
-          provide: JwtService,
-          useValue: mockJwtService
-        }
-      ]
+        { provide: 'IUserRepository', useValue: mockUserRepository },
+        { provide: JwtService, useValue: mockJwtService },
+      ],
     }).compile();
 
-    authService = module.get<AuthService>(AuthService);
+    service = module.get<AuthService>(AuthService);
+    userRepository = module.get('IUserRepository');
+    jwtService = module.get(JwtService);
+  });
 
-    // Reset all mocks
-    jest.clearAllMocks();
+  describe('register', () => {
+    it('debe registrar usuario nuevo correctamente', async () => {
+      const registerDto = {
+        email: 'test@example.com',
+        password: 'Test1234',
+        name: 'Test User',
+      };
+
+      userRepository.exists.mockReturnValue(false);
+      userRepository.save.mockImplementation((user) => Promise.resolve(user));
+
+      const result = await service.register(registerDto);
+
+      expect(result.isSuccess).toBe(true);
+      expect(userRepository.exists).toHaveBeenCalled();
+      expect(userRepository.save).toHaveBeenCalled();
+    });
+
+    it('debe rechazar si email ya existe', async () => {
+      const registerDto = {
+        email: 'existing@example.com',
+        password: 'Test1234',
+        name: 'Test',
+      };
+
+      userRepository.exists.mockReturnValue(true);
+
+      const result = await service.register(registerDto);
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('already exists');
+      expect(userRepository.save).not.toHaveBeenCalled();
+    });
+
+    it('debe rechazar email inválido', async () => {
+      const registerDto = {
+        email: 'invalid-email',
+        password: 'Test1234',
+        name: 'Test',
+      };
+
+      const result = await service.register(registerDto);
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Invalid email');
+      expect(userRepository.save).not.toHaveBeenCalled();
+    });
+
+    it('debe rechazar password débil', async () => {
+      const registerDto = {
+        email: 'test@example.com',
+        password: 'weak',
+        name: 'Test',
+      };
+
+      const result = await service.register(registerDto);
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Password');
+      expect(userRepository.save).not.toHaveBeenCalled();
+    });
   });
 
   describe('login', () => {
-    const validLoginDto: LoginDto = {
-      email: 'test@example.com',
-      password: 'ValidPassword123!',
-      rememberMe: false
-    };
+    it('debe login exitoso con credenciales correctas', async () => {
+      const email = Email.create('test@example.com').getValue();
+      const hashedPassword = await Password.create('Test1234')
+        .getValue()
+        .getHashedValue();
+      const password = Password.createHashed(hashedPassword).getValue();
+      const user = User.create({ email, password, name: 'Test' }).getValue();
 
-    it('should return access and refresh tokens for valid credentials', async () => {
-      // Arrange
-      const expectedTokens = {
-        accessToken: 'test-access-token',
-        refreshToken: 'test-refresh-token'
-      };
+      // Mock the password module to return true for comparison
+      jest.spyOn(Password.prototype, 'comparePassword').mockReturnValue(true);
 
-      mockUserRepository.findOne.mockResolvedValue(mockUser);
+      userRepository.findByEmail.mockReturnValue(user);
+      jwtService.generateAccessToken.mockReturnValue('access-token');
+      jwtService.generateRefreshToken.mockReturnValue('refresh-token');
 
-      // Mock Password comparison
-      jest.spyOn(Password.prototype, 'compare').mockResolvedValue(true);
-
-      mockJwtService.generateAccessToken.mockReturnValue(expectedTokens.accessToken);
-      mockJwtService.generateRefreshToken.mockReturnValue(expectedTokens.refreshToken);
-      mockUserRepository.save.mockResolvedValue(mockUser);
-
-      // Act
-      const result = await authService.login(validLoginDto);
-
-      // Assert
-      expect(result).toEqual<AuthResponse>({
-        accessToken: expectedTokens.accessToken,
-        refreshToken: expectedTokens.refreshToken,
-        user: {
-          id: mockUser.id,
-          email: mockUser.email,
-          firstName: mockUser.firstName,
-          lastName: mockUser.lastName
-        }
+      const result = await service.login({
+        email: 'test@example.com',
+        password: 'Test1234',
       });
 
-      expect(mockUserRepository.findOne).toHaveBeenCalledWith({
-        where: { email: validLoginDto.email }
+      expect(result.isSuccess).toBe(true);
+      expect(result.getValue().accessToken).toBe('access-token');
+      expect(result.getValue().refreshToken).toBe('refresh-token');
+      expect(result.getValue().user.email).toBe('test@example.com');
+    });
+
+    it('debe rechazar si usuario no existe', async () => {
+      userRepository.findByEmail.mockReturnValue(null);
+
+      const result = await service.login({
+        email: 'notfound@example.com',
+        password: 'Test1234',
       });
-      expect(mockUser.resetLoginAttempts).toHaveBeenCalled();
-      expect(mockUser.updateLastLogin).toHaveBeenCalled();
-      expect(mockUserRepository.save).toHaveBeenCalledWith(mockUser);
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Invalid credentials');
     });
 
-    it('should throw UnauthorizedException for non-existent user', async () => {
-      // Arrange
-      mockUserRepository.findOne.mockResolvedValue(null);
+    it('debe rechazar password incorrecta', async () => {
+      const email = Email.create('test@example.com').getValue();
+      const hashedPassword = await Password.create('Test1234')
+        .getValue()
+        .getHashedValue();
+      const password = Password.createHashed(hashedPassword).getValue();
+      const user = User.create({ email, password, name: 'Test' }).getValue();
 
-      // Act & Assert
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow(UnauthorizedException);
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow('Invalid credentials');
+      // Mock the password module to return false for comparison
+      jest
+        .spyOn(Password.prototype, 'comparePassword')
+        .mockReturnValue(false);
 
-      expect(mockUserRepository.save).not.toHaveBeenCalled();
-      expect(mockJwtService.generateAccessToken).not.toHaveBeenCalled();
-    });
+      userRepository.findByEmail.mockReturnValue(user);
 
-    it('should throw UnauthorizedException for invalid password', async () => {
-      // Arrange
-      mockUserRepository.findOne.mockResolvedValue(mockUser);
-      jest.spyOn(Password.prototype, 'compare').mockResolvedValue(false);
-      mockUserRepository.save.mockResolvedValue(mockUser);
+      const result = await service.login({
+        email: 'test@example.com',
+        password: 'WrongPassword123',
+      });
 
-      // Act & Assert
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow(UnauthorizedException);
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow('Invalid credentials');
-
-      expect(mockUser.incrementLoginAttempts).toHaveBeenCalled();
-      expect(mockUserRepository.save).toHaveBeenCalledWith(mockUser);
-      expect(mockJwtService.generateAccessToken).not.toHaveBeenCalled();
-    });
-
-    it('should throw UnauthorizedException for locked account', async () => {
-      // Arrange
-      const lockedUser = {
-        ...mockUser,
-        isAccountLocked: jest.fn().mockReturnValue(true)
-      };
-      mockUserRepository.findOne.mockResolvedValue(lockedUser);
-
-      // Act & Assert
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow(UnauthorizedException);
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow('Account is locked due to too many failed attempts');
-
-      expect(lockedUser.isAccountLocked).toHaveBeenCalled();
-      expect(mockJwtService.generateAccessToken).not.toHaveBeenCalled();
-    });
-
-    it('should throw BadRequestException for unverified email', async () => {
-      // Arrange
-      const unverifiedUser = {
-        ...mockUser,
-        isEmailVerified: false
-      };
-      mockUserRepository.findOne.mockResolvedValue(unverifiedUser);
-      jest.spyOn(Password.prototype, 'compare').mockResolvedValue(true);
-
-      // Act & Assert
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow(BadRequestException);
-      await expect(authService.login(validLoginDto))
-        .rejects.toThrow('Email not verified. Please check your inbox.');
-
-      expect(mockJwtService.generateAccessToken).not.toHaveBeenCalled();
-    });
-
-    it('should handle remember me option correctly', async () => {
-      // Arrange
-      const rememberMeDto: LoginDto = {
-        ...validLoginDto,
-        rememberMe: true
-      };
-
-      mockUserRepository.findOne.mockResolvedValue(mockUser);
-      jest.spyOn(Password.prototype, 'compare').mockResolvedValue(true);
-      mockJwtService.generateAccessToken.mockReturnValue('access-token');
-      mockJwtService.generateRefreshToken.mockReturnValue('refresh-token');
-      mockUserRepository.save.mockResolvedValue(mockUser);
-
-      // Act
-      const result = await authService.login(rememberMeDto);
-
-      // Assert
-      expect(result.refreshToken).toBeDefined();
-      expect(mockJwtService.generateRefreshToken).toHaveBeenCalledWith(
-        mockUser.id,
-        mockUser.email
-      );
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Invalid credentials');
     });
   });
 
   describe('logout', () => {
-    it('should revoke all refresh tokens for the user', async () => {
-      // Arrange
-      const userId = 'test-user-id';
-      mockJwtService.revokeAllRefreshTokens.mockResolvedValue(undefined);
+    it('debe revocar token correctamente', async () => {
+      const token = 'valid-access-token';
+      jwtService.revokeToken.mockReturnValue();
 
-      // Act
-      await authService.logout(userId);
+      await service.logout(token);
 
-      // Assert
-      expect(mockJwtService.revokeAllRefreshTokens).toHaveBeenCalledWith(userId);
-    });
-
-    it('should handle errors when revoking tokens', async () => {
-      // Arrange
-      const userId = 'test-user-id';
-      const error = new Error('Redis error');
-      mockJwtService.revokeAllRefreshTokens.mockRejectedValue(error);
-
-      // Act & Assert
-      await expect(authService.logout(userId)).rejects.toThrow(error);
+      expect(jwtService.revokeToken).toHaveBeenCalledWith(token);
     });
   });
 
-  describe('refreshTokens', () => {
-    it('should return new token pair for valid refresh token', async () => {
-      // Arrange
-      const refreshToken = 'valid-refresh-token';
-      const newTokenPair = {
-        accessToken: 'new-access-token',
-        refreshToken: 'new-refresh-token'
-      };
-      mockJwtService.refreshTokens.mockResolvedValue(newTokenPair);
+  describe('validateUser', () => {
+    it('debe validar usuario con token válido', async () => {
+      const userId = 'user-123';
+      const token = 'valid-token';
+      const user = User.reconstitute({
+        id: userId,
+        email: Email.create('test@example.com').getValue(),
+        password: Password.create('Test1234').getValue(),
+        name: 'Test User',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        isEmailVerified: true,
+      });
 
-      // Act
-      const result = await authService.refreshTokens(refreshToken);
+      jwtService.verifyAccessToken.mockReturnValue({ userId });
+      userRepository.findById.mockReturnValue(user);
 
-      // Assert
-      expect(result).toEqual(newTokenPair);
-      expect(mockJwtService.refreshTokens).toHaveBeenCalledWith(refreshToken);
+      const result = await service.validateUser(token);
+
+      expect(result.isSuccess).toBe(true);
+      expect(result.getValue().id).toBe(userId);
+      expect(result.getValue().email.value).toBe('test@example.com');
     });
 
-    it('should throw error for invalid refresh token', async () => {
-      // Arrange
-      const refreshToken = 'invalid-refresh-token';
-      mockJwtService.refreshTokens.mockRejectedValue(
-        new UnauthorizedException('Invalid refresh token')
+    it('debe rechazar token inválido', async () => {
+      jwtService.verifyAccessToken.mockRejectedValue(
+        new Error('Invalid token'),
       );
 
-      // Act & Assert
-      await expect(authService.refreshTokens(refreshToken))
-        .rejects.toThrow(UnauthorizedException);
-    });
-  });
+      const result = await service.validateUser('invalid-token');
 
-  describe('getCurrentUser', () => {
-    it('should return user for valid userId', async () => {
-      // Arrange
-      const userId = 'test-user-id';
-      mockUserRepository.findOne.mockResolvedValue(mockUser);
-
-      // Act
-      const result = await authService.getCurrentUser(userId);
-
-      // Assert
-      expect(result).toEqual(mockUser);
-      expect(mockUserRepository.findOne).toHaveBeenCalledWith({
-        where: { id: userId }
-      });
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Invalid token');
     });
 
-    it('should throw UnauthorizedException for non-existent user', async () => {
-      // Arrange
-      const userId = 'non-existent-user-id';
-      mockUserRepository.findOne.mockResolvedValue(null);
+    it('debe rechazar si usuario no existe', async () => {
+      jwtService.verifyAccessToken.mockReturnValue({ userId: 'user-123' });
+      userRepository.findById.mockReturnValue(null);
 
-      // Act & Assert
-      await expect(authService.getCurrentUser(userId))
-        .rejects.toThrow(UnauthorizedException);
-      await expect(authService.getCurrentUser(userId))
-        .rejects.toThrow('User not found');
-    });
-  });
+      const result = await service.validateUser('valid-token');
 
-  describe('Edge Cases', () => {
-    it('should handle email normalization correctly', async () => {
-      // Arrange
-      const loginDtoWithSpaces: LoginDto = {
-        email: '  Test@Example.com  ',
-        password: 'ValidPassword123!',
-        rememberMe: false
-      };
-
-      mockUserRepository.findOne.mockResolvedValue(mockUser);
-      jest.spyOn(Password.prototype, 'compare').mockResolvedValue(true);
-      mockJwtService.generateAccessToken.mockReturnValue('access-token');
-      mockJwtService.generateRefreshToken.mockReturnValue('refresh-token');
-      mockUserRepository.save.mockResolvedValue(mockUser);
-
-      // Act
-      const result = await authService.login(loginDtoWithSpaces);
-
-      // Assert
-      expect(result).toBeDefined();
-      expect(mockUserRepository.findOne).toHaveBeenCalled();
-      // Email should be normalized (trimmed and lowercased) by Email value object
-    });
-
-    it('should handle database errors gracefully', async () => {
-      // Arrange
-      const loginDto: LoginDto = {
-        email: 'test@example.com',
-        password: 'ValidPassword123!',
-        rememberMe: false
-      };
-      const dbError = new Error('Database connection lost');
-      mockUserRepository.findOne.mockRejectedValue(dbError);
-
-      // Act & Assert
-      await expect(authService.login(loginDto)).rejects.toThrow(dbError);
-    });
-
-    it('should increment failed login attempts correctly', async () => {
-      // Arrange
-      const userWithAttempts = {
-        ...mockUser,
-        failedLoginAttempts: 2,
-        incrementLoginAttempts: jest.fn().mockImplementation(function(this: any) {
-          this.failedLoginAttempts++;
-        })
-      };
-
-      mockUserRepository.findOne.mockResolvedValue(userWithAttempts);
-      jest.spyOn(Password.prototype, 'compare').mockResolvedValue(false);
-      mockUserRepository.save.mockResolvedValue(userWithAttempts);
-
-      // Act
-      const validLoginDto: LoginDto = {
-        email: 'test@example.com',
-        password: 'ValidPassword8!',
-        rememberMe: false
-      };
-
-      try {
-        await authService.login(validLoginDto);
-      } catch (e) {
-        // Expected to throw
-      }
-
-      // Assert
-      expect(userWithAttempts.incrementLoginAttempts).toHaveBeenCalled();
-      expect(mockUserRepository.save).toHaveBeenCalledWith(userWithAttempts);
-    });
-  });
-
-  describe('Performance Tests', () => {
-    it('should complete login within reasonable time', async () => {
-      // Arrange
-      const validLoginDto: LoginDto = {
-        email: 'test@example.com',
-        password: 'ValidPassword8!',
-        rememberMe: false
-      };
-
-      mockUserRepository.findOne.mockResolvedValue(mockUser);
-      jest.spyOn(Password.prototype, 'compare').mockResolvedValue(true);
-      mockJwtService.generateAccessToken.mockReturnValue('access-token');
-      mockJwtService.generateRefreshToken.mockReturnValue('refresh-token');
-      mockUserRepository.save.mockResolvedValue(mockUser);
-
-      // Act
-      const startTime = Date.now();
-      await authService.login(validLoginDto);
-      const endTime = Date.now();
-
-      // Assert
-      const executionTime = endTime - startTime;
-      expect(executionTime).toBeLessThan(1000); // Should complete within 1 second
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('User not found');
     });
   });
 });
