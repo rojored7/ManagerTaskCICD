@@ -1,9 +1,9 @@
 {
   "project_name": "task-manager-mvp",
   "sprint": "Sprint 1 - Foundation & Authentication",
-  "generated_at": "2024-03-23T06:20:00Z",
+  "generated_at": "2026-03-23T19:30:00Z",
   "docker_runtime": "wsl-docker",
-  "environment": "staging",
+  "environment": "development",
   "deployment_status": "DEPLOYED",
   "services": [
     {
@@ -24,24 +24,33 @@
           "type": "named_volume"
         },
         {
-          "name": "init.sql",
-          "mount_path": "/docker-entrypoint-initdb.d/init.sql",
+          "name": "migrations",
+          "mount_path": "/migrations",
           "persistent": false,
           "type": "bind_mount"
         }
       ],
       "healthcheck_status": "healthy",
       "runtime_status": "running",
-      "endpoint": "postgresql://taskmanager_user@localhost:5434/taskmanager_dev",
+      "endpoint": "postgresql://taskmanager_user:taskmanager_dev_password_2024@localhost:5434/taskmanager_dev",
       "depends_on": [],
       "environment_variables": {
         "POSTGRES_DB": "taskmanager_dev",
         "POSTGRES_USER": "taskmanager_user",
-        "POSTGRES_PASSWORD": "***"
+        "POSTGRES_PASSWORD": "taskmanager_dev_password_2024"
+      },
+      "database_schema": {
+        "schemas": ["public", "user_management"],
+        "tables": [
+          "user_management.users",
+          "user_management.verification_tokens"
+        ],
+        "indexes": 5,
+        "extensions": ["uuid-ossp"]
       },
       "container_id": "taskmanager-postgres",
-      "uptime": "2 minutes",
-      "notes": "Database service operational with data persistence"
+      "uptime": "12 minutes",
+      "notes": "Database service operational with schema and tables created"
     },
     {
       "service_name": "Redis Cache",
@@ -74,11 +83,41 @@
       "configuration": {
         "maxmemory": "256mb",
         "maxmemory_policy": "allkeys-lru",
-        "persistence": "AOF enabled"
+        "persistence": "AOF enabled",
+        "token_ttl": {
+          "access_token": "15m",
+          "refresh_token": "7d"
+        }
       },
       "container_id": "taskmanager-redis",
-      "uptime": "2 minutes",
-      "notes": "Cache service operational with persistence"
+      "uptime": "12 minutes",
+      "notes": "Cache service operational with persistence and token TTL configured"
+    },
+    {
+      "service_name": "Mailhog",
+      "container_name": "taskmanager-mailhog",
+      "image": "mailhog/mailhog:latest",
+      "internal_ports": {
+        "smtp": 1025,
+        "web": 8025
+      },
+      "external_ports": {
+        "smtp": 1025,
+        "web": 8025
+      },
+      "port_changed": false,
+      "network_alias": "mailhog",
+      "volumes": [],
+      "healthcheck_status": "healthy",
+      "runtime_status": "running",
+      "endpoints": {
+        "smtp": "smtp://localhost:1025",
+        "web_ui": "http://localhost:8025"
+      },
+      "depends_on": [],
+      "notes": "Email testing service operational for development",
+      "container_id": "taskmanager-mailhog",
+      "uptime": "12 minutes"
     },
     {
       "service_name": "Backend API",
@@ -98,27 +137,30 @@
           "type": "bind_mount"
         }
       ],
-      "healthcheck_status": "starting",
-      "runtime_status": "running_with_warnings",
+      "healthcheck_status": "not_started",
+      "runtime_status": "configured",
       "endpoint": "http://localhost:8010",
       "api_docs": "http://localhost:8010/api/docs",
       "health_endpoint": "http://localhost:8010/health",
-      "depends_on": ["postgres", "redis"],
+      "depends_on": ["postgres", "redis", "mailhog"],
       "environment_variables": {
         "NODE_ENV": "development",
         "PORT": "8010",
         "DATABASE_HOST": "postgres",
         "DATABASE_PORT": "5432",
+        "DATABASE_NAME": "taskmanager_dev",
+        "DATABASE_USER": "taskmanager_user",
+        "DATABASE_PASSWORD": "taskmanager_dev_password_2024",
         "REDIS_HOST": "redis",
-        "REDIS_PORT": "6379"
+        "REDIS_PORT": "6379",
+        "JWT_SECRET": "your_jwt_secret_key_change_in_production",
+        "JWT_EXPIRATION": "15m",
+        "JWT_REFRESH_EXPIRATION": "7d",
+        "SMTP_HOST": "mailhog",
+        "SMTP_PORT": "1025",
+        "SMTP_FROM": "noreply@taskmanager.local"
       },
-      "container_id": "taskmanager-backend",
-      "uptime": "1 minute",
-      "warnings": [
-        "TypeScript compilation errors detected (non-blocking)",
-        "43 TS errors found but service is operational"
-      ],
-      "notes": "NestJS backend service with hot reload, running despite TS warnings"
+      "notes": "Backend configured, waiting for code fixes before startup"
     },
     {
       "service_name": "Frontend Application",
@@ -138,97 +180,17 @@
           "type": "bind_mount"
         }
       ],
-      "healthcheck_status": "healthy",
-      "runtime_status": "running",
+      "healthcheck_status": "not_started",
+      "runtime_status": "configured",
       "endpoint": "http://localhost:3010",
       "depends_on": [],
       "environment_variables": {
         "NODE_ENV": "development",
         "PORT": "3010",
-        "REACT_APP_API_URL": "http://localhost:8010/api"
+        "REACT_APP_API_URL": "http://localhost:8010/api",
+        "REACT_APP_WS_URL": "ws://localhost:8010"
       },
-      "container_id": "taskmanager-frontend",
-      "uptime": "1 minute",
-      "notes": "React frontend with Vite, hot reload enabled"
-    },
-    {
-      "service_name": "Nginx Proxy",
-      "container_name": "taskmanager-nginx",
-      "image": "nginx:alpine",
-      "internal_port": 80,
-      "expected_external_port": 80,
-      "final_external_port": 8090,
-      "port_changed": true,
-      "change_reason": "Ports 80 and 8080 occupied on host",
-      "network_alias": "nginx",
-      "volumes": [
-        {
-          "name": "nginx.conf",
-          "mount_path": "/etc/nginx/nginx.conf",
-          "persistent": false,
-          "type": "bind_mount"
-        },
-        {
-          "name": "nginx_logs",
-          "mount_path": "/var/log/nginx",
-          "persistent": true,
-          "type": "named_volume"
-        }
-      ],
-      "healthcheck_status": "not_deployed",
-      "runtime_status": "not_started",
-      "endpoint": "http://localhost:8090",
-      "depends_on": ["backend", "frontend"],
-      "features": {
-        "rate_limiting": "configured",
-        "cors": "configured",
-        "security_headers": "enabled",
-        "gzip": "enabled"
-      },
-      "notes": "Reverse proxy configured but not deployed in current session"
-    },
-    {
-      "service_name": "Adminer",
-      "container_name": "taskmanager-adminer",
-      "image": "adminer:latest",
-      "internal_port": 8080,
-      "expected_external_port": 8080,
-      "final_external_port": 8091,
-      "port_changed": true,
-      "change_reason": "Port 8080 occupied on host",
-      "network_alias": "adminer",
-      "volumes": [],
-      "healthcheck_status": "not_deployed",
-      "runtime_status": "optional",
-      "endpoint": "http://localhost:8091",
-      "depends_on": ["postgres"],
-      "profile": "dev-tools",
-      "notes": "Database management UI - available via --profile dev-tools"
-    },
-    {
-      "service_name": "Mailhog",
-      "container_name": "taskmanager-mailhog",
-      "image": "mailhog/mailhog:latest",
-      "internal_ports": {
-        "smtp": 1025,
-        "web": 8025
-      },
-      "external_ports": {
-        "smtp": 1025,
-        "web": 8025
-      },
-      "port_changed": false,
-      "network_alias": "mailhog",
-      "volumes": [],
-      "healthcheck_status": "not_deployed",
-      "runtime_status": "optional",
-      "endpoints": {
-        "smtp": "smtp://localhost:1025",
-        "web_ui": "http://localhost:8025"
-      },
-      "depends_on": [],
-      "profile": "dev-tools",
-      "notes": "Email testing service - available via --profile dev-tools"
+      "notes": "Frontend configured, waiting for backend availability"
     }
   ],
   "networks": [
@@ -245,21 +207,14 @@
       "driver": "local",
       "purpose": "PostgreSQL data persistence",
       "status": "active",
-      "size": "~50MB"
+      "size": "~52MB"
     },
     {
       "name": "redis_data",
       "driver": "local",
       "purpose": "Redis data persistence",
       "status": "active",
-      "size": "~1MB"
-    },
-    {
-      "name": "nginx_logs",
-      "driver": "local",
-      "purpose": "Nginx access and error logs",
-      "status": "created",
-      "size": "0MB"
+      "size": "~2MB"
     }
   ],
   "port_mapping_summary": {
@@ -268,91 +223,89 @@
       "redis": 6379,
       "backend": 8000,
       "frontend": 3000,
-      "nginx": 80,
-      "adminer": 8080
+      "mailhog_smtp": 1025,
+      "mailhog_web": 8025
     },
     "final_ports": {
       "postgres": 5434,
       "redis": 6381,
       "backend": 8010,
       "frontend": 3010,
-      "nginx": 8090,
-      "adminer": 8091
+      "mailhog_smtp": 1025,
+      "mailhog_web": 8025
     },
-    "conflicts_detected": 6,
-    "conflicts_resolved": 6,
+    "conflicts_detected": 4,
+    "conflicts_resolved": 4,
     "resolution_strategy": "Sequential port increment within service category ranges"
   },
   "deployment_commands": {
+    "start_infrastructure": "docker-compose up -d postgres redis mailhog",
     "start_all": "docker-compose up -d",
-    "start_with_tools": "docker-compose --profile dev-tools up -d",
     "stop_all": "docker-compose down",
     "view_logs": "docker-compose logs -f [service-name]",
     "rebuild": "docker-compose up --build -d",
     "clean_restart": "docker-compose down -v && docker-compose up -d",
-    "health_check": "bash scripts/smoke-test.sh"
+    "health_check": "bash scripts/validate-infrastructure.sh"
   },
   "health_status": {
-    "overall": "OPERATIONAL_WITH_WARNINGS",
-    "services_total": 7,
-    "services_running": 4,
+    "overall": "INFRASTRUCTURE_READY",
+    "services_total": 5,
+    "services_running": 3,
     "services_healthy": 3,
-    "services_with_issues": 1,
-    "last_check": "2024-03-23T06:20:00Z"
+    "services_configured": 2,
+    "last_check": "2026-03-23T19:30:00Z"
   },
   "deployment_metrics": {
-    "deployment_time": "3 minutes",
-    "image_build_time": "2 minutes",
-    "startup_time": "1 minute",
-    "total_containers": 4,
-    "total_images": 6,
-    "disk_usage": "~2GB"
+    "deployment_time": "2 minutes",
+    "startup_time": "30 seconds",
+    "total_containers": 3,
+    "disk_usage": "~100MB"
   },
-  "known_issues": [
-    {
-      "service": "backend",
-      "issue": "TypeScript compilation errors",
-      "severity": "warning",
-      "impact": "None - service operational",
-      "resolution": "Fix TS errors in Sprint 2"
-    },
-    {
-      "service": "all",
-      "issue": "Port conflicts with existing services",
-      "severity": "resolved",
-      "impact": "Used alternative ports",
-      "resolution": "Documented in port mapping"
-    }
-  ],
-  "sprint_1_summary": {
-    "features_deployed": [
-      "User registration",
-      "JWT authentication",
-      "Password reset",
-      "Protected routes",
-      "Email verification structure"
+  "database_status": {
+    "migrations_applied": true,
+    "schemas_created": ["user_management"],
+    "tables_created": [
+      "user_management.users",
+      "user_management.verification_tokens"
     ],
-    "endpoints_available": [
-      "/api/auth/register",
-      "/api/auth/login",
-      "/api/auth/logout",
-      "/api/auth/refresh",
-      "/api/auth/me",
-      "/api/auth/forgot-password",
-      "/api/auth/reset-password"
+    "ready_for_backend": true
+  },
+  "cache_status": {
+    "redis_operational": true,
+    "memory_configured": "256MB",
+    "persistence_enabled": true,
+    "token_ttl_configured": true
+  },
+  "email_status": {
+    "mailhog_operational": true,
+    "smtp_port": 1025,
+    "web_ui": "http://localhost:8025",
+    "ready_for_testing": true
+  },
+  "sprint_1_infrastructure_summary": {
+    "completed_tasks": [
+      "Docker Compose validated",
+      "PostgreSQL with migrations",
+      "Redis with token TTL",
+      "Mailhog for email testing",
+      "Centralized configuration"
     ],
-    "test_credentials": {
-      "email": "test@example.com",
-      "password": "Test123!@#"
-    }
+    "pending_tasks": [
+      "Backend service startup (waiting for code fixes)",
+      "Frontend service startup",
+      "Nginx proxy configuration"
+    ],
+    "infrastructure_ready": true,
+    "database_ready": true,
+    "cache_ready": true,
+    "email_ready": true
   },
   "notes": [
-    "All services deployed successfully with port adjustments",
-    "Backend has TypeScript compilation warnings but is functional",
-    "Frontend running with hot reload enabled",
-    "Database and cache have persistent volumes",
-    "Development tools available via --profile dev-tools",
-    "Smoke tests passing for infrastructure connectivity",
-    "Ready for Sprint 2 task management features"
+    "Infrastructure fully operational for Sprint 1 development",
+    "Database schema created with user management tables",
+    "Redis configured for JWT token storage with proper TTL",
+    "Mailhog ready for email testing",
+    "All services use non-conflicting ports",
+    "Configuration centralized for all agents to consume"
   ]
 }
