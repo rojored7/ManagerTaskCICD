@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Inject } from '@nestjs/common';
 import { CreateTaskUseCase } from '../use-cases/create-task.use-case';
 import { UpdateTaskUseCase } from '../use-cases/update-task.use-case';
 import { DeleteTaskUseCase } from '../use-cases/delete-task.use-case';
@@ -9,7 +9,7 @@ import { UpdateTaskDto } from '../dto/update-task.dto';
 import { TaskFiltersDto } from '../dto/task-filters.dto';
 import { Task } from '../../domain/entities/task.entity';
 import { Result } from '../../../common/core/result';
-import type { ITaskRepository } from '../ports/task.repository.interface';
+import * as TaskRepositoryTypes from '../ports/task.repository.interface';
 
 @Injectable()
 export class TaskService {
@@ -19,7 +19,8 @@ export class TaskService {
     private readonly deleteTaskUseCase: DeleteTaskUseCase,
     private readonly getTasksUseCase: GetTasksUseCase,
     private readonly changeTaskStatusUseCase: ChangeTaskStatusUseCase,
-    private readonly taskRepository: ITaskRepository,
+    @Inject('ITaskRepository')
+    private readonly taskRepository: TaskRepositoryTypes.ITaskRepository,
   ) {}
 
   async createTask(dto: CreateTaskDto): Promise<Result<Task>> {

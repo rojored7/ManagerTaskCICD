@@ -51,7 +51,10 @@ describe('HttpExceptionFilter', () => {
   });
 
   it('debe manejar BusinessException', () => {
-    const exception = new BusinessException('Business error', HttpStatus.CONFLICT);
+    const exception = new BusinessException(
+      'Business error',
+      HttpStatus.CONFLICT,
+    );
 
     filter.catch(exception, mockHost);
 
@@ -87,7 +90,10 @@ describe('HttpExceptionFilter', () => {
   });
 
   it('debe manejar errores sin objeto de respuesta', () => {
-    const exception = new HttpException('Simple error', HttpStatus.INTERNAL_SERVER_ERROR);
+    const exception = new HttpException(
+      'Simple error',
+      HttpStatus.INTERNAL_SERVER_ERROR,
+    );
 
     filter.catch(exception, mockHost);
 
@@ -110,6 +116,24 @@ describe('HttpExceptionFilter', () => {
       expect.objectContaining({
         message: 'Detailed error',
         errors: ['field1', 'field2'],
+      }),
+    );
+  });
+
+  it('should use exception.message when error.message is not available', () => {
+    // Create an exception where the response object doesn't have a message property
+    const exception = new HttpException(
+      { error: 'Some error', data: 'some data' }, // No 'message' property
+      HttpStatus.BAD_REQUEST,
+    );
+
+    filter.catch(exception, mockHost);
+
+    // Should fall back to exception.message
+    expect(mockResponse.json).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: 'Http Exception', // Default message from HttpException
+        error: 'Some error',
       }),
     );
   });

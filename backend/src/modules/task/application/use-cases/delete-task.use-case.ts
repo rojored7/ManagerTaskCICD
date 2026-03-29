@@ -1,10 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import type { ITaskRepository } from '../ports/task.repository.interface';
+import { Injectable, Inject } from '@nestjs/common';
+import * as TaskRepositoryTypes from '../ports/task.repository.interface';
 import { Result } from '../../../common/core/result';
 
 @Injectable()
 export class DeleteTaskUseCase {
-  constructor(private readonly taskRepository: ITaskRepository) {}
+  constructor(
+    @Inject('ITaskRepository')
+    private readonly taskRepository: TaskRepositoryTypes.ITaskRepository,
+  ) {}
 
   async execute(taskId: string, userId: string): Promise<Result<void>> {
     try {

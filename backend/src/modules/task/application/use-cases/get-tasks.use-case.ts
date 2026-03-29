@@ -1,8 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import type {
-  ITaskRepository,
-  TaskFilters,
-} from '../ports/task.repository.interface';
+import { Injectable, Inject } from '@nestjs/common';
+import * as TaskRepositoryTypes from '../ports/task.repository.interface';
 import {
   Task,
   TaskStatus,
@@ -13,7 +10,10 @@ import { Result } from '../../../common/core/result';
 
 @Injectable()
 export class GetTasksUseCase {
-  constructor(private readonly taskRepository: ITaskRepository) {}
+  constructor(
+    @Inject('ITaskRepository')
+    private readonly taskRepository: TaskRepositoryTypes.ITaskRepository,
+  ) {}
 
   async execute(
     userId: string,
@@ -29,7 +29,7 @@ export class GetTasksUseCase {
       }
 
       // Map DTO filters to repository filters
-      let filters: TaskFilters | undefined;
+      let filters: TaskRepositoryTypes.TaskFilters | undefined;
       if (filtersDto && filtersDto.hasFilters()) {
         filters = {
           userId,
