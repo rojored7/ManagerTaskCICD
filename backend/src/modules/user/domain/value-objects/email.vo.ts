@@ -17,15 +17,25 @@ export class Email {
       return Result.fail<Email>('Email address cannot be empty');
     }
 
-    if (!this.isValidEmail(email)) {
+    // Trim before validation
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!this.isValidEmail(trimmedEmail)) {
       return Result.fail<Email>('Invalid email format');
     }
 
-    return Result.ok<Email>(new Email(email.toLowerCase().trim()));
+    return Result.ok<Email>(new Email(trimmedEmail));
   }
 
   private static isValidEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Strict email validation:
+    // - No leading/trailing dots in local part
+    // - No consecutive dots in local part
+    // - Valid local part: alphanumeric + ._-+ (not consecutive for dots)
+    // - Valid domain: alphanumeric + .- (not consecutive)
+    // - TLD must be at least 2 chars
+    const emailRegex =
+      /^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*\.[a-zA-Z]{2,}$/;
     return emailRegex.test(email);
   }
 

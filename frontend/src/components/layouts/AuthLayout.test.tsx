@@ -52,9 +52,9 @@ describe('AuthLayout', () => {
     expect(container).toBeTruthy();
   });
 
-  it('should accept custom className', () => {
+  it('should render with proper structure', () => {
     const { container } = render(
-      <AuthLayout title="Test" className="custom">
+      <AuthLayout title="Test">
         <div>Content</div>
       </AuthLayout>
     );

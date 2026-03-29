@@ -1,0 +1,11 @@
+{
+  "documentation": {
+    "auto_create_reports": false,
+    "auto_create_md_files": false,
+    "notes": "Usuario NO quiere archivos .md automáticos por cada tarea. Solo crear cuando explícitamente lo solicite."
+  },
+  "communication": {
+    "preferred_method": "chat",
+    "avoid": "archivos de reporte automáticos"
+  }
+}

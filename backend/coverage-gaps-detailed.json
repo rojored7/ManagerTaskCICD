@@ -1,0 +1,1182 @@
+[
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\controllers\\task.controller.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 73
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 98
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 10
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 70
+    },
+    "priority": 139
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\persistence\\mappers\\task.mapper.ts",
+    "statements": {
+      "pct": 11.9,
+      "uncovered": 74
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 34
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 10
+    },
+    "lines": {
+      "pct": 12.04,
+      "uncovered": 73
+    },
+    "priority": 110
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\persistence\\repositories\\task.repository.ts",
+    "statements": {
+      "pct": 44.44,
+      "uncovered": 65
+    },
+    "branches": {
+      "pct": 50,
+      "uncovered": 34
+    },
+    "functions": {
+      "pct": 38.09,
+      "uncovered": 13
+    },
+    "lines": {
+      "pct": 44.54,
+      "uncovered": 61
+    },
+    "priority": 104
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\user\\infrastructure\\persistence\\typeorm-user.repository.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 45
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 32
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 9
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 42
+    },
+    "priority": 76
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\task-response.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 52
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 14
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 51
+    },
+    "priority": 68
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\persistence\\repositories\\comment.repository.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 32
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 12
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 12
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 28
+    },
+    "priority": 58
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\application\\services\\task.service.ts",
+    "statements": {
+      "pct": 79.13,
+      "uncovered": 24
+    },
+    "branches": {
+      "pct": 47.36,
+      "uncovered": 60
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 78.76,
+      "uncovered": 24
+    },
+    "priority": 54
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\common\\infrastructure\\redis\\redis.service.ts",
+    "statements": {
+      "pct": 17.24,
+      "uncovered": 24
+    },
+    "branches": {
+      "pct": 15,
+      "uncovered": 17
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 8
+    },
+    "lines": {
+      "pct": 12,
+      "uncovered": 22
+    },
+    "priority": 46.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\database\\migrations\\1732500000000-AddTaskIndexes.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 34
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 34
+    },
+    "priority": 38
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\auth\\application\\services\\auth.service.ts",
+    "statements": {
+      "pct": 69.62,
+      "uncovered": 24
+    },
+    "branches": {
+      "pct": 52.77,
+      "uncovered": 17
+    },
+    "functions": {
+      "pct": 71.42,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 68.83,
+      "uncovered": 24
+    },
+    "priority": 36.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\task-filters.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 23
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 23
+    },
+    "priority": 33
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\application\\use-cases\\delete-task.use-case.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 24
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 10
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 22
+    },
+    "priority": 33
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\database\\migrations\\1732600000000-CreateTasksTable.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 27
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 27
+    },
+    "priority": 31
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\controllers\\search.controller.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 17
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 10
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 14
+    },
+    "priority": 25
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\cache\\task-cache.service.ts",
+    "statements": {
+      "pct": 94.35,
+      "uncovered": 7
+    },
+    "branches": {
+      "pct": 56.79,
+      "uncovered": 35
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 94.26,
+      "uncovered": 7
+    },
+    "priority": 24.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\file-attachment-response.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 20
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 4
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 20
+    },
+    "priority": 24
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\guards\\task-ownership.guard.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 18
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 8
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 16
+    },
+    "priority": 24
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\task.module.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 24
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 22
+    },
+    "priority": 22
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\comment-response.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 16
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 4
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 16
+    },
+    "priority": 20
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\database\\migrations\\1732600001000-CreateCommentsTable.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 15
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 15
+    },
+    "priority": 19
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\database\\migrations\\1732600002000-CreateFileAttachmentsTable.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 15
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 15
+    },
+    "priority": 19
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\persistence\\entities\\task.orm-entity.ts",
+    "statements": {
+      "pct": 78.78,
+      "uncovered": 7
+    },
+    "branches": {
+      "pct": 75,
+      "uncovered": 2
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 7
+    },
+    "lines": {
+      "pct": 85.71,
+      "uncovered": 4
+    },
+    "priority": 19
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\user\\infrastructure\\persistence\\user.entity.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 16
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 8
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 14
+    },
+    "priority": 18
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\app.module.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 17
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 15
+    },
+    "priority": 17
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\storage\\storage.module.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 13
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 6
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 11
+    },
+    "priority": 16
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\user\\domain\\value-objects\\password.vo.ts",
+    "statements": {
+      "pct": 75,
+      "uncovered": 8
+    },
+    "branches": {
+      "pct": 76.19,
+      "uncovered": 5
+    },
+    "functions": {
+      "pct": 66.66,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 77.41,
+      "uncovered": 7
+    },
+    "priority": 15.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\domain\\events\\file-attached.event.ts",
+    "statements": {
+      "pct": 20,
+      "uncovered": 8
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 20,
+      "uncovered": 8
+    },
+    "priority": 14
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\common\\health\\health.controller.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 9
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 7
+    },
+    "priority": 13
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\domain\\events\\comment-added.event.ts",
+    "statements": {
+      "pct": 22.22,
+      "uncovered": 7
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 22.22,
+      "uncovered": 7
+    },
+    "priority": 13
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\domain\\events\\task-status-changed.event.ts",
+    "statements": {
+      "pct": 22.22,
+      "uncovered": 7
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 22.22,
+      "uncovered": 7
+    },
+    "priority": 13
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\common\\exceptions\\business.exceptions.ts",
+    "statements": {
+      "pct": 69.23,
+      "uncovered": 4
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 1
+    },
+    "functions": {
+      "pct": 33.33,
+      "uncovered": 4
+    },
+    "lines": {
+      "pct": 69.23,
+      "uncovered": 4
+    },
+    "priority": 12.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\auth\\auth.module.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 13
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 11
+    },
+    "priority": 12
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\domain\\events\\task-completed.event.ts",
+    "statements": {
+      "pct": 25,
+      "uncovered": 6
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 25,
+      "uncovered": 6
+    },
+    "priority": 12
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\common\\core\\result.ts",
+    "statements": {
+      "pct": 63.15,
+      "uncovered": 7
+    },
+    "branches": {
+      "pct": 58.33,
+      "uncovered": 5
+    },
+    "functions": {
+      "pct": 80,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 63.15,
+      "uncovered": 7
+    },
+    "priority": 11.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\create-task.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 11
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 11
+    },
+    "priority": 11
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\events\\in-memory-event-bus.service.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 8
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "priority": 11
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\update-task.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 10
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 10
+    },
+    "priority": 10
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\config\\database.config.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "branches": {
+      "pct": 0,
+      "uncovered": 12
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 1
+    },
+    "priority": 9
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\auth\\application\\services\\jwt.service.ts",
+    "statements": {
+      "pct": 89.18,
+      "uncovered": 4
+    },
+    "branches": {
+      "pct": 60,
+      "uncovered": 8
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 88.57,
+      "uncovered": 4
+    },
+    "priority": 8
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\storage\\s3-storage.service.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 69.23,
+      "uncovered": 16
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 8
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\auth\\application\\use-cases\\register-user.use-case.ts",
+    "statements": {
+      "pct": 93.02,
+      "uncovered": 3
+    },
+    "branches": {
+      "pct": 84.61,
+      "uncovered": 4
+    },
+    "functions": {
+      "pct": 75,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 92.68,
+      "uncovered": 3
+    },
+    "priority": 7
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\persistence\\entities\\comment.orm-entity.ts",
+    "statements": {
+      "pct": 86.66,
+      "uncovered": 2
+    },
+    "branches": {
+      "pct": 66.66,
+      "uncovered": 4
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 91.66,
+      "uncovered": 1
+    },
+    "priority": 7
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\persistence\\entities\\file-attachment.orm-entity.ts",
+    "statements": {
+      "pct": 87.5,
+      "uncovered": 2
+    },
+    "branches": {
+      "pct": 62.5,
+      "uncovered": 3
+    },
+    "functions": {
+      "pct": 0,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 92.3,
+      "uncovered": 1
+    },
+    "priority": 6.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\domain\\events\\task-created.event.ts",
+    "statements": {
+      "pct": 77.77,
+      "uncovered": 2
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 33.33,
+      "uncovered": 2
+    },
+    "lines": {
+      "pct": 77.77,
+      "uncovered": 2
+    },
+    "priority": 6
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\add-comment.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "priority": 5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\infrastructure\\cache\\cache.module.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 7
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "priority": 5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\user\\user.module.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 7
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "priority": 5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\api\\dto\\change-status.dto.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 4
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 4
+    },
+    "priority": 4
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\common\\core\\value-object.ts",
+    "statements": {
+      "pct": 83.33,
+      "uncovered": 2
+    },
+    "branches": {
+      "pct": 75,
+      "uncovered": 2
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 83.33,
+      "uncovered": 2
+    },
+    "priority": 3
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\common\\health\\health.module.ts",
+    "statements": {
+      "pct": 0,
+      "uncovered": 5
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 0,
+      "uncovered": 3
+    },
+    "priority": 3
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\domain\\value-objects\\file-attachment.vo.ts",
+    "statements": {
+      "pct": 98.03,
+      "uncovered": 1
+    },
+    "branches": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "functions": {
+      "pct": 91.66,
+      "uncovered": 1
+    },
+    "lines": {
+      "pct": 98.03,
+      "uncovered": 1
+    },
+    "priority": 3
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\application\\use-cases\\create-task.use-case.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 88.88,
+      "uncovered": 4
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 2
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\auth\\api\\controllers\\auth.controller.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 83.33,
+      "uncovered": 3
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 1.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\common\\application\\services\\email.service.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 70,
+      "uncovered": 3
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 1.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\task\\domain\\value-objects\\priority.vo.ts",
+    "statements": {
+      "pct": 96.42,
+      "uncovered": 1
+    },
+    "branches": {
+      "pct": 93.75,
+      "uncovered": 1
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 96.42,
+      "uncovered": 1
+    },
+    "priority": 1.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\auth\\api\\guards\\jwt-auth.guard.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 87.5,
+      "uncovered": 2
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 1
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\app.controller.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 75,
+      "uncovered": 1
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 0.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\common\\filters\\http-exception.filter.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 90,
+      "uncovered": 1
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 0.5
+  },
+  {
+    "file": "C:\\Users\\Itac\\Proyectos\\PruebaAgents\\backend\\src\\modules\\user\\domain\\entities\\user.entity.ts",
+    "statements": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "branches": {
+      "pct": 96.55,
+      "uncovered": 1
+    },
+    "functions": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "lines": {
+      "pct": 100,
+      "uncovered": 0
+    },
+    "priority": 0.5
+  }
+]

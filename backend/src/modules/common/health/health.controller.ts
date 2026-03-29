@@ -30,7 +30,7 @@ export class HealthController {
       status: 'ok',
       timestamp: new Date().toISOString(),
       service: 'task-manager-api',
-      version: '1.0.0'
+      version: '1.0.0',
     };
   }
 }

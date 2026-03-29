@@ -17,13 +17,11 @@ describe('AuthController', () => {
 
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AuthController],
-      providers: [
-        { provide: AuthService, useValue: mockAuthService },
-      ],
+      providers: [{ provide: AuthService, useValue: mockAuthService }],
     }).compile();
 
     controller = module.get<AuthController>(AuthController);
-    authService = module.get(AuthService) as jest.Mocked<AuthService>;
+    authService = module.get(AuthService);
   });
 
   describe('POST /api/auth/register', () => {
@@ -58,9 +56,13 @@ describe('AuthController', () => {
         name: 'Test',
       };
 
-      authService.register.mockResolvedValue(Result.fail('Invalid email format'));
+      authService.register.mockResolvedValue(
+        Result.fail('Invalid email format'),
+      );
 
-      await expect(controller.register(dto)).rejects.toThrow(BadRequestException);
+      await expect(controller.register(dto)).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('debe lanzar BadRequestException cuando email ya existe', async () => {
@@ -70,10 +72,16 @@ describe('AuthController', () => {
         name: 'Test User',
       };
 
-      authService.register.mockResolvedValue(Result.fail('Email already exists'));
+      authService.register.mockResolvedValue(
+        Result.fail('Email already exists'),
+      );
 
-      await expect(controller.register(dto)).rejects.toThrow(BadRequestException);
-      await expect(controller.register(dto)).rejects.toThrow('Email already exists');
+      await expect(controller.register(dto)).rejects.toThrow(
+        BadRequestException,
+      );
+      await expect(controller.register(dto)).rejects.toThrow(
+        'Email already exists',
+      );
     });
   });
 
@@ -91,7 +99,7 @@ describe('AuthController', () => {
           id: 'user-123',
           email: 'test@example.com',
           name: 'Test User',
-          isVerified: true
+          isVerified: true,
         },
       };
 
@@ -112,7 +120,9 @@ describe('AuthController', () => {
 
       authService.login.mockResolvedValue(Result.fail('Invalid credentials'));
 
-      await expect(controller.login(dto)).rejects.toThrow(UnauthorizedException);
+      await expect(controller.login(dto)).rejects.toThrow(
+        UnauthorizedException,
+      );
     });
 
     it('debe lanzar UnauthorizedException cuando usuario no existe', async () => {
@@ -123,7 +133,9 @@ describe('AuthController', () => {
 
       authService.login.mockResolvedValue(Result.fail('User not found'));
 
-      await expect(controller.login(dto)).rejects.toThrow(UnauthorizedException);
+      await expect(controller.login(dto)).rejects.toThrow(
+        UnauthorizedException,
+      );
       await expect(controller.login(dto)).rejects.toThrow('User not found');
     });
   });

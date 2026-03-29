@@ -25,7 +25,6 @@ describe('Checkbox Component', () => {
   it('does not render label when not provided', () => {
     render(<Checkbox />);
 
-    const labels = screen.queryAllByText(/./); // Any text
     const labelElements = screen.queryAllByRole('label');
 
     expect(labelElements).toHaveLength(0);

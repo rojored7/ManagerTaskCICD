@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import {
   LogOut,
-  User,
   CheckCircle,
   AlertCircle,
   Home,

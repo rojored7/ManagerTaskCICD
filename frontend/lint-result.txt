@@ -1,0 +1,64 @@
+
+> frontend@0.0.0 lint
+> eslint . --ext ts,tsx || exit 0
+
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\auth\__tests__\ProtectedRoute.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\forms\__tests__\PasswordStrength.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\__tests__\Button.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\__tests__\Card.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\__tests__\Checkbox.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\__tests__\Input.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\__tests__\Skeleton.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\__tests__\Spinner.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\__tests__\Toast.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\PriorityBadge.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\StatusBadge.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\TaskCard.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\TaskFilters.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\TaskSearch.test.tsx
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\test\setup.ts
+  23:6   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:6   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  50:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\test\utils.tsx
+  51:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  82:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  87:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  91:72  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  92:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  99:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 24 problems (10 errors, 14 warnings)
+  0 errors and 14 warnings potentially fixable with the `--fix` option.
+

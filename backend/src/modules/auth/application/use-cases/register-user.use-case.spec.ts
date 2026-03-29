@@ -20,7 +20,9 @@ describe('RegisterUserUseCase', () => {
     };
 
     const mockEmailService = {
-      sendVerificationEmail: jest.fn().mockResolvedValue({ messageId: 'test-id' }),
+      sendVerificationEmail: jest
+        .fn()
+        .mockResolvedValue({ messageId: 'test-id' }),
       sendWelcomeEmail: jest.fn().mockResolvedValue({ messageId: 'test-id' }),
     };
 
@@ -55,10 +57,10 @@ describe('RegisterUserUseCase', () => {
       userRepository.findByEmail.mockResolvedValue(null);
       userRepository.save.mockResolvedValue({
         id: 'user-123',
-        email: Email.create(validDto.email).getValue() as Email,
-        password: Password.create(validDto.password).getValue() as Password,
-        password: Password.create(validDto.password).getValue() as Password,
-        password: Password.create(validDto.password).getValue() as Password,
+        email: Email.create(validDto.email).getValue(),
+        password: Password.create(validDto.password).getValue(),
+        password: Password.create(validDto.password).getValue(),
+        password: Password.create(validDto.password).getValue(),
         firstName: validDto.firstName,
         lastName: validDto.lastName,
       } as User);
@@ -82,7 +84,7 @@ describe('RegisterUserUseCase', () => {
     it('debe lanzar excepción si email ya existe', async () => {
       const existingUser = {
         id: 'existing-user',
-        email: Email.create(validDto.email).getValue() as Email,
+        email: Email.create(validDto.email).getValue(),
       } as User;
 
       userRepository.findByEmail.mockResolvedValue(existingUser);
@@ -99,7 +101,7 @@ describe('RegisterUserUseCase', () => {
       await useCase.execute(validDto);
 
       const saveCall = userRepository.save.mock.calls[0][0];
-      const password = saveCall.password as Password;
+      const password = saveCall.password;
 
       // Password debe estar hasheado (no debe ser el original)
       expect(password).toBeDefined();
@@ -110,7 +112,7 @@ describe('RegisterUserUseCase', () => {
       userRepository.findByEmail.mockResolvedValue(null);
       userRepository.save.mockResolvedValue({
         id: 'user-123',
-        email: Email.create(validDto.email).getValue() as Email,
+        email: Email.create(validDto.email).getValue(),
       } as User);
 
       await useCase.execute(validDto);

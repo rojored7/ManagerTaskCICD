@@ -33,7 +33,7 @@ vi.mock('@/components/ui/Toast', () => ({
 
 // Mock FormField
 vi.mock('@/components/forms/FormField', () => ({
-  FormField: (props: unknown) => <input data-testid="form-field" {...props} />,
+  FormField: (props: any) => <input data-testid="form-field" {...props} />,
 }));
 
 describe('ForgotPasswordPage', () => {

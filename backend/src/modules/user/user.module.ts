@@ -7,19 +7,19 @@ class MockUserRepository implements IUserRepository {
     return user;
   }
 
-  async findById(id: string): Promise<any> {
+  async findById(_id: string): Promise<any> {
     return null;
   }
 
-  async findByEmail(email: any): Promise<any> {
+  async findByEmail(_email: any): Promise<any> {
     return null;
   }
 
-  async exists(email: any): Promise<boolean> {
+  async exists(_email: any): Promise<boolean> {
     return false;
   }
 
-  async delete(id: string): Promise<boolean> {
+  async delete(_id: string): Promise<boolean> {
     return true;
   }
 }

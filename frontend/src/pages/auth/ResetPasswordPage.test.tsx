@@ -25,7 +25,7 @@ vi.mock('@/components/layouts/AuthLayout', () => ({
 
 // Mock PasswordInput
 vi.mock('@/components/forms/PasswordInput', () => ({
-  PasswordInput: (props: unknown) => <input data-testid="password-input" {...props} />,
+  PasswordInput: (props: any) => <input data-testid="password-input" {...props} />,
 }));
 
 // Mock PasswordStrength

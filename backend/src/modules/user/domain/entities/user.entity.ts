@@ -92,9 +92,11 @@ export class User {
       return Result.fail<User>('User name must be less than 100 characters');
     }
 
+    // New users always start with unverified email
     const user = new User({
       ...props,
       name: props.name.trim(),
+      isEmailVerified: false,
     });
 
     return Result.ok<User>(user);

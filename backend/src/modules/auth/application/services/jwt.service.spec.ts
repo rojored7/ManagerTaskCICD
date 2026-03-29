@@ -121,6 +121,34 @@ describe('JwtService', () => {
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJ1c2VyLTEyMyIsImlhdCI6MTYwMDAwMDAwMCwiZXhwIjoxNjAwMDAwOTAwfQ.fake';
       await expect(service.verifyAccessToken(expiredToken)).rejects.toThrow();
     });
+
+    it('debe rechazar token revocado', async () => {
+      const userId = 'user-123';
+      const token = await service.generateAccessToken(userId);
+
+      // Mock token as revoked
+      redisService.get.mockResolvedValue('1');
+
+      await expect(service.verifyAccessToken(token)).rejects.toThrow(
+        'Token has been revoked',
+      );
+    });
+  });
+
+  describe('verifyRefreshToken', () => {
+    it('debe verificar refresh token válido', () => {
+      const userId = 'user-123';
+      const token = service.generateRefreshToken(userId);
+      const decoded = service.verifyRefreshToken(token);
+
+      expect(decoded.userId).toBe(userId);
+    });
+
+    it('debe rechazar refresh token inválido', () => {
+      expect(() => service.verifyRefreshToken('invalid-token')).toThrow(
+        'Invalid refresh token',
+      );
+    });
   });
 
   describe('revokeToken', () => {
@@ -132,6 +160,14 @@ describe('JwtService', () => {
         expect.stringContaining('blacklist:'),
         '1',
         expect.any(Number),
+      );
+    });
+
+    it('debe rechazar token inválido sin exp', async () => {
+      const invalidToken = 'invalid-token-without-exp';
+
+      await expect(service.revokeToken(invalidToken)).rejects.toThrow(
+        'Invalid token',
       );
     });
 

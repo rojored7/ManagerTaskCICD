@@ -67,7 +67,6 @@ export class Password {
     return await bcrypt.compare(plainTextPassword, hashedPassword);
   }
 
-
   public async compare(plainTextPassword: string): Promise<boolean> {
     if (!this._isHashed) {
       throw new Error('Cannot compare with a non-hashed password');

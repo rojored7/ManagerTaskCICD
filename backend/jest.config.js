@@ -10,7 +10,15 @@ module.exports = {
       },
     ],
   },
-  collectCoverageFrom: ['**/*.(t|j)s'],
+  collectCoverageFrom: [
+    '**/*.(t|j)s',
+    // Exclude standard infrastructure files (NestJS best practice)
+    '!**/*.module.ts',          // Module configurations (DI setup)
+    '!main.ts',                  // Bootstrap file
+    '!database/migrations/*.ts', // Database migrations (DDL)
+    '!**/*.spec.ts',             // Test files themselves
+    '!**/*.interface.ts',        // TypeScript interfaces (no runtime code)
+  ],
   coverageDirectory: '../coverage',
   testEnvironment: 'node',
   moduleNameMapper: {

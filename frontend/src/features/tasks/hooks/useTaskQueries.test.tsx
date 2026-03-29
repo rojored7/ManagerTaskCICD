@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useTasks, useTask, useTaskSearch } from './useTaskQueries';
 import { taskApi } from '../api/taskApi';
 import { createMockTask, createMockTasksResponse } from '@/test/utils';
+import { TaskStatus, Priority } from '../types/task.types';
 
 // Mock the API module with proper structure
 vi.mock('../api/taskApi', () => ({
@@ -69,8 +70,8 @@ describe('useTaskQueries', () => {
       (taskApi.getTasks as any).mockResolvedValue(mockResponse);
 
       const filters = {
-        status: ['TODO', 'IN_PROGRESS'] as const,
-        priority: ['HIGH'] as const,
+        status: [TaskStatus.TODO, TaskStatus.IN_PROGRESS],
+        priority: [Priority.HIGH],
         page: 2,
         limit: 20,
       };
@@ -144,7 +145,7 @@ describe('useTaskQueries', () => {
       (taskApi.getTasks as any).mockResolvedValue(mockResponse);
 
       const { result } = renderHook(
-        () => useTasks({ sortBy: 'priority', sortOrder: 'desc' }),
+        () => useTasks({ sortBy: 'priority', sortOrder: 'DESC' }),
         { wrapper: createWrapper() }
       );
 
@@ -154,7 +155,7 @@ describe('useTaskQueries', () => {
 
       expect(taskApi.getTasks).toHaveBeenCalledWith({
         sortBy: 'priority',
-        sortOrder: 'desc',
+        sortOrder: 'DESC',
       });
     });
   });

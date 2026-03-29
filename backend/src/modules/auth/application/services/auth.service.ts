@@ -84,7 +84,8 @@ export class AuthService {
 
       return Result.ok<User>(savedUser);
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       return Result.fail<User>(`Registration failed: ${errorMessage}`);
     }
   }
@@ -129,7 +130,8 @@ export class AuthService {
         },
       });
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       return Result.fail<AuthResponse>(`Login failed: ${errorMessage}`);
     }
   }
@@ -149,7 +151,8 @@ export class AuthService {
 
       return Result.ok<User>(user);
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       return Result.fail<User>(`Invalid token: ${errorMessage}`);
     }
   }
@@ -165,9 +168,7 @@ export class AuthService {
 
       // Generate new tokens
       const newAccessToken = this.jwtService.generateAccessToken(user.id);
-      const newRefreshToken = this.jwtService.generateRefreshToken(
-        user.id,
-      );
+      const newRefreshToken = this.jwtService.generateRefreshToken(user.id);
 
       return Result.ok<AuthResponse>({
         accessToken: newAccessToken,
@@ -179,10 +180,9 @@ export class AuthService {
         },
       });
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      return Result.fail<AuthResponse>(
-        `Token refresh failed: ${errorMessage}`,
-      );
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      return Result.fail<AuthResponse>(`Token refresh failed: ${errorMessage}`);
     }
   }
 }

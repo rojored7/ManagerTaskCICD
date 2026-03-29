@@ -1,0 +1,20 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "../",
+  "testEnvironment": "node",
+  "testRegex": ".integration.spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "collectCoverageFrom": [
+    "src/**/*.(t|j)s",
+    "!src/**/*.spec.ts",
+    "!src/**/*.interface.ts",
+    "!src/**/index.ts",
+    "!src/main.ts"
+  ],
+  "coverageDirectory": "../coverage-integration",
+  "testTimeout": 30000,
+  "setupFilesAfterEnv": ["<rootDir>/test/integration.setup.ts"],
+  "verbose": true
+}

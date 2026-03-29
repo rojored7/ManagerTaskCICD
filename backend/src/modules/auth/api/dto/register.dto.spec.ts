@@ -72,7 +72,7 @@ describe('RegisterDto', () => {
 
     const errors = await validate(dto);
     expect(errors.length).toBeGreaterThan(0);
-    expect(errors.find(e => e.property === 'name')).toBeDefined();
+    expect(errors.find((e) => e.property === 'name')).toBeDefined();
   });
 
   it('debe rechazar nombre muy largo', async () => {
@@ -83,6 +83,6 @@ describe('RegisterDto', () => {
 
     const errors = await validate(dto);
     expect(errors.length).toBeGreaterThan(0);
-    expect(errors.find(e => e.property === 'name')).toBeDefined();
+    expect(errors.find((e) => e.property === 'name')).toBeDefined();
   });
 });

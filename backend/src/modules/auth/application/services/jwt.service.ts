@@ -64,7 +64,8 @@ export class JwtService {
 
       return decoded;
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       throw new Error(`Invalid token: ${errorMessage}`);
     }
   }
@@ -73,7 +74,8 @@ export class JwtService {
     try {
       return jwt.verify(token, this.refreshSecret) as JwtPayload;
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       throw new Error(`Invalid refresh token: ${errorMessage}`);
     }
   }

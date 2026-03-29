@@ -8,12 +8,10 @@ import {
   Calendar,
   BarChart,
   Shield,
-  Clock,
   Sparkles,
   ArrowRight,
   Star,
-  Zap,
-  Target
+  Zap
 } from 'lucide-react';
 
 export function LandingPage() {

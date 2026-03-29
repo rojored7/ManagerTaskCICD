@@ -1,0 +1,19 @@
+
+<--- Last few GCs --->
+
+[32724:00000253C50A7000]   121399 ms: Scavenge (interleaved) 8163.5 (8174.2) -> 8162.1 (8194.2) MB, pooled: 0 MB, 40.36 / 3.30 ms  (average mu = 0.229, current mu = 0.174) allocation failure; 
+[32724:00000253C50A7000]   126313 ms: Mark-Compact (reduce) 8168.4 (8194.5) -> 8166.2 (8171.0) MB, pooled: 0 MB, 4012.62 / 5.13 ms  (+ 496.5 ms in 99 steps since start of marking, biggest step 5.3 ms, walltime since start of marking 4680 ms) (average mu =
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF7CDC1C589 node::OnFatalError+1225
+ 2: 00007FF7CE85F017 v8::Function::NewInstance+423
+ 3: 00007FF7CE65F8C7 v8::base::AddressSpaceReservation::AddressSpaceReservation+322071
+ 4: 00007FF7CE6635D4 v8::base::AddressSpaceReservation::AddressSpaceReservation+337700
+ 5: 00007FF7CE67256C v8::internal::StrongRootAllocatorBase::deallocate_impl+16604
+ 6: 00007FF7CE671DAB v8::internal::StrongRootAllocatorBase::deallocate_impl+14619
+ 7: 00007FF7CFAD806D v8::base::UnsignedDivisionByConstant<unsigned __int64>+2791341
+ 8: 00007FF7CE65D390 v8::base::AddressSpaceReservation::AddressSpaceReservation+312544
+ 9: 00007FF7CE6E0F19 v8::Unlocker::~Unlocker+9273
+10: 00007FF7CE2567C2 v8::String::Value::~Value+141746
+11: 00000253FD7F733A 

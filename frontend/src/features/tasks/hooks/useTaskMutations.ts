@@ -171,7 +171,7 @@ export function useAddComment() {
   return useMutation({
     mutationFn: ({ taskId, data }: { taskId: string; data: CreateCommentDTO }) =>
       taskApi.addComment(taskId, data),
-    onSuccess: (newComment, { taskId }) => {
+    onSuccess: (_newComment, { taskId }) => {
       queryClient.invalidateQueries({ queryKey: TASK_QUERY_KEYS.comments(taskId) });
 
       toast.success('Comment added');

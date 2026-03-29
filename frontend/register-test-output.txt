@@ -1,0 +1,1013 @@
+
+> frontend@0.0.0 test
+> vitest RegisterPage.test.tsx --run
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90mC:/Users/Itac/Proyectos/PruebaAgents/frontend[39m
+
+ [31m❯[39m src/pages/auth/RegisterPage.test.tsx [2m([22m[2m16 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[33m 9475[2mms[22m[39m
+[31m       [31m×[31m should validate email format[39m[33m 1356[2mms[22m[39m
+[31m       [31m×[31m should show weak password strength[39m[32m 145[2mms[22m[39m
+[31m       [31m×[31m should show medium password strength[39m[32m 217[2mms[22m[39m
+[31m       [31m×[31m should show strong password strength[39m[32m 246[2mms[22m[39m
+[31m       [31m×[31m should navigate to verify-email on successful registration[39m[33m 2191[2mms[22m[39m
+[31m       [31m×[31m should disable form during submission[39m[32m 156[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/pages/auth/RegisterPage.test.tsx[2m > [22mRegisterPage[2m > [22mForm Validation[2m > [22mshould validate email format
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find an element with the text: /invalid email/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sm:mx-auto sm:w-full sm:max-w-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex justify-center"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mclass[39m=[32m"w-8 h-8 text-white"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mt-6 text-center text-3xl font-bold text-gray-900"[39m
+        [36m>[39m
+          [0mCreate your account[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-2 text-center text-sm text-gray-600"[39m
+        [36m>[39m
+          [0mStart managing your tasks efficiently[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-8 sm:mx-auto sm:w-full sm:max-w-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33maria-label[39m=[32m"Registration form"[39m
+            [33mclass[39m=[32m"space-y-4"[39m
+            [33mrole[39m=[32m"form"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid grid-cols-2 gap-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"firstName"[39m
+                [36m>[39m
+                  [0mFirst name[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                  [36m>[39m
+                    [0m*[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"relative"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-user h-5 w-5 text-gray-400"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"24"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"24"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"[39m
+                      [36m/>[39m
+                      [36m<circle[39m
+                        [33mcx[39m=[32m"12"[39m
+                        [33mcy[39m=[32m"7"[39m
+                        [33mr[39m=[32m"4"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</div>[39m
+                  [36m<input[39m
+                    [33maria-invalid[39m=[32m"false"[39m
+                    [33mautocomplete[39m=[32m"given-name"[39m
+                    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm pl-10"[39m
+                    [33mid[39m=[32m"firstName"[39m
+                    [33mname[39m=[32m"firstName"[39m
+                    [33mplaceholder[39m=[32m"John"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"lastName"[39m
+                [36m>[39m
+                  [0mLast name[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                  [36m>[39m
+                    [0m*[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"relative"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-invalid[39m=[32m"false"[39m
+                    [33mautocomplete[39m=[32m"family-name"[39m
+                    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"[39m
+                    [33mid[39m=[32m"lastName"[39m
+                    [33mname[39m=[32m"lastName"[39m
+                    [33mplaceholder[39m=[32m"Doe"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                [33mfor[39m=[32m"email"[39m
+              [36m>[39m
+                [0mEmail address[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                [36m>[39m
+                  [0m*[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"relative"[39m
+              [36m>[39...
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sm:mx-auto sm:w-full sm:max-w-md"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex justify-center"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"w-8 h-8 text-white"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"mt-6 text-center text-3xl font-bold text-gray-900"[39m
+          [36m>[39m
+            [0mCreate your account[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-2 text-center text-sm text-gray-600"[39m
+          [36m>[39m
+            [0mStart managing your tasks efficiently[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mt-8 sm:mx-auto sm:w-full sm:max-w-md"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10"[39m
+          [36m>[39m
+            [36m<form[39m
+              [33maria-label[39m=[32m"Registration form"[39m
+              [33mclass[39m=[32m"space-y-4"[39m
+              [33mrole[39m=[32m"form"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid grid-cols-2 gap-4"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-1"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                    [33mfor[39m=[32m"firstName"[39m
+                  [36m>[39m
+                    [0mFirst name[0m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                    [36m>[39m
+                      [0m*[0m
+                    [36m</span>[39m
+                  [36m</label>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"relative"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-user h-5 w-5 text-gray-400"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"24"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"24"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"[39m
+                        [36m/>[39m
+                        [36m<circle[39m
+                          [33mcx[39m=[32m"12"[39m
+                          [33mcy[39m=[32m"7"[39m
+                          [33mr[39m=[32m"4"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</div>[39m
+                    [36m<input[39m
+                      [33maria-invalid[39m=[32m"false"[39m
+                      [33mautocomplete[39m=[32m"given-name"[39m
+                      [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm pl-10"[39m
+                      [33mid[39m=[32m"firstName"[39m
+                      [33mname[39m=[32m"firstName"[39m
+                      [33mplaceholder[39m=[32m"John"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-1"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                    [33mfor[39m=[32m"lastName"[39m
+                  [36m>[39m
+                    [0mLast name[0m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                    [36m>[39m
+                      [0m*[0m
+                    [36m</span>[39m
+                  [36m</label>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"relative"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33maria-invalid[39m=[32m"false"[39m
+                      [33mautocomplete[39m=[32m"family-name"[39m
+                      [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"[39m
+                      [33mid[39m=[32m"lastName"[39m
+                      [33mname[39m=[32m"lastName"[39m
+                      [33mplaceholder[39m=[32m"Doe"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"email"[39m
+                [36m>[39m
+                  [0mEmail address[0m
+  ...
+[90m [2m❯[22m Proxy.waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[36m [2m❯[22m src/pages/auth/RegisterPage.test.tsx:[2m100:13[22m[39m
+    [90m 98|[39m       [35mawait[39m user[33m.[39m[34mclick[39m(submitButton)[33m;[39m
+    [90m 99|[39m
+    [90m100|[39m       [35mawait[39m [34mwaitFor[39m(() [33m=>[39m {
+    [90m   |[39m             [31m^[39m
+    [90m101|[39m         [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([36m/invalid email/i[39m))[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+    [90m102|[39m       })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/pages/auth/RegisterPage.test.tsx[2m > [22mRegisterPage[2m > [22mPassword Strength[2m > [22mshould show weak password strength
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).toHaveClass([22m[32m[32m"strength-weak"[32m[31m[2m)[22m
+
+Expected the element to have class:
+[32m  strength-weak[31m
+Received:
+[31m  mt-2 space-y-1[31m[39m
+[36m [2m❯[22m src/pages/auth/RegisterPage.test.tsx:[2m173:55[22m[39m
+    [90m171|[39m
+    [90m172|[39m       [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([36m/weak/i[39m))[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+    [90m173|[39m       expect(screen.getByTestId('password-strength')).toHaveClass('str…
+    [90m   |[39m                                                       [31m^[39m
+    [90m174|[39m     })[33m;[39m
+    [90m175|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/pages/auth/RegisterPage.test.tsx[2m > [22mRegisterPage[2m > [22mPassword Strength[2m > [22mshould show medium password strength
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find an element with the text: /medium/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sm:mx-auto sm:w-full sm:max-w-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex justify-center"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mclass[39m=[32m"w-8 h-8 text-white"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mt-6 text-center text-3xl font-bold text-gray-900"[39m
+        [36m>[39m
+          [0mCreate your account[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-2 text-center text-sm text-gray-600"[39m
+        [36m>[39m
+          [0mStart managing your tasks efficiently[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-8 sm:mx-auto sm:w-full sm:max-w-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33maria-label[39m=[32m"Registration form"[39m
+            [33mclass[39m=[32m"space-y-4"[39m
+            [33mrole[39m=[32m"form"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid grid-cols-2 gap-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"firstName"[39m
+                [36m>[39m
+                  [0mFirst name[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                  [36m>[39m
+                    [0m*[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"relative"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-user h-5 w-5 text-gray-400"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"24"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"24"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"[39m
+                      [36m/>[39m
+                      [36m<circle[39m
+                        [33mcx[39m=[32m"12"[39m
+                        [33mcy[39m=[32m"7"[39m
+                        [33mr[39m=[32m"4"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</div>[39m
+                  [36m<input[39m
+                    [33maria-invalid[39m=[32m"false"[39m
+                    [33mautocomplete[39m=[32m"given-name"[39m
+                    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm pl-10"[39m
+                    [33mid[39m=[32m"firstName"[39m
+                    [33mname[39m=[32m"firstName"[39m
+                    [33mplaceholder[39m=[32m"John"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"lastName"[39m
+                [36m>[39m
+                  [0mLast name[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                  [36m>[39m
+                    [0m*[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"relative"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-invalid[39m=[32m"false"[39m
+                    [33mautocomplete[39m=[32m"family-name"[39m
+                    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"[39m
+                    [33mid[39m=[32m"lastName"[39m
+                    [33mname[39m=[32m"lastName"[39m
+                    [33mplaceholder[39m=[32m"Doe"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                [33mfor[39m=[32m"email"[39m
+              [36m>[39m
+                [0mEmail address[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                [36m>[39m
+                  [0m*[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"relative"[39m
+              [36m>[39...
+[90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2m❯[22m src/pages/auth/RegisterPage.test.tsx:[2m183:21[22m[39m
+    [90m181|[39m       [35mawait[39m user[33m.[39m[34mtype[39m(passwordInput[33m,[39m [32m'Medium123'[39m)[33m;[39m
+    [90m182|[39m
+    [90m183|[39m       [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([36m/medium/i[39m))[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m184|[39m       expect(screen.getByTestId('password-strength')).toHaveClass('str…
+    [90m185|[39m     })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/pages/auth/RegisterPage.test.tsx[2m > [22mRegisterPage[2m > [22mPassword Strength[2m > [22mshould show strong password strength
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).toHaveClass([22m[32m[32m"strength-strong"[32m[31m[2m)[22m
+
+Expected the element to have class:
+[32m  strength-strong[31m
+Received:
+[31m  mt-2 space-y-1[31m[39m
+[36m [2m❯[22m src/pages/auth/RegisterPage.test.tsx:[2m195:55[22m[39m
+    [90m193|[39m
+    [90m194|[39m       [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([36m/strong/i[39m))[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+    [90m195|[39m       expect(screen.getByTestId('password-strength')).toHaveClass('str…
+    [90m   |[39m                                                       [31m^[39m
+    [90m196|[39m     })[33m;[39m
+    [90m197|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/pages/auth/RegisterPage.test.tsx[2m > [22mRegisterPage[2m > [22mForm Submission[2m > [22mshould navigate to verify-email on successful registration
+[31m[1mAssertionError[22m[39m: expected "vi.fn()" to be called with arguments: [ '/verify-email' ][90m
+
+Number of calls: [1m0[22m
+[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sm:mx-auto sm:w-full sm:max-w-md"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex justify-center"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"w-8 h-8 text-white"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"mt-6 text-center text-3xl font-bold text-gray-900"[39m
+          [36m>[39m
+            [0mCreate your account[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mt-2 text-center text-sm text-gray-600"[39m
+          [36m>[39m
+            [0mStart managing your tasks efficiently[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mt-8 sm:mx-auto sm:w-full sm:max-w-md"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10"[39m
+          [36m>[39m
+            [36m<form[39m
+              [33maria-label[39m=[32m"Registration form"[39m
+              [33mclass[39m=[32m"space-y-4"[39m
+              [33mrole[39m=[32m"form"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"grid grid-cols-2 gap-4"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-1"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                    [33mfor[39m=[32m"firstName"[39m
+                  [36m>[39m
+                    [0mFirst name[0m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                    [36m>[39m
+                      [0m*[0m
+                    [36m</span>[39m
+                  [36m</label>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"relative"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-user h-5 w-5 text-gray-400"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"24"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"24"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"[39m
+                        [36m/>[39m
+                        [36m<circle[39m
+                          [33mcx[39m=[32m"12"[39m
+                          [33mcy[39m=[32m"7"[39m
+                          [33mr[39m=[32m"4"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</div>[39m
+                    [36m<input[39m
+                      [33maria-invalid[39m=[32m"false"[39m
+                      [33mautocomplete[39m=[32m"given-name"[39m
+                      [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm pl-10"[39m
+                      [33mid[39m=[32m"firstName"[39m
+                      [33mname[39m=[32m"firstName"[39m
+                      [33mplaceholder[39m=[32m"John"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-1"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                    [33mfor[39m=[32m"lastName"[39m
+                  [36m>[39m
+                    [0mLast name[0m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                    [36m>[39m
+                      [0m*[0m
+                    [36m</span>[39m
+                  [36m</label>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"relative"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33maria-invalid[39m=[32m"false"[39m
+                      [33mautocomplete[39m=[32m"family-name"[39m
+                      [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"[39m
+                      [33mid[39m=[32m"lastName"[39m
+                      [33mname[39m=[32m"lastName"[39m
+                      [33mplaceholder[39m=[32m"Doe"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"email"[39m
+                [36m>[39m
+                  [0mEmail address[0m
+  ...
+[36m [2m❯[22m src/pages/auth/RegisterPage.test.tsx:[2m272:30[22m[39m
+    [90m270|[39m
+    [90m271|[39m       [35mawait[39m [34mwaitFor[39m(() [33m=>[39m {
+    [90m272|[39m         [34mexpect[39m(mockNavigate)[33m.[39m[34mtoHaveBeenCalledWith[39m([32m'/verify-email'[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m273|[39m       })[33m;[39m
+    [90m274|[39m     })[33m;[39m
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/pages/auth/RegisterPage.test.tsx[2m > [22mRegisterPage[2m > [22mLoading State[2m > [22mshould disable form during submission
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find an accessible element with the role "button" and name `/creating account/i`
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Create your account":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mt-6 text-center text-3xl font-bold text-gray-900"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-2 text-center text-sm text-gray-600"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  form:
+
+  Name "Registration form":
+  [36m<form[39m
+    [33maria-label[39m=[32m"Registration form"[39m
+    [33mclass[39m=[32m"space-y-4"[39m
+    [33mrole[39m=[32m"form"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "First name*":
+  [36m<input[39m
+    [33maria-invalid[39m=[32m"false"[39m
+    [33mautocomplete[39m=[32m"given-name"[39m
+    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm pl-10"[39m
+    [33mid[39m=[32m"firstName"[39m
+    [33mname[39m=[32m"firstName"[39m
+    [33mplaceholder[39m=[32m"John"[39m
+  [36m/>[39m
+
+  Name "Last name*":
+  [36m<input[39m
+    [33maria-invalid[39m=[32m"false"[39m
+    [33mautocomplete[39m=[32m"family-name"[39m
+    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"[39m
+    [33mid[39m=[32m"lastName"[39m
+    [33mname[39m=[32m"lastName"[39m
+    [33mplaceholder[39m=[32m"Doe"[39m
+  [36m/>[39m
+
+  Name "Email address*":
+  [36m<input[39m
+    [33maria-invalid[39m=[32m"false"[39m
+    [33mautocomplete[39m=[32m"email"[39m
+    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm pl-10"[39m
+    [33mid[39m=[32m"email"[39m
+    [33mname[39m=[32m"email"[39m
+    [33mplaceholder[39m=[32m"you@example.com"[39m
+    [33mtype[39m=[32m"email"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Show password":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Show password"[39m
+    [33mclass[39m=[32m"absolute inset-y-0 right-0 pr-3 flex items-center"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Show password":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Show password"[39m
+    [33mclass[39m=[32m"absolute inset-y-0 right-0 pr-3 flex items-center"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Create account":
+  [36m<button[39m
+    [33mclass[39m=[32m"inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary-600 text-white hover:bg-primary-700 h-10 px-4 py-2 w-full"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "I agree to the Terms of Service and Privacy Policy":
+  [36m<input[39m
+    [33mclass[39m=[32m"h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 mt-0.5"[39m
+    [33mid[39m=[32m"acceptTerms"[39m
+    [33mname[39m=[32m"acceptTerms"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Terms of Service":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-primary-600 hover:text-primary-500"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/terms"[39m
+  [36m/>[39m
+
+  Name "Privacy Policy":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-primary-600 hover:text-primary-500"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/privacy"[39m
+  [36m/>[39m
+
+  Name "Sign in":
+  [36m<a[39m
+    [33mclass[39m=[32m"text-primary-600 hover:text-primary-500 font-medium"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/login"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sm:mx-auto sm:w-full sm:max-w-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex justify-center"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mclass[39m=[32m"w-8 h-8 text-white"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"mt-6 text-center text-3xl font-bold text-gray-900"[39m
+        [36m>[39m
+          [0mCreate your account[0m
+        [36m</h2>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-2 text-center text-sm text-gray-600"[39m
+        [36m>[39m
+          [0mStart managing your tasks efficiently[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-8 sm:mx-auto sm:w-full sm:max-w-md"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33maria-label[39m=[32m"Registration form"[39m
+            [33mclass[39m=[32m"space-y-4"[39m
+            [33mrole[39m=[32m"form"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid grid-cols-2 gap-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"firstName"[39m
+                [36m>[39m
+                  [0mFirst name[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                  [36m>[39m
+                    [0m*[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"relative"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-user h-5 w-5 text-gray-400"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"24"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"24"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"[39m
+                      [36m/>[39m
+                      [36m<circle[39m
+                        [33mcx[39m=[32m"12"[39m
+                        [33mcy[39m=[32m"7"[39m
+                        [33mr[39m=[32m"4"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</div>[39m
+                  [36m<input[39m
+                    [33maria-invalid[39m=[32m"false"[39m
+                    [33mautocomplete[39m=[32m"given-name"[39m
+                    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm pl-10"[39m
+                    [33mid[39m=[32m"firstName"[39m
+                    [33mname[39m=[32m"firstName"[39m
+                    [33mplaceholder[39m=[32m"John"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                  [33mfor[39m=[32m"lastName"[39m
+                [36m>[39m
+                  [0mLast name[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                  [36m>[39m
+                    [0m*[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"relative"[39m
+                [36m>[39m
+                  [36m<input[39m
+                    [33maria-invalid[39m=[32m"false"[39m
+                    [33mautocomplete[39m=[32m"family-name"[39m
+                    [33mclass[39m=[32m"block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"[39m
+                    [33mid[39m=[32m"lastName"[39m
+                    [33mname[39m=[32m"lastName"[39m
+                    [33mplaceholder[39m=[32m"Doe"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-1"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"block text-sm font-medium text-gray-700"[39m
+                [33mfor[39m=[32m"email"[39m
+              [36m>[39m
+                [0mEmail address[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-danger-500 ml-1"[39m
+                [36m>[39m
+                  [0m*[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"relative"[39m
+              [36m>[39...
+[90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2m❯[22m src/pages/auth/RegisterPage.test.tsx:[2m330:35[22m[39m
+    [90m328|[39m       [35mconst[39m passwordInput [33m=[39m screen[33m.[39m[34mgetByTestId[39m([32m'password-input'[39m)[33m;[39m
+    [90m329|[39m       const confirmPasswordInput = screen.getByTestId('confirmPassword…
+    [90m330|[39m       const submitButton = screen.getByRole('button', { name: /creatin…
+    [90m   |[39m                                   [31m^[39m
+    [90m331|[39m
+    [90m332|[39m       [34mexpect[39m(firstNameInput)[33m.[39m[34mtoBeDisabled[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 00:03:32
+[2m   Duration [22m 11.53s[2m (transform 171ms, setup 226ms, import 447ms, tests 9.48s, environment 1.10s)[22m
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error workspace frontend@0.0.0
+npm error location C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest RegisterPage.test.tsx --run

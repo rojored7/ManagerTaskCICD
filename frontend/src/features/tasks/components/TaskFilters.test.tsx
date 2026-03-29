@@ -6,15 +6,17 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import { TaskFilters } from './TaskFilters';
+import { TaskStatus, Priority } from '../types/task.types';
 
 // Mock data
 const mockFilters = {
   status: [],
   priority: [],
-  dateRange: { from: undefined, to: undefined },
+  page: 1,
+  limit: 20,
 };
 
-const mockOnFilterChange = vi.fn();
+const mockOnChange = vi.fn();
 
 describe('TaskFilters', () => {
   describe('Rendering', () => {
@@ -22,7 +24,7 @@ describe('TaskFilters', () => {
       const { container } = render(
         <TaskFilters
           filters={mockFilters}
-          onFilterChange={mockOnFilterChange}
+          onChange={mockOnChange}
         />
       );
 
@@ -33,7 +35,7 @@ describe('TaskFilters', () => {
       const { container } = render(
         <TaskFilters
           filters={mockFilters}
-          onFilterChange={mockOnFilterChange}
+          onChange={mockOnChange}
         />
       );
 
@@ -44,7 +46,7 @@ describe('TaskFilters', () => {
       const { container } = render(
         <TaskFilters
           filters={mockFilters}
-          onFilterChange={mockOnFilterChange}
+          onChange={mockOnChange}
           className="custom-class"
         />
       );
@@ -56,40 +58,29 @@ describe('TaskFilters', () => {
   describe('Props', () => {
     it('should handle filters prop', () => {
       const filters = {
-        status: ['TODO'],
-        priority: ['HIGH'],
-        dateRange: { from: undefined, to: undefined },
+        status: [TaskStatus.TODO as TaskStatus],
+        priority: [Priority.HIGH as Priority],
+        page: 1,
+        limit: 20,
       };
 
       const { container } = render(
         <TaskFilters
           filters={filters}
-          onFilterChange={mockOnFilterChange}
+          onChange={mockOnChange}
         />
       );
 
       expect(container).toBeTruthy();
     });
 
-    it('should handle onFilterChange callback', () => {
+    it('should handle onChange callback', () => {
       const customCallback = vi.fn();
 
       const { container } = render(
         <TaskFilters
           filters={mockFilters}
-          onFilterChange={customCallback}
-        />
-      );
-
-      expect(container).toBeTruthy();
-    });
-
-    it('should handle isLoading prop', () => {
-      const { container } = render(
-        <TaskFilters
-          filters={mockFilters}
-          onFilterChange={mockOnFilterChange}
-          isLoading={true}
+          onChange={customCallback}
         />
       );
 
@@ -100,37 +91,28 @@ describe('TaskFilters', () => {
       const emptyFilters = {
         status: [],
         priority: [],
-        dateRange: { from: undefined, to: undefined },
+        page: 1,
+        limit: 20,
       };
 
       const { container } = render(
         <TaskFilters
           filters={emptyFilters}
-          onFilterChange={mockOnFilterChange}
+          onChange={mockOnChange}
         />
       );
 
       expect(container).toBeTruthy();
     });
 
-    it('should handle filter counts', () => {
+    it('should handle onClose callback', () => {
+      const onClose = vi.fn();
+
       const { container } = render(
         <TaskFilters
           filters={mockFilters}
-          onFilterChange={mockOnFilterChange}
-          statusCounts={{ PENDING: 5, IN_PROGRESS: 3 }}
-        />
-      );
-
-      expect(container).toBeTruthy();
-    });
-
-    it('should handle priority counts', () => {
-      const { container } = render(
-        <TaskFilters
-          filters={mockFilters}
-          onFilterChange={mockOnFilterChange}
-          priorityCounts={{ HIGH: 2, LOW: 4 }}
+          onChange={mockOnChange}
+          onClose={onClose}
         />
       );
 

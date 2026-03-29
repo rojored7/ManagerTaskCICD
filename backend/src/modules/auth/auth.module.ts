@@ -20,7 +20,13 @@ import { RedisService } from '../common/infrastructure/redis/redis.service';
     UserModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtService, JwtAuthGuard, ConfigService, RedisService],
+  providers: [
+    AuthService,
+    JwtService,
+    JwtAuthGuard,
+    ConfigService,
+    RedisService,
+  ],
   exports: [AuthService, JwtService, JwtAuthGuard],
 })
 export class AuthModule {}

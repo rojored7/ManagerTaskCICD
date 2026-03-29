@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { BrowserRouter, Routes, Route, MemoryRouter } from 'react-router-dom';
+import { Routes, Route, MemoryRouter } from 'react-router-dom';
 import { ProtectedRoute } from '../ProtectedRoute';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -73,7 +73,7 @@ describe('ProtectedRoute', () => {
       user: null,
     });
 
-    const { container } = render(
+    render(
       <MemoryRouter initialEntries={['/protected']}>
         <Routes>
           <Route path="/login" element={<div>Login Page</div>} />
@@ -96,11 +96,7 @@ describe('ProtectedRoute', () => {
       user: null,
     });
 
-    let capturedLocation: any = null;
-
     const LoginComponent = () => {
-      const location = window.location;
-      capturedLocation = location;
       return <div>Login Page</div>;
     };
 

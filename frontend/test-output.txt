@@ -1,0 +1,180 @@
+
+> frontend@0.0.0 test
+> vitest --run
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90mC:/Users/Itac/Proyectos/PruebaAgents/frontend[39m
+
+ [31m❯[39m src/pages/auth/LoginPage.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+Warning: A vi.mock("./pages/LandingPage") call in "C:/Users/Itac/Proyectos/PruebaAgents/frontend/src/App.test.tsx" is not at the top level of the module. Although it appears nested, it will be hoisted and executed before any tests run. Move it to the top level to reflect its actual execution order. This will become an error in a future version.
+See: https://vitest.dev/guide/mocking/modules#how-it-works
+ [31m❯[39m src/App.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m src/features/tasks/components/TaskFilters.test.tsx [2m([22m[2m22 tests[22m[2m | [22m[31m21 failed[39m[2m)[22m[33m 524[2mms[22m[39m
+[31m       [31m×[31m should render all status checkboxes[39m[32m 80[2mms[22m[39m
+[31m       [31m×[31m should handle status filter selection[39m[32m 11[2mms[22m[39m
+[31m       [31m×[31m should handle multiple status selections[39m[32m 28[2mms[22m[39m
+[31m       [31m×[31m should uncheck status when clicked again[39m[32m 15[2mms[22m[39m
+[31m       [31m×[31m should display status counts when provided[39m[32m 11[2mms[22m[39m
+[31m       [31m×[31m should render all priority checkboxes[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should handle priority filter selection[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should handle multiple priority selections[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should display priority counts when provided[39m[32m 9[2mms[22m[39m
+[31m       [31m×[31m should render date range inputs[39m[32m 9[2mms[22m[39m
+[31m       [31m×[31m should handle date range selection[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should validate date range (from <= to)[39m[32m 9[2mms[22m[39m
+[31m       [31m×[31m should display filter count badge[39m[32m 10[2mms[22m[39m
+[31m       [31m×[31m should clear all filters when reset is clicked[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should apply filters button[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should toggle filters visibility[39m[32m 10[2mms[22m[39m
+[31m       [31m×[31m should show active filter count when collapsed[39m[32m 6[2mms[22m[39m
+[31m       [31m×[31m should update controlled filters[39m[32m 101[2mms[22m[39m
+[31m       [31m×[31m should have proper ARIA labels[39m[32m 7[2mms[22m[39m
+[31m       [31m×[31m should support keyboard navigation[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should announce filter changes to screen readers[39m[32m 9[2mms[22m[39m
+ [31m❯[39m src/contexts/__tests__/AuthContext.test.tsx [2m([22m[2m17 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 608[2mms[22m[39m
+[31m       [31m×[31m should handle network errors during login[39m[32m 15[2mms[22m[39m
+[31m       [31m×[31m should successfully register new user[39m[32m 15[2mms[22m[39m
+ [31m❯[39m src/features/tasks/hooks/useTaskQueries.test.tsx [2m([22m[2m21 tests[22m[2m | [22m[31m12 failed[39m[2m)[22m[33m 1288[2mms[22m[39m
+[31m       [31m×[31m should fetch tasks successfully[39m[32m 180[2mms[22m[39m
+[31m       [31m×[31m should fetch single task successfully[39m[32m 2[2mms[22m[39m
+[31m       [31m×[31m should not fetch if id is empty[39m[32m 8[2mms[22m[39m
+[31m       [31m×[31m should not fetch if id is null[39m[32m 5[2mms[22m[39m
+[31m       [31m×[31m should handle error when task not found[39m[32m 2[2mms[22m[39m
+[31m       [31m×[31m should refetch when id changes[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should cache task data[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should not search if query is empty[39m[32m 6[2mms[22m[39m
+[31m       [31m×[31m should not search if query is too short[39m[32m 5[2mms[22m[39m
+[31m       [31m×[31m should have stale time configuration[39m[32m 78[2mms[22m[39m
+[31m       [31m×[31m should trim search query[39m[32m 82[2mms[22m[39m
+[31m       [31m×[31m should use correct query keys for caching[39m[32m 75[2mms[22m[39m
+ [31m❯[39m src/features/tasks/hooks/useTaskMutations.test.tsx [2m([22m[2m17 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[33m 3231[2mms[22m[39m
+[31m       [31m×[31m should call onSuccess callback[39m[33m 1046[2mms[22m[39m
+[31m       [31m×[31m should call onError callback[39m[33m 1013[2mms[22m[39m
+[31m       [31m×[31m should invalidate tasks query on success[39m[32m 82[2mms[22m[39m
+[31m       [31m×[31m should perform optimistic update[39m[32m 19[2mms[22m[39m
+[31m       [31m×[31m should invalidate relevant queries on success[39m[32m 79[2mms[22m[39m
+[31m       [31m×[31m should optimistically remove task from list[39m[32m 10[2mms[22m[39m
+[31m       [31m×[31m should invalidate queries on success[39m[32m 90[2mms[22m[39m
+[31m       [31m×[31m should handle status change error[39m[32m 96[2mms[22m[39m
+[31m       [31m×[31m should optimistically update status[39m[32m 61[2mms[22m[39m
+Not implemented: navigation to another Document
+ [31m❯[39m src/features/tasks/components/TaskCard.test.tsx [2m([22m[2m21 tests[22m[2m | [22m[31m13 failed[39m[2m)[22m[33m 2494[2mms[22m[39m
+[31m     [31m×[31m should display status badge with correct status[39m[32m 90[2mms[22m[39m
+[31m     [31m×[31m should display priority badge with correct priority[39m[32m 43[2mms[22m[39m
+[31m     [31m×[31m should display due date[39m[32m 57[2mms[22m[39m
+[31m     [31m×[31m should display attachment count when present[39m[32m 108[2mms[22m[39m
+[31m     [31m×[31m should display comment count when present[39m[32m 123[2mms[22m[39m
+[31m     [31m×[31m should display subtask progress when showSubtaskCount is true[39m[32m 74[2mms[22m[39m
+[31m     [31m×[31m should call onClick handler when clicked and onClick is provided[39m[33m 338[2mms[22m[39m
+[31m     [31m×[31m should apply selected styles when selected prop is true[39m[33m 353[2mms[22m[39m
+[31m     [31m×[31m should apply custom className[39m[32m 293[2mms[22m[39m
+[31m     [31m×[31m should highlight overdue tasks[39m[32m 26[2mms[22m[39m
+[31m     [31m×[31m should not highlight completed tasks as overdue[39m[32m 26[2mms[22m[39m
+[31m     [31m×[31m should handle different task statuses[39m[32m 32[2mms[22m[39m
+[31m     [31m×[31m should handle different task priorities[39m[32m 22[2mms[22m[39m
+ [31m❯[39m src/pages/auth/RegisterPage.test.tsx [2m([22m[2m16 tests[22m[2m | [22m[31m13 failed[39m[2m)[22m[33m 3009[2mms[22m[39m
+[31m       [31m×[31m should render registration form[39m[33m 1627[2mms[22m[39m
+[31m       [31m×[31m should render password strength indicator[39m[32m 70[2mms[22m[39m
+[31m       [31m×[31m should validate email format[39m[32m 85[2mms[22m[39m
+[31m       [31m×[31m should validate password requirements[39m[32m 85[2mms[22m[39m
+[31m       [31m×[31m should validate password confirmation match[39m[32m 61[2mms[22m[39m
+[31m       [31m×[31m should require terms acceptance[39m[32m 78[2mms[22m[39m
+[31m       [31m×[31m should show weak password strength[39m[32m 78[2mms[22m[39m
+[31m       [31m×[31m should show medium password strength[39m[32m 70[2mms[22m[39m
+[31m       [31m×[31m should show strong password strength[39m[32m 67[2mms[22m[39m
+[31m       [31m×[31m should call register with correct data on valid submission[39m[32m 68[2mms[22m[39m
+[31m       [31m×[31m should navigate to verify-email on successful registration[39m[32m 67[2mms[22m[39m
+[31m       [31m×[31m should display error message on registration failure[39m[32m 53[2mms[22m[39m
+[31m       [31m×[31m should disable form during submission[39m[32m 45[2mms[22m[39m
+ [31m❯[39m src/features/tasks/components/TaskList.test.tsx [2m([22m[2m29 tests[22m[2m | [22m[31m24 failed[39m[2m)[22m[33m 5683[2mms[22m[39m
+[31m       [31m×[31m should display loading skeleton when data is loading[39m[32m 288[2mms[22m[39m
+[31m       [31m×[31m should display loading spinner with loading message[39m[32m 79[2mms[22m[39m
+[31m       [31m×[31m should display error message when fetch fails[39m[32m 28[2mms[22m[39m
+[31m       [31m×[31m should display retry button on error[39m[33m 620[2mms[22m[39m
+[31m       [31m×[31m should display create task button in empty state[39m[33m 554[2mms[22m[39m
+[31m       [31m×[31m should display message when filters return no results[39m[32m 40[2mms[22m[39m
+[31m       [31m×[31m should display task count[39m[32m 54[2mms[22m[39m
+[31m       [31m×[31m should handle task selection[39m[32m 134[2mms[22m[39m
+[31m       [31m×[31m should handle task edit action[39m[33m 825[2mms[22m[39m
+[31m       [31m×[31m should handle task delete action[39m[33m 680[2mms[22m[39m
+[31m       [31m×[31m should display sort options[39m[32m 54[2mms[22m[39m
+[31m       [31m×[31m should handle sort change[39m[32m 48[2mms[22m[39m
+[31m       [31m×[31m should apply sort to task query[39m[32m 54[2mms[22m[39m
+[31m       [31m×[31m should display pagination controls when there are multiple pages[39m[33m 539[2mms[22m[39m
+[31m       [31m×[31m should handle next page navigation[39m[33m 500[2mms[22m[39m
+[31m       [31m×[31m should handle previous page navigation[39m[32m 266[2mms[22m[39m
+[31m       [31m×[31m should disable previous button on first page[39m[32m 250[2mms[22m[39m
+[31m       [31m×[31m should disable next button on last page[39m[32m 131[2mms[22m[39m
+[31m       [31m×[31m should apply search query[39m[32m 9[2mms[22m[39m
+[31m       [31m×[31m should render in grid view by default[39m[32m 10[2mms[22m[39m
+[31m       [31m×[31m should render in list view when specified[39m[32m 9[2mms[22m[39m
+[31m       [31m×[31m should handle view mode toggle[39m[32m 60[2mms[22m[39m
+[31m       [31m×[31m should have proper ARIA labels[39m[32m 118[2mms[22m[39m
+[31m       [31m×[31m should announce task count to screen readers[39m[32m 124[2mms[22m[39m
+ [31m❯[39m src/features/tasks/components/TaskForm.test.tsx [2m([22m[2m17 tests[22m[2m | [22m[31m12 failed[39m[2m)[22m[33m 12076[2mms[22m[39m
+[31m       [31m×[31m should validate title minimum length[39m[33m 1431[2mms[22m[39m
+[31m       [31m×[31m should validate title maximum length[39m[33m 4285[2mms[22m[39m
+[31m       [31m×[31m should create task on valid submission[39m[33m 1601[2mms[22m[39m
+[31m       [31m×[31m should handle tag addition[39m[32m 22[2mms[22m[39m
+[31m       [31m×[31m should remove tags when clicked[39m[32m 35[2mms[22m[39m
+[31m       [31m×[31m should render with task data in edit mode[39m[32m 17[2mms[22m[39m
+[31m       [31m×[31m should update task on valid submission[39m[33m 1314[2mms[22m[39m
+[31m       [31m×[31m should disable form during submission[39m[32m 153[2mms[22m[39m
+[31m       [31m×[31m should display error message on submission failure[39m[32m 18[2mms[22m[39m
+[31m       [31m×[31m should render all form fields[39m[32m 27[2mms[22m[39m
+[31m       [31m×[31m should handle priority selection[39m[32m 218[2mms[22m[39m
+[31m       [31m×[31m should validate estimated hours as positive number[39m[33m 1407[2mms[22m[39m
+ [31m❯[39m src/features/tasks/components/TaskSearch.test.tsx [2m([22m[2m27 tests[22m[2m | [22m[31m23 failed[39m[2m)[22m[33m 75493[2mms[22m[39m
+[31m       [31m×[31m should render search icon[39m[32m 43[2mms[22m[39m
+[31m       [31m×[31m should debounce search input[39m[33m 5024[2mms[22m[39m
+[31m       [31m×[31m should use custom debounce delay[39m[33m 5014[2mms[22m[39m
+[31m       [31m×[31m should cancel previous debounce on new input[39m[33m 5009[2mms[22m[39m
+[31m       [31m×[31m should handle empty search[39m[33m 5012[2mms[22m[39m
+[31m       [31m×[31m should show clear button when input has value[39m[33m 5003[2mms[22m[39m
+[31m       [31m×[31m should clear input when clear button is clicked[39m[33m 5011[2mms[22m[39m
+[31m       [31m×[31m should hide clear button after clearing[39m[33m 5002[2mms[22m[39m
+[31m       [31m×[31m should show loading spinner when isLoading is true[39m[32m 5[2mms[22m[39m
+[31m       [31m×[31m should disable input when loading[39m[32m 5[2mms[22m[39m
+[31m       [31m×[31m should work as controlled component[39m[32m 4[2mms[22m[39m
+[31m       [31m×[31m should call onChange in controlled mode[39m[33m 5016[2mms[22m[39m
+[31m       [31m×[31m should focus on Ctrl+K or Cmd+K[39m[33m 5007[2mms[22m[39m
+[31m       [31m×[31m should clear on Escape key[39m[33m 5004[2mms[22m[39m
+[31m       [31m×[31m should submit on Enter key[39m[33m 5016[2mms[22m[39m
+[31m       [31m×[31m should have proper ARIA attributes[39m[32m 4[2mms[22m[39m
+[31m       [31m×[31m should have accessible clear button[39m[33m 5005[2mms[22m[39m
+[31m       [31m×[31m should announce search results[39m[32m 43[2mms[22m[39m
+[31m       [31m×[31m should support screen reader announcements[39m[33m 5005[2mms[22m[39m
+[31m       [31m×[31m should display recent searches[39m[33m 5012[2mms[22m[39m
+[31m       [31m×[31m should select suggestion on click[39m[33m 5010[2mms[22m[39m
+[31m       [31m×[31m should display error message when provided[39m[32m 5[2mms[22m[39m
+[31m       [31m×[31m should clear error on new search[39m[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/App.test.tsx[2m [ src/App.test.tsx ][22m
+[31m[1mError[22m: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock[39m
+[36m [2m❯[22m src/App.tsx:[2m9:1[22m[39m
+    [90m  7|[39m
+    [90m  8|[39m [90m// Public pages[39m
+    [90m  9|[39m [35mimport[39m { [33mLandingPage[39m } [35mfrom[39m [32m'@/pages/LandingPage'[39m[33m;[39m
+    [90m   |[39m [31m^[39m
+    [90m 10|[39m [35mimport[39m { [33mLoginPage[39m } [35mfrom[39m [32m'@/pages/auth/LoginPage'[39m[33m;[39m
+    [90m 11|[39m [35mimport[39m { [33mRegisterPage[39m } [35mfrom[39m [32m'@/pages/auth/RegisterPage'[39m[33m;[39m
+
+[31m[1mCaused by: ReferenceError[22m: ThrowError is not defined[39m
+[36m [2m❯[22m src/App.test.tsx:[2m213:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/131]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/pages/auth/LoginPage.test.tsx[2m [ src/pages/auth/LoginPage.test.tsx ][22m
+[31m[1mError[22m: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] Error:[0m `await` is only allowed within async functions and at the top levels of modules
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/pages/auth/LoginPage.test.tsx:223:27 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m223 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m{[0m[38;5;249m [0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249mA[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249mh[0m[38;5;249m [0m[38;5;249m}[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0mawait[38;5;249m [0m[38;5;249mi[0m[38;5;249mm[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249m([0m[38;5;249m'[0m[38;5;249m@[0m[38;5;249m/[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249ms[0m[38;5;249m/[0m[38;5;249mA[0m[38;5;249mu[0m[38;5;249mt[0m[38;5;249mh[0m[38;5;249mC[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m'[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m    │[0m                           ──┬──  
+ [38;5;240m    │[0m                             ╰──── 
+ [38;5;240m    │[0m 
+ [38;5;240m    │[0m [38;5;115mHelp[0m: Either remove this `await` or add the `async` keyword to the enclosing function
+[38;5;

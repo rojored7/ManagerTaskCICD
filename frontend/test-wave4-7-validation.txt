@@ -1,0 +1,125 @@
+
+> frontend@0.0.0 test
+> vitest --run --no-coverage
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90mC:/Users/Itac/Proyectos/PruebaAgents/frontend[39m
+
+ [31m❯[39m src/features/tasks/components/TaskList.test.tsx [2m([22m[2m18 tests[22m[2m | [22m[31m18 failed[39m[2m)[22m[32m 191[2mms[22m[39m
+[31m     [31m×[31m should render without crashing[39m[32m 63[2mms[22m[39m
+[31m     [31m×[31m should handle tasks prop[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m should handle empty tasks array[39m[32m 16[2mms[22m[39m
+[31m     [31m×[31m should handle onTaskClick callback[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m should accept custom className[39m[32m 19[2mms[22m[39m
+[31m     [31m×[31m should handle isLoading prop[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should handle error prop[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should handle onRetry prop[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m should handle viewMode prop[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m should handle selectedTaskId prop[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should handle onEdit prop[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should handle onDelete prop[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m should handle sortBy prop[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m should handle sortOrder prop[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should handle pagination props[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should handle onPageChange prop[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should handle emptyMessage prop[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m should handle multiple props together[39m[32m 6[2mms[22m[39m
+ [31m❯[39m src/features/tasks/components/TaskForm.test.tsx [2m([22m[2m12 tests[22m[2m | [22m[31m12 failed[39m[2m)[22m[32m 174[2mms[22m[39m
+[31m     [31m×[31m should render without crashing[39m[32m 73[2mms[22m[39m
+[31m     [31m×[31m should handle onSubmit callback[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m should handle onCancel callback[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m should accept custom className[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m should handle isLoading prop[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m should handle isEdit mode[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m should handle initial values[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m should handle empty initial values[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should handle task prop[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m should handle submitButtonText prop[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m should handle disabled prop[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m should handle error prop[39m[32m 6[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 30 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould render without crashing
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle onSubmit callback
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle onCancel callback
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould accept custom className
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle isLoading prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle isEdit mode
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle initial values
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle empty initial values
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle task prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle submitButtonText prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle disabled prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskForm.test.tsx[2m > [22mTaskForm[2m > [22mshould handle error prop
+[31m[1mError[22m: useNavigate() may be used only in the context of a <Router> component.[39m
+[90m [2m❯[22m invariant ../node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs:[2m199:11[22m[39m
+[90m [2m❯[22m useNavigateUnstable ../node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs:[2m5609:3[22m[39m
+[90m [2m❯[22m useNavigate ../node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs:[2m5606:46[22m[39m
+[36m [2m❯[22m TaskForm src/features/tasks/components/TaskForm.tsx:[2m26:20[22m[39m
+    [90m 24|[39m
+    [90m 25|[39m export function TaskForm({ task, onSuccess, onCancel, isModal = false …
+    [90m 26|[39m   [35mconst[39m navigate [33m=[39m [34museNavigate[39m()[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m 27|[39m   [35mconst[39m isEditMode [33m=[39m [33m![39m[33m![39mtask[33m;[39m
+    [90m 28|[39m   [35mconst[39m [tags[33m,[39m setTags] [33m=[39m useState[33m<[39mstring[][33m>[39m(task[33m?.[39mtags [33m||[39m [])[33m;[39m
+[90m [2m❯[22m Object.react_stack_bottom_frame ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m25904:20[22m[39m
+[90m [2m❯[22m renderWithHooks ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m7662:22[22m[39m
+[90m [2m❯[22m updateFunctionComponent ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m10166:19[22m[39m
+[90m [2m❯[22m beginWork ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m11778:18[22m[39m
+[90m [2m❯[22m runWithFiberInDEV ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m874:13[22m[39m
+[90m [2m❯[22m performUnitOfWork ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m17641:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould render without crashing
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle tasks prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle empty tasks array
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle onTaskClick callback
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould accept custom className
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle isLoading prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle error prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle onRetry prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle viewMode prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle selectedTaskId prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle onEdit prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle onDelete prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle sortBy prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle sortOrder prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle pagination props
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle onPageChange prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle emptyMessage prop
+[41m[1m FAIL [22m[49m src/features/tasks/components/TaskList.test.tsx[2m > [22mTaskList[2m > [22mshould handle multiple props together
+[31m[1mError[22m: No QueryClient set, use QueryClientProvider to set one[39m
+[90m [2m❯[22m useQueryClient node_modules/@tanstack/react-query/src/QueryClientProvider.tsx:[2m18:10[22m[39m
+[90m [2m❯[22m useBaseQuery node_modules/@tanstack/react-query/src/useBaseQuery.ts:[2m54:17[22m[39m
+[90m [2m❯[22m useQuery node_modules/@tanstack/react-query/src/useQuery.ts:[2m51:9[22m[39m
+[36m [2m❯[22m useTasks src/features/tasks/hooks/useTaskQueries.ts:[2m28:10[22m[39m
+    [90m 26|[39m  */[39m
+    [90m 27|[39m [35mexport[39m [35mfunction[39m [34museTasks[39m(filters[33m?[39m[33m:[39m [33mTaskFilters[39m) {
+    [90m 28|[39m   [35mreturn[39m [34museQuery[39m({
+    [90m   |[39m          [31m^[39m
+    [90m 29|[39m     queryKey[33m:[39m [33mTASK_QUERY_KEYS[39m[33m.[39m[34mlist[39m(filters [33m||[39m {})[33m,[39m
+    [90m 30|[39m     queryFn[33m:[39m () [33m=>[39m taskApi[33m.[39m[34mgetTasks[39m(filters)[33m,[39m
+[90m [2m❯[22m TaskList src/features/tasks/components/TaskList.tsx:[2m48:59[22m[39m
+[90m [2m❯[22m Object.react_stack_bottom_frame ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m25904:20[22m[39m
+[90m [2m❯[22m renderWithHooks ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m7662:22[22m[39m
+[90m [2m❯[22m updateFunctionComponent ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m10166:19[22m[39m
+[90m [2m❯[22m beginWork ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m11778:18[22m[39m
+[90m [2m❯[22m runWithFiberInDEV ../node_modules/react-dom/cjs/react-dom-client.development.js:[2m874:13[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m20 passed[39m[22m[90m (22)[39m
+[2m      Tests [22m [1m[31m30 failed[39m[22m[2m | [22m[1m[32m300 passed[39m[22m[90m (330)[39m
+[2m   Start at [22m 13:43:15
+[2m   Duration [22m 11.22s[2m (transform 6.01s, setup 15.35s, import 18.55s, tests 16.92s, environment 67.91s)[22m
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error workspace frontend@0.0.0
+npm error location C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest --run --no-coverage

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { toast } from '../Toast';
 
 // Since Toast depends on the sonner library, we'll test the exported API

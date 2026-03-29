@@ -153,9 +153,7 @@ describe('AuthService', () => {
       const user = User.create({ email, password, name: 'Test' }).getValue();
 
       // Mock the password module to return false for comparison
-      jest
-        .spyOn(Password.prototype, 'comparePassword')
-        .mockReturnValue(false);
+      jest.spyOn(Password.prototype, 'comparePassword').mockReturnValue(false);
 
       userRepository.findByEmail.mockReturnValue(user);
 
@@ -223,6 +221,103 @@ describe('AuthService', () => {
 
       expect(result.isFailure).toBe(true);
       expect(result.error).toContain('User not found');
+    });
+  });
+
+  describe('refreshTokens', () => {
+    it('debe refrescar tokens correctamente', async () => {
+      const userId = 'user-123';
+      const refreshToken = 'valid-refresh-token';
+      const user = User.reconstitute({
+        id: userId,
+        email: Email.create('test@example.com').getValue(),
+        password: Password.create('Test1234').getValue(),
+        name: 'Test User',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        isEmailVerified: true,
+      });
+
+      jwtService.verifyRefreshToken.mockReturnValue({ userId });
+      userRepository.findById.mockReturnValue(user);
+      jwtService.generateAccessToken.mockReturnValue('new-access-token');
+      jwtService.generateRefreshToken.mockReturnValue('new-refresh-token');
+
+      const result = await service.refreshTokens(refreshToken);
+
+      expect(result.isSuccess).toBe(true);
+      expect(result.getValue().accessToken).toBe('new-access-token');
+      expect(result.getValue().refreshToken).toBe('new-refresh-token');
+      expect(result.getValue().user.id).toBe(userId);
+      expect(result.getValue().user.email).toBe('test@example.com');
+    });
+
+    it('debe rechazar refresh token inválido', async () => {
+      jwtService.verifyRefreshToken.mockRejectedValue(
+        new Error('Invalid refresh token'),
+      );
+
+      const result = await service.refreshTokens('invalid-token');
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Token refresh failed');
+      expect(result.error).toContain('Invalid refresh token');
+    });
+
+    it('debe rechazar si usuario no existe después de verificar token', async () => {
+      jwtService.verifyRefreshToken.mockReturnValue({ userId: 'user-123' });
+      userRepository.findById.mockReturnValue(null);
+
+      const result = await service.refreshTokens('valid-refresh-token');
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('User not found');
+    });
+  });
+
+  describe('register - additional error paths', () => {
+    it('debe manejar errores inesperados durante el registro', async () => {
+      const registerDto = {
+        email: 'test@example.com',
+        password: 'Test1234',
+        name: 'Test User',
+      };
+
+      userRepository.exists.mockReturnValue(false);
+      userRepository.save.mockRejectedValue(new Error('Database error'));
+
+      const result = await service.register(registerDto);
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Registration failed');
+      expect(result.error).toContain('Database error');
+    });
+  });
+
+  describe('login - additional error paths', () => {
+    it('debe rechazar cuando el email es inválido durante login', async () => {
+      const result = await service.login({
+        email: 'invalid-email',
+        password: 'Test1234',
+      });
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Invalid credentials');
+    });
+
+    it('debe manejar errores inesperados durante el login', async () => {
+      userRepository.findByEmail.mockRejectedValue(
+        new Error('Database connection lost'),
+      );
+
+      const result = await service.login({
+        email: 'test@example.com',
+        password: 'Test1234',
+      });
+
+      expect(result.isFailure).toBe(true);
+      expect(result.error).toContain('Login failed');
+      expect(result.error).toContain('Database connection lost');
     });
   });
 });
