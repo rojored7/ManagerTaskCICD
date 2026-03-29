@@ -28,11 +28,11 @@
   },
   "lint-staged": {
     "backend/**/*.{ts,tsx}": [
-      "eslint --fix --max-warnings 0",
+      "cd backend && npx eslint --fix --max-warnings 0",
       "prettier --write"
     ],
     "frontend/**/*.{ts,tsx,js,jsx}": [
-      "eslint --fix --max-warnings 0",
+      "cd frontend && npx eslint --fix --max-warnings 0",
       "prettier --write"
     ],
     "**/*.{json,css,scss,md,yml,yaml}": [
