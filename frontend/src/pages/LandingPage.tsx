@@ -13,11 +13,7 @@ import {
   ArrowRight,
   Star,
   Zap,
-  Target,
-  TrendingUp,
-  Award,
-  Globe,
-  Lock
+  Target
 } from 'lucide-react';
 
 export function LandingPage() {

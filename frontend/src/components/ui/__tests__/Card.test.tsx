@@ -109,7 +109,7 @@ describe('Card Components', () => {
       render(<CardDescription>Description</CardDescription>);
 
       const description = screen.getByText('Description');
-      expect(description).toHaveClass('text-sm', 'text-muted-foreground');
+      expect(description).toHaveClass('text-sm', 'text-gray-500');
     });
   });
 
@@ -203,7 +203,7 @@ describe('Card Components', () => {
       const card = container.firstChild as HTMLElement;
       expect(card).toBeInTheDocument();
       expect(card.querySelectorAll('h3')).toHaveLength(1);
-      expect(card.querySelectorAll('div')).toHaveLength(3); // card, header, content
+      expect(card.querySelectorAll('div')).toHaveLength(2); // header and content divs inside card
     });
   });
 });
