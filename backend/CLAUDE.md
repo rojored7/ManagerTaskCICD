@@ -24,6 +24,80 @@ Work is ONLY complete when ALL of the following are ✅:
 
 ---
 
+## 🔒 HOOK ENFORCEMENT: Automated Quality Gates
+
+### Why HOOKS?
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  PROBLEM: Agents report "complete" without verification │
+│  SOLUTION: HOOKS validate AUTOMATICALLY                 │
+│                                                          │
+│  PRE-HOOK: Validates BEFORE work starts                 │
+│  POST-HOOK: Validates AFTER work completes              │
+│                                                          │
+│  If hook exits 1 = Work BLOCKED/REJECTED                │
+└─────────────────────────────────────────────────────────┘
+```
+
+### PRE-HOOK: Run BEFORE Starting Work
+
+**Purpose**: Verify system is ready (no regressions, infrastructure UP, existing tests pass)
+
+```bash
+cd backend
+./scripts/pre-hook-wave-{N}.sh
+```
+
+**What it validates**:
+- ✅ PostgreSQL and Redis are running
+- ✅ Backend compiles with 0 errors
+- ✅ All existing tests pass (no regressions)
+- ✅ Coverage meets threshold
+- ✅ Linting is clean
+
+**If pre-hook fails (exit 1)**: CANNOT start work - fix issues first
+
+### POST-HOOK: Run AFTER Completing Work
+
+**Purpose**: Verify work is ACTUALLY complete (100% tests, 100% coverage, 0 errors)
+
+```bash
+cd backend
+./scripts/post-hook-wave-{N}.sh
+```
+
+**What it validates**:
+- ✅ Backend compiles with 0 errors
+- ✅ ALL tests pass (100%)
+- ✅ Coverage is 100%
+- ✅ Linting is clean
+- ✅ Integration tests pass (if applicable)
+
+**If post-hook fails (exit 1)**: Work is REJECTED - fix issues, DON'T report "complete"
+
+### MANDATORY: Include Hook Results in Reports
+
+Every report MUST include PRE-HOOK and POST-HOOK validation:
+
+```markdown
+## PRE-HOOK Validation
+```bash
+$ ./scripts/pre-hook-wave-2.sh
+✅ PRE-HOOK PASSED: System ready
+```
+
+## POST-HOOK Validation
+```bash
+$ ./scripts/post-hook-wave-2.sh
+✅✅✅ POST-HOOK PASSED: Wave 2 is COMPLETE ✅✅✅
+```
+```
+
+See `docs/INICIALIZACION_FRAMEWORK.md` for complete hook scripts and implementation.
+
+---
+
 ## 🚀 Quick Start Validation
 
 Before committing ANY code, run:

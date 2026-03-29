@@ -133,7 +133,7 @@ describe('AuthContext', () => {
       const { result } = renderHook(() => useAuth(), { wrapper });
 
       await act(async () => {
-        await result.current.login('test@example.com', 'password123', true);
+        await result.current.login('test@example.com', 'password123');
       });
 
       expect(mockApi.post).toHaveBeenCalledWith('/auth/login', {
@@ -239,8 +239,7 @@ describe('AuthContext', () => {
     const registerData = {
       email: 'newuser@example.com',
       password: 'SecurePass123!',
-      firstName: 'Jane',
-      lastName: 'Smith',
+      name: 'Jane Smith',
     };
 
     it('should successfully register new user', async () => {

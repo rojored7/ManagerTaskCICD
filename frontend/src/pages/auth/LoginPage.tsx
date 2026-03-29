@@ -21,6 +21,7 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 export function LoginPage() {
   const [loading, setLoading] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
   const { login } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -36,14 +37,17 @@ export function LoginPage() {
 
   const onSubmit = async (data: LoginFormData) => {
     setLoading(true);
+    setLoginError(null);
     try {
-      await login(data.email, data.password, data.rememberMe);
-      
+      await login(data.email, data.password);
+
       // Redirect to intended destination or dashboard
       const from = (location.state as any)?.from?.pathname || '/dashboard';
       navigate(from, { replace: true });
-    } catch (error) {
-      // Error is handled by AuthContext
+    } catch (error: any) {
+      // Set error message for display
+      const errorMessage = error?.response?.data?.message || 'Invalid credentials';
+      setLoginError(errorMessage);
       console.error('Login error:', error);
     } finally {
       setLoading(false);
@@ -56,6 +60,11 @@ export function LoginPage() {
       subtitle="Sign in to your account to continue"
     >
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        {loginError && (
+          <div className="rounded-md bg-red-50 p-4 border border-red-200">
+            <p className="text-sm text-red-800">{loginError}</p>
+          </div>
+        )}
         <FormField
           label="Email address"
           type="email"

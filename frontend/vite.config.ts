@@ -6,11 +6,11 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3011,  // Port assigned for frontend in Wave 2
+    port: 3010,  // Port from runtime-infrastructure.json
     host: true,  // Listen on all interfaces (needed for Docker)
     proxy: {
       '/api': {
-        target: 'http://localhost:8011',  // Backend API port from Wave 3 spec
+        target: 'http://localhost:8020',  // Backend API port (current running instance)
         changeOrigin: true,
         secure: false
       }

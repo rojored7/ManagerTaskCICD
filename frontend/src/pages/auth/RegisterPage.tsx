@@ -13,9 +13,10 @@ import { Mail, User } from 'lucide-react';
 
 // Validation schema
 const registerSchema = z.object({
-  email: z.string().email('Please enter a valid email address'),
+  email: z.string().min(1, 'Email is required').email('Please enter a valid email address'),
   password: z
     .string()
+    .min(1, 'Password is required')
     .min(8, 'Password must be at least 8 characters')
     .regex(/[A-Z]/, 'Password must contain an uppercase letter')
     .regex(/[a-z]/, 'Password must contain a lowercase letter')
@@ -58,8 +59,7 @@ export function RegisterPage() {
       await registerUser({
         email: data.email,
         password: data.password,
-        firstName: data.firstName,
-        lastName: data.lastName
+        name: `${data.firstName} ${data.lastName}`.trim()
       });
     } catch (error) {
       // Error is handled by AuthContext

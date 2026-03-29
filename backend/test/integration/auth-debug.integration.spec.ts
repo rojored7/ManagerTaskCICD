@@ -63,8 +63,7 @@ describe('Auth Debug Integration', () => {
       .send({
         email: testEmail,
         password: 'Test1234!',
-        firstName: 'Debug',
-        lastName: 'Test',
+        name: 'Debug Test',
       })) as unknown as ApiResponse<RegisterResponseDto>;
 
     console.log(`Status: ${response.status}`);
@@ -82,8 +81,7 @@ describe('Auth Debug Integration', () => {
     await request(app.getHttpServer()).post('/api/auth/register').send({
       email: testEmail,
       password: 'Test1234!',
-      firstName: 'Debug',
-      lastName: 'Test',
+      name: 'Debug Test',
     });
 
     // Then login
@@ -112,8 +110,7 @@ describe('Auth Debug Integration', () => {
       .send({
         email: testEmail,
         password: 'Test1234!',
-        firstName: 'Debug',
-        lastName: 'Test',
+        name: 'Debug Test',
       })) as unknown as ApiResponse<RegisterResponseDto>;
 
     const loginResponse = (await request(app.getHttpServer())

@@ -106,11 +106,7 @@ export class AuthService {
       }
 
       // Verify password
-      const hashedPassword = await user.password.getHashedValue();
-      const isValid = await user.password.comparePassword(
-        dto.password,
-        hashedPassword,
-      );
+      const isValid = await user.password.compare(dto.password);
 
       if (!isValid) {
         return Result.fail<AuthResponse>('Invalid credentials');

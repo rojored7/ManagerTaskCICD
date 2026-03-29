@@ -124,6 +124,7 @@ function UserProfile({ user, onLogout }: { user: any; onLogout: () => void }) {
             variant="ghost"
             size="sm"
             className="w-full mt-3"
+            data-testid="logout-button"
           >
             <LogOut className="h-4 w-4 mr-2" />
             Logout

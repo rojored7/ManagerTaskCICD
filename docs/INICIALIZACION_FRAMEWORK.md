@@ -419,6 +419,506 @@ cd frontend && npm run dev
 
 ---
 
+## 🔒 HOOKS OBLIGATORIOS: ENFORCEMENT DE 100%
+
+### ⚠️ REGLA ABSOLUTA: HOOKS NO SON OPCIONALES
+
+**CADA wave, CADA agent, CADA tarea DEBE tener**:
+1. **PRE-HOOK**: Valida ANTES de empezar
+2. **POST-HOOK**: Valida DESPUÉS de terminar
+
+**Si hook falla (exit 1) = Trabajo BLOQUEADO/RECHAZADO**
+
+---
+
+### 🚨 PRE-HOOK REQUIREMENTS
+
+Un **PRE-HOOK** se ejecuta ANTES de empezar cualquier trabajo en un wave.
+
+#### Propósito del Pre-Hook
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  PRE-HOOK = "¿Está el sistema listo para trabajar?"    │
+│                                                          │
+│  ✅ Valida que no hay regresiones                        │
+│  ✅ Valida que la infraestructura está UP                │
+│  ✅ Valida que todos los tests existentes pasan          │
+│  ✅ Valida que el código actual compila                  │
+│                                                          │
+│  Si PRE-HOOK falla → NO puedes empezar el wave          │
+└─────────────────────────────────────────────────────────┘
+```
+
+#### Pre-Hook Script (Backend)
+
+**Ubicación**: `backend/scripts/pre-hook-wave-{N}.sh`
+
+```bash
+#!/bin/bash
+# PRE-HOOK for Wave {N}
+# This script MUST pass (exit 0) before starting the wave
+
+set -e  # Exit on any error
+
+echo "🔍 PRE-HOOK WAVE {N}: Validating system readiness..."
+
+# 1. Verify infrastructure is UP
+echo "📊 Checking infrastructure..."
+docker ps | grep postgres || { echo "❌ PostgreSQL not running"; exit 1; }
+docker ps | grep redis || { echo "❌ Redis not running"; exit 1; }
+
+# 2. Verify backend compiles
+echo "🏗️  Verifying compilation..."
+npm run build || { echo "❌ Backend does not compile"; exit 1; }
+
+# 3. Run ALL existing tests (no regressions)
+echo "🧪 Running existing tests..."
+npm test || { echo "❌ Tests failing - fix regressions first"; exit 1; }
+
+# 4. Verify coverage threshold
+echo "📊 Checking coverage..."
+npm test -- --coverage --silent | grep "All files" | awk '{if ($2 < 80) exit 1}' || {
+  echo "❌ Coverage below 80%"
+  exit 1
+}
+
+# 5. Verify linting
+echo "🔍 Checking linting..."
+npm run lint || { echo "❌ Linting errors found"; exit 1; }
+
+echo "✅ PRE-HOOK PASSED: System ready for Wave {N}"
+exit 0
+```
+
+#### Pre-Hook Script (Frontend)
+
+**Ubicación**: `frontend/scripts/pre-hook-wave-{N}.sh`
+
+```bash
+#!/bin/bash
+# PRE-HOOK for Wave {N} (Frontend)
+
+set -e
+
+echo "🔍 PRE-HOOK WAVE {N}: Validating frontend readiness..."
+
+# 1. Verify TypeScript types
+echo "📝 Checking TypeScript..."
+npm run type-check || { echo "❌ TypeScript errors"; exit 1; }
+
+# 2. Verify build
+echo "🏗️  Verifying build..."
+npm run build || { echo "❌ Build failed"; exit 1; }
+
+# 3. Run ALL existing tests
+echo "🧪 Running existing tests..."
+npm test -- --run || { echo "❌ Tests failing"; exit 1; }
+
+# 4. Verify coverage
+echo "📊 Checking coverage..."
+npm test -- --coverage --run --silent | grep "All files" | awk '{if ($2 < 100) exit 1}' || {
+  echo "❌ Coverage not 100%"
+  exit 1
+}
+
+# 5. Verify linting
+echo "🔍 Checking linting..."
+npm run lint || { echo "❌ Linting errors"; exit 1; }
+
+echo "✅ PRE-HOOK PASSED: Frontend ready for Wave {N}"
+exit 0
+```
+
+#### Cómo Usar Pre-Hooks
+
+**ANTES de empezar cada wave**:
+
+```bash
+# Backend Wave
+cd backend
+./scripts/pre-hook-wave-2.sh
+
+# Si exit 0: ✅ Puedes empezar
+# Si exit 1: ❌ ARREGLA los problemas primero, NO continúes
+```
+
+**En tu reporte, DEBES incluir**:
+
+```markdown
+## PRE-HOOK Validation
+
+### Command
+```bash
+$ ./scripts/pre-hook-wave-2.sh
+
+🔍 PRE-HOOK WAVE 2: Validating system readiness...
+📊 Checking infrastructure... ✅
+🏗️  Verifying compilation... ✅
+🧪 Running existing tests... ✅ (44 tests passing)
+📊 Checking coverage... ✅ (93.41%)
+🔍 Checking linting... ✅
+✅ PRE-HOOK PASSED: System ready for Wave 2
+```
+
+**Status**: ✅ PASSED - Safe to start Wave 2
+```
+
+---
+
+### ✅ POST-HOOK REQUIREMENTS
+
+Un **POST-HOOK** se ejecuta DESPUÉS de completar el trabajo de un wave.
+
+#### Propósito del Post-Hook
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  POST-HOOK = "¿El trabajo está REALMENTE completado?"  │
+│                                                          │
+│  ✅ Valida que TODOS los tests pasan (100%)             │
+│  ✅ Valida que coverage es 100%                          │
+│  ✅ Valida que el backend compila (0 errores)            │
+│  ✅ Valida que no hay regresiones                        │
+│  ✅ Valida que linting está limpio                       │
+│                                                          │
+│  Si POST-HOOK falla → Trabajo RECHAZADO                 │
+│  Si POST-HOOK pasa → Trabajo ACEPTADO                   │
+└─────────────────────────────────────────────────────────┘
+```
+
+#### Post-Hook Script (Backend)
+
+**Ubicación**: `backend/scripts/post-hook-wave-{N}.sh`
+
+```bash
+#!/bin/bash
+# POST-HOOK for Wave {N}
+# This script MUST pass (exit 0) to mark wave as complete
+
+set -e  # Exit on any error
+
+echo "🔍 POST-HOOK WAVE {N}: Validating wave completion..."
+
+FAILED_GATES=()
+
+# GATE 1: Backend MUST compile with 0 errors
+echo "🏗️  GATE 1: Compilation..."
+if ! npm run build > /tmp/build.log 2>&1; then
+  echo "❌ GATE 1 FAILED: Backend does not compile"
+  cat /tmp/build.log
+  FAILED_GATES+=("GATE 1: Compilation")
+else
+  echo "✅ GATE 1 PASSED: Backend compiles (0 errors)"
+fi
+
+# GATE 2: ALL tests MUST pass (100%)
+echo "🧪 GATE 2: Tests..."
+TEST_OUTPUT=$(npm test 2>&1)
+if echo "$TEST_OUTPUT" | grep -q "failing"; then
+  echo "❌ GATE 2 FAILED: Tests failing"
+  echo "$TEST_OUTPUT" | grep -A 20 "failing"
+  FAILED_GATES+=("GATE 2: Tests")
+else
+  TESTS_PASSED=$(echo "$TEST_OUTPUT" | grep "Tests:" | awk '{print $2}')
+  echo "✅ GATE 2 PASSED: All tests passing ($TESTS_PASSED tests)"
+fi
+
+# GATE 3: Coverage MUST be 100%
+echo "📊 GATE 3: Coverage..."
+COVERAGE_OUTPUT=$(npm test -- --coverage --silent 2>&1)
+COVERAGE=$(echo "$COVERAGE_OUTPUT" | grep "All files" | awk '{print $2}')
+
+if [ -z "$COVERAGE" ]; then
+  echo "❌ GATE 3 FAILED: Cannot determine coverage"
+  FAILED_GATES+=("GATE 3: Coverage")
+elif [ "$COVERAGE" != "100" ]; then
+  echo "❌ GATE 3 FAILED: Coverage is $COVERAGE% (requires 100%)"
+  echo "$COVERAGE_OUTPUT" | grep -v "100" | grep -E "src/"
+  FAILED_GATES+=("GATE 3: Coverage")
+else
+  echo "✅ GATE 3 PASSED: Coverage is 100%"
+fi
+
+# GATE 4: Linting MUST be clean
+echo "🔍 GATE 4: Linting..."
+if ! npm run lint > /tmp/lint.log 2>&1; then
+  echo "❌ GATE 4 FAILED: Linting errors found"
+  cat /tmp/lint.log
+  FAILED_GATES+=("GATE 4: Linting")
+else
+  echo "✅ GATE 4 PASSED: Linting clean"
+fi
+
+# GATE 5: Integration tests MUST pass (if they exist)
+if [ -d "test/integration" ]; then
+  echo "🔗 GATE 5: Integration Tests..."
+  if ! npm run test:integration > /tmp/integration.log 2>&1; then
+    echo "❌ GATE 5 FAILED: Integration tests failing"
+    cat /tmp/integration.log
+    FAILED_GATES+=("GATE 5: Integration")
+  else
+    echo "✅ GATE 5 PASSED: Integration tests passing"
+  fi
+fi
+
+# SUMMARY
+echo ""
+echo "═══════════════════════════════════════════════════════"
+
+if [ ${#FAILED_GATES[@]} -eq 0 ]; then
+  echo "✅✅✅ POST-HOOK PASSED: Wave {N} is COMPLETE ✅✅✅"
+  echo "═══════════════════════════════════════════════════════"
+  exit 0
+else
+  echo "❌❌❌ POST-HOOK FAILED: Wave {N} is INCOMPLETE ❌❌❌"
+  echo ""
+  echo "Failed Gates:"
+  for gate in "${FAILED_GATES[@]}"; do
+    echo "  - $gate"
+  done
+  echo ""
+  echo "❌ FIX ALL FAILED GATES BEFORE MARKING WAVE COMPLETE"
+  echo "═══════════════════════════════════════════════════════"
+  exit 1
+fi
+```
+
+#### Post-Hook Script (Frontend)
+
+**Ubicación**: `frontend/scripts/post-hook-wave-{N}.sh`
+
+```bash
+#!/bin/bash
+# POST-HOOK for Wave {N} (Frontend)
+
+set -e
+
+echo "🔍 POST-HOOK WAVE {N}: Validating frontend completion..."
+
+FAILED_GATES=()
+
+# GATE 1: TypeScript MUST have 0 errors
+echo "📝 GATE 1: TypeScript..."
+if ! npm run type-check > /tmp/type-check.log 2>&1; then
+  echo "❌ GATE 1 FAILED: TypeScript errors"
+  cat /tmp/type-check.log
+  FAILED_GATES+=("GATE 1: TypeScript")
+else
+  echo "✅ GATE 1 PASSED: TypeScript clean (0 errors)"
+fi
+
+# GATE 2: Build MUST succeed
+echo "🏗️  GATE 2: Build..."
+if ! npm run build > /tmp/build.log 2>&1; then
+  echo "❌ GATE 2 FAILED: Build failed"
+  cat /tmp/build.log
+  FAILED_GATES+=("GATE 2: Build")
+else
+  echo "✅ GATE 2 PASSED: Build successful"
+fi
+
+# GATE 3: ALL tests MUST pass (100%)
+echo "🧪 GATE 3: Tests..."
+TEST_OUTPUT=$(npm test -- --run 2>&1)
+if echo "$TEST_OUTPUT" | grep -q "failed"; then
+  echo "❌ GATE 3 FAILED: Tests failing"
+  FAILED_GATES+=("GATE 3: Tests")
+else
+  echo "✅ GATE 3 PASSED: All tests passing"
+fi
+
+# GATE 4: Coverage MUST be 100%
+echo "📊 GATE 4: Coverage..."
+COVERAGE_OUTPUT=$(npm test -- --coverage --run --silent 2>&1)
+if echo "$COVERAGE_OUTPUT" | grep "All files" | grep -qv "| 100 "; then
+  echo "❌ GATE 4 FAILED: Coverage not 100%"
+  echo "$COVERAGE_OUTPUT" | grep "All files"
+  FAILED_GATES+=("GATE 4: Coverage")
+else
+  echo "✅ GATE 4 PASSED: Coverage is 100%"
+fi
+
+# GATE 5: Linting MUST be clean
+echo "🔍 GATE 5: Linting..."
+if ! npm run lint > /tmp/lint.log 2>&1; then
+  echo "❌ GATE 5 FAILED: Linting errors"
+  cat /tmp/lint.log
+  FAILED_GATES+=("GATE 5: Linting")
+else
+  echo "✅ GATE 5 PASSED: Linting clean"
+fi
+
+# SUMMARY
+echo ""
+echo "═══════════════════════════════════════════════════════"
+
+if [ ${#FAILED_GATES[@]} -eq 0 ]; then
+  echo "✅✅✅ POST-HOOK PASSED: Wave {N} is COMPLETE ✅✅✅"
+  echo "═══════════════════════════════════════════════════════"
+  exit 0
+else
+  echo "❌❌❌ POST-HOOK FAILED: Wave {N} is INCOMPLETE ❌❌❌"
+  echo ""
+  echo "Failed Gates:"
+  for gate in "${FAILED_GATES[@]}"; do
+    echo "  - $gate"
+  done
+  echo ""
+  echo "❌ FIX ALL FAILED GATES BEFORE MARKING WAVE COMPLETE"
+  echo "═══════════════════════════════════════════════════════"
+  exit 1
+fi
+```
+
+#### Cómo Usar Post-Hooks
+
+**DESPUÉS de completar cada wave**:
+
+```bash
+# Backend Wave
+cd backend
+./scripts/post-hook-wave-2.sh
+
+# Si exit 0: ✅ Wave completado - puedes reportar
+# Si exit 1: ❌ ARREGLA los problemas - NO reportes "completado"
+```
+
+**En tu reporte, DEBES incluir**:
+
+```markdown
+## POST-HOOK Validation
+
+### Command
+```bash
+$ ./scripts/post-hook-wave-2.sh
+
+🔍 POST-HOOK WAVE 2: Validating wave completion...
+🏗️  GATE 1: Compilation... ✅ Backend compiles (0 errors)
+🧪 GATE 2: Tests... ✅ All tests passing (102 tests)
+📊 GATE 3: Coverage... ✅ Coverage is 100%
+🔍 GATE 4: Linting... ✅ Linting clean
+🔗 GATE 5: Integration Tests... ✅ Integration tests passing
+
+═══════════════════════════════════════════════════════
+✅✅✅ POST-HOOK PASSED: Wave 2 is COMPLETE ✅✅✅
+═══════════════════════════════════════════════════════
+```
+
+**Status**: ✅ PASSED - Wave 2 verified complete
+```
+
+---
+
+### 🚫 QUÉ HACER SI UN HOOK FALLA
+
+#### Si PRE-HOOK falla:
+
+```
+1. ❌ NO empieces el wave
+2. 🔍 Lee el error del pre-hook
+3. 🛠️  Arregla el problema (tests fallando, código roto, etc.)
+4. ✅ Vuelve a ejecutar pre-hook hasta que pase
+5. ✅ SOLO ENTONCES empieza el wave
+```
+
+#### Si POST-HOOK falla:
+
+```
+1. ❌ NO reportes el wave como "completado"
+2. 🔍 Lee qué GATE falló
+3. 🛠️  Arregla el problema específico
+4. ✅ Vuelve a ejecutar post-hook hasta que pase
+5. ✅ SOLO ENTONCES reporta "completado"
+```
+
+---
+
+### 📋 EJEMPLO DE REPORTE CON HOOKS
+
+```markdown
+# Wave 2 Completed: Application Layer
+
+## PRE-HOOK Validation
+
+```bash
+$ ./scripts/pre-hook-wave-2.sh
+✅ PRE-HOOK PASSED: System ready for Wave 2
+```
+
+**Status**: ✅ Pre-requisites verified
+
+---
+
+## Development Work
+
+[... tu trabajo aquí ...]
+
+---
+
+## POST-HOOK Validation
+
+```bash
+$ ./scripts/post-hook-wave-2.sh
+
+🏗️  GATE 1: Compilation... ✅
+🧪 GATE 2: Tests... ✅ (102 passing)
+📊 GATE 3: Coverage... ✅ (100%)
+🔍 GATE 4: Linting... ✅
+🔗 GATE 5: Integration... ✅
+
+✅✅✅ POST-HOOK PASSED: Wave 2 is COMPLETE ✅✅✅
+```
+
+**Status**: ✅ All gates passed
+
+---
+
+## GATES Status
+
+- ✅ **PRE-HOOK**: System ready before starting
+- ✅ **GATE 1**: Compilation (0 errors)
+- ✅ **GATE 2**: Tests (102/102 passing)
+- ✅ **GATE 3**: Coverage (100%)
+- ✅ **GATE 4**: Linting (clean)
+- ✅ **GATE 5**: Integration tests (passing)
+- ✅ **POST-HOOK**: Wave verified complete
+
+**CONCLUSIÓN**: ✅ Wave 2 is COMPLETE and verified by hooks
+```
+
+---
+
+### 🎯 STANDARD DE 100%
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                                                          │
+│             100% O NADA                                  │
+│                                                          │
+│  ✅ Tests: 100% passing (not 80%, not 95%)               │
+│  ✅ Coverage: 100% (not 80%, not 95%)                    │
+│  ✅ Compilation: 0 errors (not "most compile")           │
+│  ✅ Linting: 0 errors (not "mostly clean")               │
+│                                                          │
+│  Cualquier cosa menos de 100% = INCOMPLETO              │
+│                                                          │
+│  Los HOOKS lo verifican AUTOMÁTICAMENTE                 │
+│  Si hook falla = Trabajo BLOQUEADO                      │
+│                                                          │
+└─────────────────────────────────────────────────────────┘
+```
+
+**NO HAY EXCEPCIONES**
+
+**NO HAY "casi 100%"**
+
+**NO HAY "funciona pero falta coverage"**
+
+**100% O EL HOOK RECHAZA EL TRABAJO**
+
+---
+
 ## 📋 FORMATO DE REPORTE OBLIGATORIO
 
 Tu reporte de finalización de wave DEBE incluir:

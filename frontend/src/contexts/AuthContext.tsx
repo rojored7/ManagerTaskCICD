@@ -17,7 +17,7 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   isAuthenticated: boolean;
-  login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
   refreshToken: () => Promise<void>;
@@ -27,14 +27,7 @@ interface AuthContextType {
 interface RegisterData {
   email: string;
   password: string;
-  firstName: string;
-  lastName: string;
-}
-
-interface LoginResponse {
-  user: User;
-  accessToken: string;
-  refreshToken: string;
+  name: string;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -47,41 +40,70 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Load user from token on mount
   useEffect(() => {
     const initAuth = async () => {
-      const accessToken = localStorage.getItem(runtimeConfig.auth.tokenKey);
-      if (accessToken) {
-        try {
-          const { data } = await api.get<User>('/auth/me');
-          setUser(data);
-        } catch (error) {
-          console.error('Failed to fetch user:', error);
-          // Clear invalid tokens
-          localStorage.removeItem(runtimeConfig.auth.tokenKey);
-          localStorage.removeItem(runtimeConfig.auth.refreshTokenKey);
+      try {
+        const accessToken = localStorage.getItem(runtimeConfig.auth.tokenKey);
+        if (accessToken) {
+          // TODO: Backend needs /auth/me endpoint for token validation
+          // For now, we'll just check if token exists
+          // In a production app, we'd validate the token with the backend
+
+          // Try to parse JWT to get basic user info (this is temporary)
+          try {
+            const tokenParts = accessToken.split('.');
+            if (tokenParts.length === 3) {
+              const payload = JSON.parse(atob(tokenParts[1]));
+              // Check if token is expired
+              if (payload.exp && payload.exp * 1000 < Date.now()) {
+                throw new Error('Token expired');
+              }
+              // For now, just keep the token but don't set user
+              // User will be set after successful login
+            }
+          } catch (error) {
+            console.error('Invalid token:', error);
+            // Clear invalid tokens
+            localStorage.removeItem(runtimeConfig.auth.tokenKey);
+            localStorage.removeItem(runtimeConfig.auth.refreshTokenKey);
+          }
         }
+      } catch (error) {
+        // Ignore errors in accessing localStorage in test environment
+        console.error('Auth initialization error:', error);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
 
     initAuth();
   }, []);
 
-  const login = async (email: string, password: string, rememberMe = false) => {
+  const login = async (email: string, password: string) => {
     try {
-      const { data } = await api.post<LoginResponse>('/auth/login', { 
-        email, 
-        password,
-        rememberMe 
+      const { data } = await api.post<any>('/auth/login', {
+        email,
+        password
       });
 
       // Store tokens
       localStorage.setItem(runtimeConfig.auth.tokenKey, data.accessToken);
       localStorage.setItem(runtimeConfig.auth.refreshTokenKey, data.refreshToken);
-      
+
+      // Parse the user data from backend format
+      const nameParts = data.user.name ? data.user.name.split(' ') : ['', ''];
+      const userData: User = {
+        id: data.user.id,
+        email: data.user.email,
+        firstName: nameParts[0] || 'User',
+        lastName: nameParts.slice(1).join(' ') || '',
+        isEmailVerified: data.user.isVerified || false,
+        subscriptionPlan: 'FREE'
+      };
+
       // Set user state
-      setUser(data.user);
+      setUser(userData);
 
       // Show success message
-      toast.success(`Welcome back, ${data.user.firstName}!`);
+      toast.success(`Welcome back, ${userData.firstName}!`);
       
       // Navigate to dashboard
       navigate('/dashboard');

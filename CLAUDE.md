@@ -234,22 +234,86 @@ Creating test files ≠ Executing tests
 
 Always provide ACTUAL output from test execution, not summaries.
 
-### REGLA #4: GATES are Blocking
+### REGLA #4: GATES Require 100% (Not "Framework Works")
 
-A **GATE** is a checkpoint that MUST pass before continuing to the next wave.
+A **GATE** is a checkpoint that validates **100% tests passing** before continuing.
 
 ```
+┌────────────────────────────────────────────────────────────┐
+│  ❌ WRONG GATE DEFINITION:                                 │
+│  "Integration Tests: FRAMEWORK OK (6/17 tests passing)"   │
+│                                                             │
+│  ✅ CORRECT GATE DEFINITION:                               │
+│  "Integration Tests: 100% PASSING (17/17 tests)"          │
+│                                                             │
+│  GATE = 100% tests passing (NOT "tests execute")          │
+│  GATE = 0 compilation errors (NOT "most files compile")   │
+│  GATE = 100% coverage (NOT "80% coverage")                 │
+└────────────────────────────────────────────────────────────┘
+
 GATE FAILED = SPRINT BLOCKED
 
-If a gate fails:
-1. STOP immediately
-2. Report the error with full context
-3. FIX the problem
-4. VERIFY the gate now passes
-5. ONLY THEN continue
+If a gate shows anything less than 100%:
+1. ❌ STOP immediately - DO NOT continue
+2. 📊 Report ACTUAL numbers (not "mostly passing")
+3. 🔧 FIX ALL failing tests/errors
+4. ✅ VERIFY gate shows 100%
+5. ✅ ONLY THEN continue
+
+Example of CORRECT gate reporting:
+- ✅ "Tests: 102/102 passing (100%)"
+- ✅ "Compilation: 0 errors"
+- ✅ "Coverage: 100%"
+
+Example of INCORRECT gate reporting:
+- ❌ "Tests: FRAMEWORK OK" (hides that only 35% passing)
+- ❌ "Compilation: SUCCESS" (hides warnings/errors)
+- ❌ "Coverage: Good" (hides it's only 80%)
 ```
 
-See `docs/INICIALIZACION_FRAMEWORK.md` for complete GATES documentation.
+See `docs/INICIALIZACION_FRAMEWORK.md` for complete GATES and HOOKS documentation.
+
+### REGLA #5: Definition of "Complete"
+
+Work is ONLY complete when ALL of the following show 100%:
+
+```markdown
+## A Feature/Wave is "COMPLETE" When:
+
+✅ 1. **Compilation**: 0 errors
+   Command: `npm run build`
+   Expected: Build succeeded with 0 errors
+
+✅ 2. **Unit Tests**: 100% passing
+   Command: `npm test`
+   Expected: X tests passing, 0 failing
+
+✅ 3. **Coverage**: 100%
+   Command: `npm test -- --coverage`
+   Expected: All files show 100% coverage
+
+✅ 4. **Integration Tests**: 100% passing (if applicable)
+   Command: `npm run test:integration`
+   Expected: X tests passing, 0 failing
+
+✅ 5. **E2E Tests**: 100% passing (for sprint features)
+   Command: `npx playwright test`
+   Expected: X tests passing, 0 failing
+
+✅ 6. **Linting**: 0 errors, 0 warnings
+   Command: `npm run lint`
+   Expected: Clean output
+
+✅ 7. **Manual Validation**: Feature works in running app
+   - Backend starts without errors
+   - Frontend loads without console errors
+   - Feature functions as expected
+
+**NONE OF THESE ARE OPTIONAL**
+**100% OR NOTHING**
+```
+
+If ANY of these shows less than 100%, the work is **INCOMPLETE** and must be fixed.
 
 ---
 
