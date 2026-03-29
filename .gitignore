@@ -49,3 +49,6 @@ Thumbs.db
 .sprint_state/
 frontend_backup/
 .playwright-mcp/
+
+# Temporary reports and debug files
+.temp/
