@@ -52,3 +52,28 @@ frontend_backup/
 
 # Temporary reports and debug files
 .temp/
+
+# Block all report/summary/completion spam
+*_report.md
+*_REPORT.md
+*report*.md
+*Report*.md
+*completion*.md
+*COMPLETION*.md
+*Completion*.md
+*summary*.md
+*SUMMARY*.md
+*Summary*.md
+*INFORME*.md
+*Informe*.md
+*FASE*.md
+*Fase*.md
+*FIX_REPORT*.md
+*AUDIT*.md
+*audit*.md
+*VALIDATION*.md
+*validation*.md
+.project-orchestration/*.md
+.project-orchestration/*report*
+.project-orchestration/*completion*
+smoke-test-report.md
