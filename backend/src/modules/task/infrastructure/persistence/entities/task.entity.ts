@@ -8,7 +8,7 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-import { UserEntity } from '../../../../user/infrastructure/persistence/user.entity';
+import { UserEntity } from '../../../../user/infrastructure/persistence/entities/user.entity';
 
 /**
  * TypeORM Entity for Task persistence

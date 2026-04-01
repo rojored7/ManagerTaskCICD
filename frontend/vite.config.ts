@@ -10,7 +10,7 @@ export default defineConfig({
     host: true,  // Listen on all interfaces (needed for Docker)
     proxy: {
       '/api': {
-        target: 'http://localhost:8020',  // Backend API port (current running instance)
+        target: 'http://localhost:8010',  // Backend API port (from runtime-infrastructure.json)
         changeOrigin: true,
         secure: false
       }

@@ -3,6 +3,8 @@
  * Centralized test utilities for consistent testing
  */
 
+/* eslint-disable react-refresh/only-export-components */
+
 import React from 'react';
 import { render, RenderOptions } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -25,7 +27,7 @@ export function createTestQueryClient() {
 }
 
 // Mock Auth Context Provider
-export const MockAuthProvider: React.FC<{ children: React.ReactNode; value?: any }> = ({
+export const MockAuthProvider: React.FC<{ children: React.ReactNode; value?: unknown }> = ({
   children
 }) => {
   return <div data-testid="auth-provider">{children}</div>;
@@ -35,7 +37,7 @@ export const MockAuthProvider: React.FC<{ children: React.ReactNode; value?: any
 interface AllProvidersProps {
   children: React.ReactNode;
   initialEntries?: string[];
-  authValue?: any;
+  authValue?: unknown;
 }
 
 export const AllProviders: React.FC<AllProvidersProps> = ({
@@ -63,7 +65,7 @@ export function renderWithProviders(
     initialEntries = ['/'],
     authValue,
     ...renderOptions
-  }: RenderOptions & { initialEntries?: string[]; authValue?: any } = {}
+  }: RenderOptions & { initialEntries?: string[]; authValue?: unknown } = {}
 ) {
   return render(ui, {
     wrapper: ({ children }) => (

@@ -76,18 +76,18 @@ describe('JwtService', () => {
   });
 
   describe('generateRefreshToken', () => {
-    it('debe generar refresh token válido', async () => {
+    it('debe generar refresh token válido', () => {
       const userId = 'user-123';
-      const token = await service.generateRefreshToken(userId);
+      const token = service.generateRefreshToken(userId);
 
       expect(token).toBeDefined();
       expect(token.split('.')).toHaveLength(3);
     });
 
-    it('debe expirar en 7 días', async () => {
+    it('debe expirar en 7 días', () => {
       const userId = 'user-123';
-      const token = await service.generateRefreshToken(userId);
-      const decoded = await service.verifyRefreshToken(token);
+      const token = service.generateRefreshToken(userId);
+      const decoded = service.verifyRefreshToken(token);
 
       const now = Math.floor(Date.now() / 1000);
       const expectedExpiry = now + 7 * 24 * 60 * 60; // 7 days
@@ -101,7 +101,7 @@ describe('JwtService', () => {
     it('debe verificar token válido', async () => {
       const userId = 'user-123';
       redisService.get.mockResolvedValue(null); // Token not revoked
-      const token = await service.generateAccessToken(userId);
+      const token = service.generateAccessToken(userId);
       const decoded = await service.verifyAccessToken(token);
 
       expect(decoded.userId).toBe(userId);
@@ -124,7 +124,7 @@ describe('JwtService', () => {
 
     it('debe rechazar token revocado', async () => {
       const userId = 'user-123';
-      const token = await service.generateAccessToken(userId);
+      const token = service.generateAccessToken(userId);
 
       // Mock token as revoked
       redisService.get.mockResolvedValue('1');
@@ -153,7 +153,7 @@ describe('JwtService', () => {
 
   describe('revokeToken', () => {
     it('debe agregar token a blacklist en Redis', async () => {
-      const token = await service.generateAccessToken('user-123');
+      const token = service.generateAccessToken('user-123');
       await service.revokeToken(token);
 
       expect(redisService.set).toHaveBeenCalledWith(
@@ -172,7 +172,7 @@ describe('JwtService', () => {
     });
 
     it('debe verificar que token está revocado', async () => {
-      const token = await service.generateAccessToken('user-123');
+      const token = service.generateAccessToken('user-123');
       redisService.get.mockResolvedValue('1');
 
       const isRevoked = await service.isTokenRevoked(token);
@@ -180,7 +180,7 @@ describe('JwtService', () => {
     });
 
     it('debe verificar que token no está revocado', async () => {
-      const token = await service.generateAccessToken('user-123');
+      const token = service.generateAccessToken('user-123');
       redisService.get.mockResolvedValue(null);
 
       const isRevoked = await service.isTokenRevoked(token);

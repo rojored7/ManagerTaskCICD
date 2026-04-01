@@ -16,5 +16,10 @@
   "coverageDirectory": "../coverage-integration",
   "testTimeout": 30000,
   "setupFilesAfterEnv": ["<rootDir>/test/integration.setup.ts"],
-  "verbose": true
+  "verbose": true,
+  "moduleNameMapper": {
+    "^uuid$": "uuid",
+    "^class-validator$": "class-validator",
+    "^class-transformer$": "class-transformer"
+  }
 }

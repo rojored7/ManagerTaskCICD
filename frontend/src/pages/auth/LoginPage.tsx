@@ -42,11 +42,11 @@ export function LoginPage() {
       await login(data.email, data.password);
 
       // Redirect to intended destination or dashboard
-      const from = (location.state as any)?.from?.pathname || '/dashboard';
+      const from = (location.state as { from?: { pathname?: string } })?.from?.pathname || '/dashboard';
       navigate(from, { replace: true });
-    } catch (error: any) {
+    } catch (error) {
       // Set error message for display
-      const errorMessage = error?.response?.data?.message || 'Invalid credentials';
+      const errorMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Invalid credentials';
       setLoginError(errorMessage);
       console.error('Login error:', error);
     } finally {

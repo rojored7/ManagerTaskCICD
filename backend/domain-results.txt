@@ -1,0 +1,283 @@
+FAIL src/modules/project/domain/value-objects/project-settings.vo.spec.ts
+  ● ProjectSettings Value Object › toJSON › should serialize to JSON
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Object {
+        "defaultView": "calendar",
+        "showCompletedTasks": false,
+    +   "showSubtasks": false,
+        "sortOrder": "createdAt",
+        "taskGrouping": "dueDate",
+      }
+
+    [0m [90m 253 |[39m
+     [90m 254 |[39m       [90m// Assert[39m
+    [31m[1m>[22m[39m[90m 255 |[39m       expect(json)[33m.[39mtoEqual({
+     [90m     |[39m                    [31m[1m^[22m[39m
+     [90m 256 |[39m         defaultView[33m:[39m [32m'calendar'[39m[33m,[39m
+     [90m 257 |[39m         taskGrouping[33m:[39m [32m'dueDate'[39m[33m,[39m
+     [90m 258 |[39m         showCompletedTasks[33m:[39m [36mfalse[39m[33m,[39m[0m
+
+      at Object.<anonymous> (modules/project/domain/value-objects/project-settings.vo.spec.ts:255:20)
+
+FAIL src/modules/task/domain/entities/task.entity.spec.ts
+  ● Task Entity › create › should fail when title is empty
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Title is required"
+    Received message:   "Task title is required"
+
+        [0m [90m 62 |[39m   [36mstatic[39m create(props[33m:[39m [33mTaskProps[39m)[33m:[39m [33mTask[39m {
+         [90m 63 |[39m     [36mif[39m ([33m![39mprops[33m.[39mtitle [33m||[39m props[33m.[39mtitle[33m.[39mtrim() [33m===[39m [32m''[39m) {
+        [31m[1m>[22m[39m[90m 64 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'Task title is required'[39m)[33m;[39m
+         [90m    |[39m             [31m[1m^[22m[39m
+         [90m 65 |[39m     }
+         [90m 66 |[39m     [36mif[39m ([33m![39mprops[33m.[39muserId [33m||[39m props[33m.[39muserId[33m.[39mtrim() [33m===[39m [32m''[39m) {
+         [90m 67 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'User ID is required'[39m)[33m;[39m[0m
+
+      at Task.create (modules/task/domain/entities/task.entity.ts:64:13)
+      at modules/task/domain/entities/task.entity.spec.ts:65:25
+      at Object.<anonymous> (../../node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:65:40)
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:65:40)
+
+  ● Task Entity › create › should fail when title is too short
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Title must be between 3 and 200 characters"
+
+    Received function did not throw
+
+    [0m [90m 74 |[39m
+     [90m 75 |[39m       [90m// Act & Assert[39m
+    [31m[1m>[22m[39m[90m 76 |[39m       expect(() [33m=>[39m [33mTask[39m[33m.[39mcreate(props))[33m.[39mtoThrow(
+     [90m    |[39m                                        [31m[1m^[22m[39m
+     [90m 77 |[39m         [32m'Title must be between 3 and 200 characters'[39m[33m,[39m
+     [90m 78 |[39m       )[33m;[39m
+     [90m 79 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:76:40)
+
+  ● Task Entity › create › should fail when title is too long
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Title must be between 3 and 200 characters"
+
+    Received function did not throw
+
+    [0m [90m 87 |[39m
+     [90m 88 |[39m       [90m// Act & Assert[39m
+    [31m[1m>[22m[39m[90m 89 |[39m       expect(() [33m=>[39m [33mTask[39m[33m.[39mcreate(props))[33m.[39mtoThrow(
+     [90m    |[39m                                        [31m[1m^[22m[39m
+     [90m 90 |[39m         [32m'Title must be between 3 and 200 characters'[39m[33m,[39m
+     [90m 91 |[39m       )[33m;[39m
+     [90m 92 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:89:40)
+
+  ● Task Entity › update › should fail when updating with empty title
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Title is required"
+    Received message:   "Task title is required"
+
+        [0m [90m 127 |[39m   [36mset[39m title(value[33m:[39m string) {
+         [90m 128 |[39m     [36mif[39m ([33m![39mvalue [33m||[39m value[33m.[39mtrim() [33m===[39m [32m''[39m) {
+        [31m[1m>[22m[39m[90m 129 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'Task title is required'[39m)[33m;[39m
+         [90m     |[39m             [31m[1m^[22m[39m
+         [90m 130 |[39m     }
+         [90m 131 |[39m     [36mthis[39m[33m.[39m_title [33m=[39m value[33m;[39m
+         [90m 132 |[39m     [36mthis[39m[33m.[39m_updatedAt [33m=[39m [36mnew[39m [33mDate[39m()[33m;[39m[0m
+
+      at Task.set title [as title] (modules/task/domain/entities/task.entity.ts:129:13)
+      at Task.update (modules/task/domain/entities/task.entity.ts:216:17)
+      at modules/task/domain/entities/task.entity.spec.ts:184:25
+      at Object.<anonymous> (../../node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:184:48)
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:184:48)
+
+  ● Task Entity › update › should fail when updating with title too short
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Title must be between 3 and 200 characters"
+
+    Received function did not throw
+
+    [0m [90m 187 |[39m     it([32m'should fail when updating with title too short'[39m[33m,[39m () [33m=>[39m {
+     [90m 188 |[39m       [90m// Act & Assert[39m
+    [31m[1m>[22m[39m[90m 189 |[39m       expect(() [33m=>[39m task[33m.[39mupdate({ title[33m:[39m [32m'ab'[39m }))[33m.[39mtoThrow(
+     [90m     |[39m                                                  [31m[1m^[22m[39m
+     [90m 190 |[39m         [32m'Title must be between 3 and 200 characters'[39m[33m,[39m
+     [90m 191 |[39m       )[33m;[39m
+     [90m 192 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:189:50)
+
+  ● Task Entity › changeStatus › should fail when making invalid transition from TODO to DONE
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Cannot transition from TODO to DONE"
+
+    Received function did not throw
+
+    [0m [90m 234 |[39m     it([32m'should fail when making invalid transition from TODO to DONE'[39m[33m,[39m () [33m=>[39m {
+     [90m 235 |[39m       [90m// Act & Assert[39m
+    [31m[1m>[22m[39m[90m 236 |[39m       expect(() [33m=>[39m task[33m.[39mchangeStatus([33mTaskStatus[39m[33m.[39m[33mDONE[39m))[33m.[39mtoThrow(
+     [90m     |[39m                                                        [31m[1m^[22m[39m
+     [90m 237 |[39m         [32m'Cannot transition from TODO to DONE'[39m[33m,[39m
+     [90m 238 |[39m       )[33m;[39m
+     [90m 239 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:236:56)
+
+  ● Task Entity › addTag › should fail when adding empty tag
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Tag cannot be empty"
+
+    Received function did not throw
+
+    [0m [90m 306 |[39m     it([32m'should fail when adding empty tag'[39m[33m,[39m () [33m=>[39m {
+     [90m 307 |[39m       [90m// Act & Assert[39m
+    [31m[1m>[22m[39m[90m 308 |[39m       expect(() [33m=>[39m task[33m.[39maddTag([32m''[39m))[33m.[39mtoThrow([32m'Tag cannot be empty'[39m)[33m;[39m
+     [90m     |[39m                                     [31m[1m^[22m[39m
+     [90m 309 |[39m     })[33m;[39m
+     [90m 310 |[39m
+     [90m 311 |[39m     it([32m'should fail when adding tag that is too long'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:308:37)
+
+  ● Task Entity › addTag › should fail when adding tag that is too long
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Tag must be 30 characters or less"
+
+    Received function did not throw
+
+    [0m [90m 311 |[39m     it([32m'should fail when adding tag that is too long'[39m[33m,[39m () [33m=>[39m {
+     [90m 312 |[39m       [90m// Act & Assert[39m
+    [31m[1m>[22m[39m[90m 313 |[39m       expect(() [33m=>[39m task[33m.[39maddTag([32m'a'[39m[33m.[39mrepeat([35m31[39m)))[33m.[39mtoThrow(
+     [90m     |[39m                                                 [31m[1m^[22m[39m
+     [90m 314 |[39m         [32m'Tag must be 30 characters or less'[39m[33m,[39m
+     [90m 315 |[39m       )[33m;[39m
+     [90m 316 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:313:49)
+
+  ● Task Entity › clone › should create a copy of the task with new ID
+
+    TypeError: original.clone is not a function
+
+    [0m [90m 371 |[39m
+     [90m 372 |[39m       [90m// Act[39m
+    [31m[1m>[22m[39m[90m 373 |[39m       [36mconst[39m cloned [33m=[39m original[33m.[39mclone()[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 374 |[39m
+     [90m 375 |[39m       [90m// Assert[39m
+     [90m 376 |[39m       expect(cloned[33m.[39mid)[33m.[39mnot[33m.[39mtoBe(original[33m.[39mid)[33m;[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:373:31)
+
+  ● Task Entity › assignToProject › should not update if assigning to same project
+
+    expect(received).toBe(expected) // Object.is equality
+
+    If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+    Expected: 2026-03-30T05:05:29.436Z
+    Received: serializes to the same string
+
+    [0m [90m 427 |[39m       [90m// Assert[39m
+     [90m 428 |[39m       expect(task[33m.[39mprojectId)[33m.[39mtoBe([32m'project-123'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 429 |[39m       expect(task[33m.[39mupdatedAt)[33m.[39mtoBe(originalUpdatedAt)[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 430 |[39m     })[33m;[39m
+     [90m 431 |[39m
+     [90m 432 |[39m     it([32m'should fail when assigning to archived project'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:429:30)
+
+  ● Task Entity › assignToProject › should fail when assigning to archived project
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Cannot assign task to archived project"
+
+    Received function did not throw
+
+    [0m [90m 432 |[39m     it([32m'should fail when assigning to archived project'[39m[33m,[39m () [33m=>[39m {
+     [90m 433 |[39m       [90m// Act & Assert[39m
+    [31m[1m>[22m[39m[90m 434 |[39m       expect(() [33m=>[39m task[33m.[39massignToProject([32m'project-123'[39m[33m,[39m [36mtrue[39m))[33m.[39mtoThrow(
+     [90m     |[39m                                                               [31m[1m^[22m[39m
+     [90m 435 |[39m         [32m'Cannot assign task to archived project'[39m[33m,[39m
+     [90m 436 |[39m       )[33m;[39m
+     [90m 437 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:434:63)
+
+  ● Task Entity › update with projectId › should update projectId through update method
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "project-789"
+    Received: null
+
+    [0m [90m 496 |[39m
+     [90m 497 |[39m       [90m// Assert[39m
+    [31m[1m>[22m[39m[90m 498 |[39m       expect(task[33m.[39mprojectId)[33m.[39mtoBe([32m'project-789'[39m)[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 499 |[39m     })[33m;[39m
+     [90m 500 |[39m
+     [90m 501 |[39m     it([32m'should clear projectId through update method'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:498:30)
+
+  ● Task Entity › update with projectId › should clear projectId through update method
+
+    expect(received).toBeNull()
+
+    Received: "project-123"
+
+    [0m [90m 507 |[39m
+     [90m 508 |[39m       [90m// Assert[39m
+    [31m[1m>[22m[39m[90m 509 |[39m       expect(task[33m.[39mprojectId)[33m.[39mtoBeNull()[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 510 |[39m     })[33m;[39m
+     [90m 511 |[39m   })[33m;[39m
+     [90m 512 |[39m[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:509:30)
+
+  ● Task Entity › toJSON › should serialize task to JSON
+
+    TypeError: task.toJSON is not a function
+
+    [0m [90m 526 |[39m
+     [90m 527 |[39m       [90m// Act[39m
+    [31m[1m>[22m[39m[90m 528 |[39m       [36mconst[39m json [33m=[39m task[33m.[39mtoJSON()[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 529 |[39m
+     [90m 530 |[39m       [90m// Assert[39m
+     [90m 531 |[39m       expect(json)[33m.[39mtoEqual({[0m
+
+      at Object.<anonymous> (modules/task/domain/entities/task.entity.spec.ts:528:25)
+
+Test Suites: 2 failed, 8 passed, 10 total
+Tests:       15 failed, 237 passed, 252 total
+Snapshots:   0 total
+Time:        2.825 s
+Ran all test suites matching domain.

@@ -56,7 +56,7 @@ export function ResetPasswordPage() {
       try {
         await api.post('/auth/validate-reset-token', { token });
         setValidToken(true);
-      } catch (error) {
+      } catch {
         setValidToken(false);
         toast.error('This reset link is invalid or has expired');
       }
@@ -81,8 +81,8 @@ export function ResetPasswordPage() {
       setTimeout(() => {
         navigate('/login');
       }, 3000);
-    } catch (error: any) {
-      const message = error.response?.data?.message || 'Failed to reset password';
+    } catch (error) {
+      const message = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to reset password';
       toast.error(message);
     } finally {
       setLoading(false);

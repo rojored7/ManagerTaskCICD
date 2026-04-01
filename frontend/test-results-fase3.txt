@@ -1,0 +1,13 @@
+
+> frontend@0.0.0 test
+> vitest
+
+
+[1m[46m RUN [49m[22m [36mv4.1.0 [39m[90mC:/Users/Itac/Proyectos/PruebaAgents/frontend[39m
+
+
+[2m Test Files [22m [1m[32m45 passed[39m[22m[90m (45)[39m
+[2m      Tests [22m [1m[32m562 passed[39m[22m[2m | [22m[33m4 skipped[39m[90m (566)[39m
+[2m   Start at [22m 07:59:31
+[2m   Duration [22m 36.07s[2m (transform 19.42s, setup 74.61s, import 61.64s, tests 84.40s, environment 238.66s)[22m
+

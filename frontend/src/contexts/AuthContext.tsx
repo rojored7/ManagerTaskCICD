@@ -13,6 +13,18 @@ interface User {
   subscriptionPlan: 'FREE' | 'PREMIUM' | 'BUSINESS';
 }
 
+interface LoginResponse {
+  accessToken: string;
+  refreshToken: string;
+  user: {
+    id: string;
+    email: string;
+    name: string;
+    isEmailVerified: boolean;
+    subscriptionPlan: 'FREE' | 'PREMIUM' | 'BUSINESS';
+  };
+}
+
 interface AuthContextType {
   user: User | null;
   loading: boolean;
@@ -79,7 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string) => {
     try {
-      const { data } = await api.post<any>('/auth/login', {
+      const { data } = await api.post<LoginResponse>('/auth/login', {
         email,
         password
       });
@@ -95,8 +107,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         email: data.user.email,
         firstName: nameParts[0] || 'User',
         lastName: nameParts.slice(1).join(' ') || '',
-        isEmailVerified: data.user.isVerified || false,
-        subscriptionPlan: 'FREE'
+        isEmailVerified: data.user.isEmailVerified || false,
+        subscriptionPlan: data.user.subscriptionPlan || 'FREE'
       };
 
       // Set user state
@@ -104,11 +116,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       // Show success message
       toast.success(`Welcome back, ${userData.firstName}!`);
-      
-      // Navigate to dashboard
-      navigate('/dashboard');
-    } catch (error: any) {
-      const message = error.response?.data?.message || 'Login failed. Please try again.';
+
+      // Note: Navigation is handled by the calling component (e.g., LoginPage)
+      // This allows the caller to decide where to redirect (e.g., to intended destination)
+    } catch (error) {
+      const message = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Login failed. Please try again.';
       toast.error(message);
       throw error;
     }
@@ -146,8 +158,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       
       // Navigate to login page
       navigate('/login');
-    } catch (error: any) {
-      const message = error.response?.data?.message || 'Registration failed. Please try again.';
+    } catch (error) {
+      const message = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Registration failed. Please try again.';
       toast.error(message);
       throw error;
     }
@@ -197,6 +209,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) {

@@ -71,7 +71,7 @@ function NavItem({ icon: Icon, label, to, badge, disabled = false }: NavItemProp
   );
 }
 
-function UserProfile({ user, onLogout }: { user: any; onLogout: () => void }) {
+function UserProfile({ user, onLogout }: { user: { firstName: string; lastName: string; email: string; id?: string; isEmailVerified?: boolean; subscriptionPlan?: string } | null; onLogout: () => void }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   return (

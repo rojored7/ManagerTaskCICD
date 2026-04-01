@@ -5,7 +5,7 @@ import { IUserRepository } from '../../application/ports/user.repository.interfa
 import { User } from '../../domain/entities/user.entity';
 import { Email } from '../../domain/value-objects/email.vo';
 import { Password } from '../../domain/value-objects/password.vo';
-import { UserEntity } from './user.entity';
+import { UserEntity } from './entities/user.entity';
 
 /**
  * TypeORM implementation of IUserRepository
@@ -19,7 +19,7 @@ export class TypeOrmUserRepository implements IUserRepository {
   ) {}
 
   async save(user: User): Promise<User> {
-    const entity = this.toEntity(user);
+    const entity = await this.toEntity(user);
     const saved = await this.userRepository.save(entity);
     return this.toDomain(saved);
   }
@@ -51,12 +51,13 @@ export class TypeOrmUserRepository implements IUserRepository {
 
   /**
    * Convert domain User to database UserEntity
+   * NOTE: This method is async because it needs to hash passwords
    */
-  private toEntity(user: User): UserEntity {
+  private async toEntity(user: User): Promise<UserEntity> {
     const entity = new UserEntity();
     entity.id = user.id;
     entity.email = user.email.value;
-    entity.password = user.password.value;
+    entity.password = await user.password.getHashedValue();
 
     // Extract first and last name from full name
     const nameParts = user.name.split(' ');

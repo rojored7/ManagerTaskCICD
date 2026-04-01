@@ -60,7 +60,7 @@ describe('Database Constraints Integration', () => {
       .send({
         email: userCredentials.email,
         password: userCredentials.password,
-      })
+      });
 
     authToken = loginResponse.body.accessToken;
   });
@@ -82,12 +82,12 @@ describe('Database Constraints Integration', () => {
           description: 'This should fail',
           userId: invalidUserId,
           priority: 'LOW',
-        })
+        });
         fail('Should have thrown foreign key violation');
       } catch (error) {
         expect(error.message).toMatch(/foreign key|violates|constraint/i);
       }
-    })
+    });
 
     it('should cascade delete related entities when configured', async () => {
       // Create a task with comments/attachments if implemented
@@ -98,42 +98,40 @@ describe('Database Constraints Integration', () => {
           title: 'Task with Relations',
           description: 'Task that has related entities',
           priority: 'HIGH',
-        })
+        });
 
       const taskId = createResponse.body.id;
 
       // Delete the task
       await request(app.getHttpServer())
         .delete(`/tasks/${taskId}`)
-        .set('Authorization', `Bearer ${authToken}`)
+        .set('Authorization', `Bearer ${authToken}`);
 
       // Verify cascade deletion (soft delete in this case)
       const taskRepository = dataSource.getRepository(TaskEntity);
       const deletedTask = await taskRepository.findOne({
         where: { id: taskId },
         withDeleted: true,
-      })
+      });
 
       expect(deletedTask).toBeDefined();
       if (deletedTask) {
         expect(deletedTask.deletedAt).toBeDefined();
       }
       // Related entities should also be handled appropriately
-    })
-  })
+    });
+  });
 
   describe('Unique Constraints', () => {
     it('should enforce unique constraint on user email', async () => {
       const duplicateEmail = `unique-test${Date.now()}@example.com`;
 
       // First registration should succeed
-      await request(app.getHttpServer())
-        .post('/api/auth/register')
-        .send({
-          email: duplicateEmail,
-          password: 'First123!@#',
-          name: 'First User',
-        })
+      await request(app.getHttpServer()).post('/api/auth/register').send({
+        email: duplicateEmail,
+        password: 'First123!@#',
+        name: 'First User',
+      });
 
       // Second registration with same email should fail
       const response = await request(app.getHttpServer())
@@ -142,10 +140,10 @@ describe('Database Constraints Integration', () => {
           email: duplicateEmail,
           password: 'Second123!@#',
           name: 'Second User',
-        })
+        });
 
       expect(response.body.message).toContain('already exists');
-    })
+    });
 
     it('should allow same task title for different users', async () => {
       const commonTitle = 'Common Task Title';
@@ -157,7 +155,7 @@ describe('Database Constraints Integration', () => {
         .send({
           title: commonTitle,
           priority: 'MEDIUM',
-        })
+        });
 
       // Create another user
       const otherUser = {
@@ -175,7 +173,7 @@ describe('Database Constraints Integration', () => {
         .send({
           email: otherUser.email,
           password: otherUser.password,
-        })
+        });
 
       const otherToken = loginResponse.body.accessToken;
 
@@ -186,9 +184,9 @@ describe('Database Constraints Integration', () => {
         .send({
           title: commonTitle,
           priority: 'LOW',
-        })
-    })
-  })
+        });
+    });
+  });
 
   describe('Not Null Constraints', () => {
     it('should enforce required fields at database level', async () => {
@@ -199,12 +197,12 @@ describe('Database Constraints Integration', () => {
         await taskRepository.save({
           title: null, // Required field
           userId: userId,
-        })
+        });
         fail('Should have thrown not null violation');
       } catch (error) {
         expect(error.message).toMatch(/null|not-null|constraint/i);
       }
-    })
+    });
 
     it('should allow null for optional fields', async () => {
       const response = await request(app.getHttpServer())
@@ -216,13 +214,13 @@ describe('Database Constraints Integration', () => {
           // description is optional
           // dueDate is optional
           // estimatedHours is optional
-        })
+        });
 
       expect(response.body.title).toBe('Minimal Task');
       expect(response.body.description).toBeNull();
       expect(response.body.dueDate).toBeNull();
-    })
-  })
+    });
+  });
 
   describe('Check Constraints', () => {
     it('should enforce enum constraints for priority', async () => {
@@ -245,7 +243,7 @@ describe('Database Constraints Integration', () => {
         // Database should reject invalid enum values
         expect(error).toBeDefined();
       }
-    })
+    });
 
     it('should enforce valid date ranges', async () => {
       // Create task with past due date (if business rule exists)
@@ -258,7 +256,7 @@ describe('Database Constraints Integration', () => {
           title: 'Past Due Task',
           priority: 'HIGH',
           dueDate: pastDate,
-        })
+        });
 
       // Depending on business rules, this might be allowed or rejected
       if (response.status === 400) {
@@ -266,14 +264,14 @@ describe('Database Constraints Integration', () => {
       } else {
         expect(response.body.dueDate).toBe(pastDate);
       }
-    })
-  })
+    });
+  });
 
   describe('Transaction Integrity', () => {
     it('should rollback transaction on error', async () => {
       // Get initial task count
       const taskRepository = dataSource.getRepository(TaskEntity);
-      const initialCount = await taskRepository.count({ where: { userId } })
+      const initialCount = await taskRepository.count({ where: { userId } });
 
       // Try to create multiple tasks where one will fail
       try {
@@ -284,7 +282,7 @@ describe('Database Constraints Integration', () => {
             title: 'Transaction Task 1',
             userId: userId,
             priority: 'MEDIUM',
-          })
+          });
 
           // Second task - force failure
           await manager.save(TaskEntity, {
@@ -292,16 +290,16 @@ describe('Database Constraints Integration', () => {
             title: null, // This will cause NOT NULL violation
             userId: userId,
             priority: 'MEDIUM',
-          })
-        })
+          });
+        });
       } catch (error) {
         // Transaction should have rolled back
       }
 
       // Verify no tasks were created
-      const finalCount = await taskRepository.count({ where: { userId } })
+      const finalCount = await taskRepository.count({ where: { userId } });
       expect(finalCount).toBe(initialCount);
-    })
+    });
 
     it('should maintain referential integrity during concurrent updates', async () => {
       // Create a task
@@ -311,7 +309,7 @@ describe('Database Constraints Integration', () => {
         .send({
           title: 'Concurrent Update Task',
           priority: 'HIGH',
-        })
+        });
 
       const taskId = createResponse.body.id;
 
@@ -344,8 +342,8 @@ describe('Database Constraints Integration', () => {
         'Updated Title 2',
         'Updated Title 3',
       ]).toContain(finalTask.body.title);
-    })
-  })
+    });
+  });
 
   describe('Index Performance', () => {
     it('should have indexes on frequently queried columns', async () => {
@@ -377,8 +375,8 @@ describe('Database Constraints Integration', () => {
 
       expect(hasUserIdIndex || hasStatusIndex).toBeTruthy();
       expect(hasEmailIndex).toBeTruthy();
-    })
-  })
+    });
+  });
 
   describe('Data Type Validation', () => {
     it('should validate UUID format for IDs', async () => {
@@ -386,8 +384,8 @@ describe('Database Constraints Integration', () => {
 
       await request(app.getHttpServer())
         .get(`/tasks/${invalidId}`)
-        .set('Authorization', `Bearer ${authToken}`)
-    })
+        .set('Authorization', `Bearer ${authToken}`);
+    });
 
     it('should handle numeric precision correctly', async () => {
       const response = await request(app.getHttpServer())
@@ -397,7 +395,7 @@ describe('Database Constraints Integration', () => {
           title: 'Precision Test Task',
           priority: 'LOW',
           estimatedHours: 3.14159265359,
-        })
+        });
 
       // Check if precision is maintained or rounded appropriately
       if (response.status === 201) {
@@ -406,7 +404,7 @@ describe('Database Constraints Integration', () => {
         // Verify reasonable precision (e.g., 2 decimal places)
         expect(Math.abs(storedValue - 3.14)).toBeLessThan(0.01);
       }
-    })
+    });
 
     it('should validate string length constraints', async () => {
       const veryLongTitle = 'A'.repeat(1000); // Extremely long title
@@ -417,7 +415,7 @@ describe('Database Constraints Integration', () => {
         .send({
           title: veryLongTitle,
           priority: 'MEDIUM',
-        })
+        });
 
       if (response.status === 400) {
         const message = Array.isArray(response.body.message)
@@ -428,6 +426,6 @@ describe('Database Constraints Integration', () => {
         // If it accepts long titles, verify it's stored correctly
         expect(response.body.title.length).toBeLessThanOrEqual(1000);
       }
-    })
-  })
-})
+    });
+  });
+});

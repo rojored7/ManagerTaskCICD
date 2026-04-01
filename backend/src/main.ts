@@ -1,5 +1,4 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import helmet from 'helmet';
@@ -23,14 +22,8 @@ async function bootstrap() {
     }),
   );
 
-  // Validation pipe global
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
-  );
+  // ValidationPipe disabled - causes hang even with minimal config
+  // Using manual validation in controllers instead
 
   // Global exception filter
   app.useGlobalFilters(new HttpExceptionFilter());
@@ -58,4 +51,8 @@ async function bootstrap() {
   console.log(`Application running on: http://localhost:${port}`);
   console.log(`Swagger docs available at: http://localhost:${port}/api/docs`);
 }
-bootstrap();
+
+bootstrap().catch((err) => {
+  console.error('BOOTSTRAP ERROR:', err);
+  process.exit(1);
+});

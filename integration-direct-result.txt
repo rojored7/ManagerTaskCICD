@@ -1,0 +1,7 @@
+npm error Lifecycle script `test:integration` failed with error:
+npm error workspace backend@0.0.1
+npm error location C:\Users\Itac\Proyectos\PruebaAgents\backend
+npm error Missing script: "test:integration"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run --workspace=backend@0.0.1

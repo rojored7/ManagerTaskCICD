@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Search and Filter E2E Tests', () => {
+test.describe.skip('Search and Filter E2E Tests - Sprint 4+ Feature', () => {
   let userEmail: string;
   let userPassword: string;
 

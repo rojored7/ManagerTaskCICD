@@ -23,6 +23,7 @@ export function Toaster() {
 }
 
 // Export toast methods with consistent styling
+// eslint-disable-next-line react-refresh/only-export-components
 export const toast = {
   success: (message: string, description?: string) => 
     sonnerToast.success(message, { description }),
@@ -41,7 +42,7 @@ export const toast = {
     messages: {
       loading: string;
       success: string | ((data: T) => string);
-      error: string | ((error: any) => string);
+      error: string | ((error: Error) => string);
     }
   ) => sonnerToast.promise(promise, messages),
 };

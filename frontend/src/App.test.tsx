@@ -9,7 +9,7 @@ import App from './App';
 
 // Mock AuthContext
 vi.mock('@/contexts/AuthContext', () => ({
-  AuthProvider: ({ children }: any) => <div data-testid="auth-provider">{children}</div>,
+  AuthProvider: ({ children }: { children: React.ReactNode }) => <div data-testid="auth-provider">{children}</div>,
   useAuth: vi.fn(() => ({
     isLoading: false,
     isAuthenticated: false,
@@ -24,7 +24,7 @@ vi.mock('@tanstack/react-query', () => ({
     unmount = vi.fn();
     defaultOptions = {};
   },
-  QueryClientProvider: ({ children }: any) => <div data-testid="query-provider">{children}</div>,
+  QueryClientProvider: ({ children }: { children: React.ReactNode }) => <div data-testid="query-provider">{children}</div>,
 }));
 
 // Mock Toaster
@@ -38,7 +38,7 @@ vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom');
   return {
     ...actual,
-    BrowserRouter: ({ children }: any) => <>{children}</>,
+    BrowserRouter: ({ children }: { children: React.ReactNode }) => <>{children}</>,
   };
 });
 

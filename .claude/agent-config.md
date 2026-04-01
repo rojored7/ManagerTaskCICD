@@ -1,3 +1,11 @@
+# ⚠️ READ THIS FIRST: AUTOMATIC HOOK ENFORCEMENT
+**Before reading agent-specific rules, ALL agents MUST read:**
+→ `.claude/AUTOMATIC_HOOK_ENFORCEMENT.md` ← **MANDATORY**
+
+This file defines universal PRE-HOOK and POST-HOOK requirements.
+
+---
+
 # Agent Configuration for Task Manager Project
 
 ---

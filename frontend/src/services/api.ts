@@ -83,22 +83,18 @@ api.interceptors.response.use(
 
 // Function to refresh access token
 async function refreshAccessToken(refreshToken: string): Promise<string> {
-  try {
-    const response = await axios.post(`${runtimeConfig.api.baseUrl}/auth/refresh`, {
-      refreshToken,
-    });
-    
-    const { accessToken, refreshToken: newRefreshToken } = response.data;
-    
-    // Update refresh token if provided
-    if (newRefreshToken) {
-      localStorage.setItem(runtimeConfig.auth.refreshTokenKey, newRefreshToken);
-    }
-    
-    return accessToken;
-  } catch (error) {
-    throw error;
+  const response = await axios.post(`${runtimeConfig.api.baseUrl}/auth/refresh`, {
+    refreshToken,
+  });
+
+  const { accessToken, refreshToken: newRefreshToken } = response.data;
+
+  // Update refresh token if provided
+  if (newRefreshToken) {
+    localStorage.setItem(runtimeConfig.auth.refreshTokenKey, newRefreshToken);
   }
+
+  return accessToken;
 }
 
 // Handle authentication errors
@@ -117,18 +113,18 @@ export default api;
 
 // Export typed API methods
 export const apiClient = {
-  get: <T = any>(url: string, config?: AxiosRequestConfig) => 
+  get: <T = unknown>(url: string, config?: AxiosRequestConfig) =>
     api.get<T>(url, config),
-    
-  post: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => 
+
+  post: <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
     api.post<T>(url, data, config),
-    
-  put: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => 
+
+  put: <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
     api.put<T>(url, data, config),
-    
-  patch: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => 
+
+  patch: <T = unknown>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
     api.patch<T>(url, data, config),
-    
-  delete: <T = any>(url: string, config?: AxiosRequestConfig) => 
+
+  delete: <T = unknown>(url: string, config?: AxiosRequestConfig) =>
     api.delete<T>(url, config),
 };

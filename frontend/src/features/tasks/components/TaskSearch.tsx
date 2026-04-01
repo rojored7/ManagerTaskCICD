@@ -74,11 +74,29 @@ export function TaskSearch({
       return;
     }
 
-    setIsSearching(true);
-    onSearch(debouncedSearchTerm);
-    const timer = setTimeout(() => setIsSearching(false), 50);
-    
-    return () => clearTimeout(timer);
+    // Use a flag to track if we should update state
+    let isMounted = true;
+
+    const performSearch = async () => {
+      if (isMounted) {
+        setIsSearching(true);
+      }
+      onSearch(debouncedSearchTerm);
+      const timer = setTimeout(() => {
+        if (isMounted) {
+          setIsSearching(false);
+        }
+      }, 50);
+
+      return timer;
+    };
+
+    const timer = performSearch();
+
+    return () => {
+      isMounted = false;
+      timer.then(clearTimeout);
+    };
   }, [debouncedSearchTerm, onSearch]);
 
   // Global keyboard shortcut (Ctrl+K or Cmd+K)

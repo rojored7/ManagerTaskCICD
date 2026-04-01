@@ -1,0 +1,29 @@
+
+> backend@0.0.1 test
+> jest
+
+[31m[Nest] 54068  - [39m31/03/2026, 8:39:42 a.m. [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31mPOST /api/test[39m
+[31m[Nest] 54068  - [39m31/03/2026, 8:39:42 a.m. [31m  ERROR[39m [38;5;3m[HttpExceptionFilter] [39m[31m{"statusCode":500,"timestamp":"2026-03-31T13:39:42.965Z","path":"/api/test","method":"POST","message":"Simple error"}[39m
+HttpException: Simple error
+    at Object.<anonymous> (C:\Users\Itac\Proyectos\PruebaAgents\backend\src\common\filters\http-exception.filter.spec.ts:93:23)
+    at Promise.finally.completed (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+    at new Promise (<anonymous>)
+    at callAsyncCircusFn (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+    at _callCircusTest (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at _runTest (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+    at C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+    at _runTestsForDescribeBlock (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+    at _runTestsForDescribeBlock (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+    at run (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+    at jestAdapter (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-circus\build\runner.js:101:19)
+    at runTestInternal (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-runner\build\testWorker.js:275:16)
+    at runTest (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-runner\build\testWorker.js:343:7)
+    at Object.worker (C:\Users\Itac\Proyectos\PruebaAgents\node_modules\jest-runner\build\testWorker.js:497:12)
+
+Test Suites: 64 passed, 64 total
+Tests:       1040 passed, 1040 total
+Snapshots:   0 total
+Time:        7.86 s, estimated 8 s
+Ran all test suites.

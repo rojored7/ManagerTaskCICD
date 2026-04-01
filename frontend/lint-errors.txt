@@ -1,0 +1,188 @@
+
+> frontend@0.0.0 lint
+> eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0
+
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\e2e\sprint2-auth.spec.ts
+  100:16  error  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\App.test.tsx
+  12:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  41:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ErrorBoundary.tsx
+  209:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  216:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\auth\__tests__\ProtectedRoute.test.tsx
+  12:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\Button.tsx
+  45:23  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  46:24  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  69:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\Input.tsx
+  12:36  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\Input.tsx:12:36
+  10 | const Input = forwardRef<HTMLInputElement, InputProps>(
+  11 |   ({ className, type, error, label, helperText, id, required, ...props }, ref) => {
+> 12 |     const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+     |                                    ^^^^^^^^^^^^^ Cannot call impure function
+  13 |
+  14 |     return (
+  15 |       <div className="w-full">  react-hooks/purity
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\Skeleton.tsx
+  3:11  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\components\ui\Toast.tsx
+  26:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  44:32  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\contexts\AuthContext.tsx
+   82:39  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  110:21  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  149:21  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  200:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\contexts\__tests__\AuthContext.test.tsx
+  27:24  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  28:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\projects\components\ProjectForm.test.tsx
+  9:24  error  'CreateProjectDto' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\projects\components\ProjectForm.tsx
+  56:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\projects\components\ProjectForm.tsx:56:7
+  54 |   useEffect(() => {
+  55 |     if (project) {
+> 56 |       setFormData({
+     |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  57 |         name: project.name,
+  58 |         description: project.description || '',
+  59 |         color: project.color,  react-hooks/set-state-in-effect
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\projects\components\ProjectList.test.tsx
+  220:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  226:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\TaskCard.tsx
+  32:65   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:59   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  34:59   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  35:103  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\TaskSearch.tsx
+  77:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\features\tasks\components\TaskSearch.tsx:77:5
+  75 |     }
+  76 |
+> 77 |     setIsSearching(true);
+     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  78 |     onSearch(debouncedSearchTerm);
+  79 |     const timer = setTimeout(() => setIsSearching(false), 50);
+  80 |       react-hooks/set-state-in-effect
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\auth\ForgotPasswordPage.test.tsx
+  36:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\auth\ForgotPasswordPage.tsx
+  36:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\auth\LoginPage.tsx
+  45:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  47:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\auth\ResetPasswordPage.test.tsx
+  28:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\auth\ResetPasswordPage.tsx
+  59:16  error  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  84:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\auth\VerifyEmailPage.tsx
+  30:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  50:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\dashboard\DashboardPage.tsx
+  74:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\projects\ProjectDetailPage.test.tsx
+   65:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   73:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  105:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  117:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  137:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  159:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\pages\projects\ProjectListPage.test.tsx
+   52:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   53:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   54:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   81:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   82:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   83:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   95:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   96:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   97:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   98:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  133:66  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  135:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  181:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  182:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  183:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\services\api.ts
+   86:3   error  Unnecessary try/catch wrapper             no-useless-catch
+  120:13  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  123:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  123:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  126:13  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  126:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  129:15  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  129:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  132:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\src\test\test-helpers.tsx
+   12:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+   28:78  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   38:15  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   60:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+   66:63  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   79:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+   99:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  112:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  122:23  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  127:1   error  This rule can't verify that `export *` only exports components                                                                  react-refresh/only-export-components
+  128:21  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+✖ 81 problems (81 errors, 0 warnings)
+
+npm error Lifecycle script `lint` failed with error:
+npm error code 1
+npm error path C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error workspace frontend@0.0.0
+npm error location C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0

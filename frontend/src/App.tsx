@@ -14,6 +14,8 @@ import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage';
 
 // Protected pages
 import { DashboardPage } from '@/pages/dashboard/DashboardPage';
+import { ProjectListPage } from '@/pages/projects/ProjectListPage';
+import { ProjectDetailPage } from '@/pages/projects/ProjectDetailPage';
 
 function App() {
   return (
@@ -34,6 +36,11 @@ function App() {
             {/* Protected routes */}
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<DashboardPage />} />
+
+              {/* Project Management */}
+              <Route path="/projects" element={<ProjectListPage />} />
+              <Route path="/projects/:id" element={<ProjectDetailPage />} />
+
               {/* Future protected routes */}
               <Route path="/tasks" element={<ComingSoonPage feature="Tasks" />} />
               <Route path="/calendar" element={<ComingSoonPage feature="Calendar" />} />

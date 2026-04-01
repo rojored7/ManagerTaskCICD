@@ -1,54 +1,62 @@
-export type TaskStatusValue = 'TODO' | 'IN_PROGRESS' | 'DONE' | 'ARCHIVED';
+export type TaskStatusValue = 'TODO' | 'IN_PROGRESS' | 'DONE' | 'CANCELLED';
 
-export class TaskStatus {
+// Export enum for easier usage in other modules
+export enum TaskStatus {
+  TODO = 'TODO',
+  IN_PROGRESS = 'IN_PROGRESS',
+  DONE = 'DONE',
+  CANCELLED = 'CANCELLED',
+}
+
+export class TaskStatusValueObject {
   private static readonly VALID_STATUSES: TaskStatusValue[] = [
     'TODO',
     'IN_PROGRESS',
     'DONE',
-    'ARCHIVED',
+    'CANCELLED',
   ];
 
   private static readonly VALID_TRANSITIONS: Record<
     TaskStatusValue,
     TaskStatusValue[]
   > = {
-    TODO: ['TODO', 'IN_PROGRESS', 'ARCHIVED'],
-    IN_PROGRESS: ['TODO', 'IN_PROGRESS', 'DONE', 'ARCHIVED'],
-    DONE: ['DONE', 'ARCHIVED'],
-    ARCHIVED: ['ARCHIVED'],
+    TODO: ['TODO', 'IN_PROGRESS', 'CANCELLED'],
+    IN_PROGRESS: ['TODO', 'IN_PROGRESS', 'DONE', 'CANCELLED'],
+    DONE: ['DONE'], // Completed tasks cannot be changed
+    CANCELLED: ['TODO', 'CANCELLED'], // Can reopen cancelled tasks
   };
 
   private constructor(private readonly _value: TaskStatusValue) {}
 
-  static create(value: TaskStatusValue = 'TODO'): TaskStatus {
+  static create(value: TaskStatusValue = 'TODO'): TaskStatusValueObject {
     if (!this.VALID_STATUSES.includes(value)) {
       throw new Error(`Invalid task status: ${value}`);
     }
-    return new TaskStatus(value);
+    return new TaskStatusValueObject(value);
   }
 
-  static fromString(value: string): TaskStatus {
+  static fromString(value: string): TaskStatusValueObject {
     const normalized = value.toUpperCase();
     if (!this.VALID_STATUSES.includes(normalized as TaskStatusValue)) {
       throw new Error(`Invalid task status: ${value}`);
     }
-    return new TaskStatus(normalized as TaskStatusValue);
+    return new TaskStatusValueObject(normalized as TaskStatusValue);
   }
 
-  static TODO(): TaskStatus {
-    return new TaskStatus('TODO');
+  static TODO(): TaskStatusValueObject {
+    return new TaskStatusValueObject('TODO');
   }
 
-  static IN_PROGRESS(): TaskStatus {
-    return new TaskStatus('IN_PROGRESS');
+  static IN_PROGRESS(): TaskStatusValueObject {
+    return new TaskStatusValueObject('IN_PROGRESS');
   }
 
-  static DONE(): TaskStatus {
-    return new TaskStatus('DONE');
+  static DONE(): TaskStatusValueObject {
+    return new TaskStatusValueObject('DONE');
   }
 
-  static ARCHIVED(): TaskStatus {
-    return new TaskStatus('ARCHIVED');
+  static CANCELLED(): TaskStatusValueObject {
+    return new TaskStatusValueObject('CANCELLED');
   }
 
   get value(): TaskStatusValue {
@@ -56,14 +64,16 @@ export class TaskStatus {
   }
 
   canTransitionTo(newStatus: TaskStatusValue): boolean {
-    return TaskStatus.VALID_TRANSITIONS[this._value].includes(newStatus);
+    return TaskStatusValueObject.VALID_TRANSITIONS[this._value].includes(
+      newStatus,
+    );
   }
 
-  transition(newStatus: TaskStatusValue): TaskStatus {
+  transition(newStatus: TaskStatusValue): TaskStatusValueObject {
     if (!this.canTransitionTo(newStatus)) {
       throw new Error(`Cannot transition from ${this._value} to ${newStatus}`);
     }
-    return new TaskStatus(newStatus);
+    return new TaskStatusValueObject(newStatus);
   }
 
   isTodo(): boolean {
@@ -78,11 +88,19 @@ export class TaskStatus {
     return this._value === 'DONE';
   }
 
-  isArchived(): boolean {
-    return this._value === 'ARCHIVED';
+  isCancelled(): boolean {
+    return this._value === 'CANCELLED';
   }
 
-  equals(other: TaskStatus): boolean {
+  isPending(): boolean {
+    return this._value === 'TODO' || this._value === 'IN_PROGRESS';
+  }
+
+  isCompleted(): boolean {
+    return this._value === 'DONE';
+  }
+
+  equals(other: TaskStatusValueObject): boolean {
     return this._value === other._value;
   }
 

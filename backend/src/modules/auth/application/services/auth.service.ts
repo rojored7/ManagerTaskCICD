@@ -155,7 +155,7 @@ export class AuthService {
 
   async refreshTokens(refreshToken: string): Promise<Result<AuthResponse>> {
     try {
-      const payload = await this.jwtService.verifyRefreshToken(refreshToken);
+      const payload = this.jwtService.verifyRefreshToken(refreshToken);
       const user = await this.userRepository.findById(payload.userId);
 
       if (!user) {

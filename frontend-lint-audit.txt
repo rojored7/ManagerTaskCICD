@@ -1,0 +1,24 @@
+
+> frontend@0.0.0 lint
+> eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0
+
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\coverage\block-navigation.js
+  1:1  error  Unused eslint-disable directive (no problems were reported)
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\coverage\prettify.js
+  1:1  error  Unused eslint-disable directive (no problems were reported)
+
+C:\Users\Itac\Proyectos\PruebaAgents\frontend\coverage\sorter.js
+  1:1  error  Unused eslint-disable directive (no problems were reported)
+
+✖ 3 problems (3 errors, 0 warnings)
+  3 errors and 0 warnings potentially fixable with the `--fix` option.
+
+npm error Lifecycle script `lint` failed with error:
+npm error code 1
+npm error path C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error workspace frontend@0.0.0
+npm error location C:\Users\Itac\Proyectos\PruebaAgents\frontend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0

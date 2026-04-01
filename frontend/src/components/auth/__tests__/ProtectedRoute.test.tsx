@@ -9,7 +9,7 @@ vi.mock('@/contexts/AuthContext', () => ({
   useAuth: vi.fn(),
 }));
 
-const mockUseAuth = useAuth as any;
+const mockUseAuth = useAuth as ReturnType<typeof vi.fn>;
 
 describe('ProtectedRoute', () => {
   beforeEach(() => {

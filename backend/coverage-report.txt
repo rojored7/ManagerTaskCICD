@@ -1,0 +1,106 @@
+----------------------------------------------------------|---------|----------|---------|---------|----------------------------------------------------------------
+File                                                      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                              
+----------------------------------------------------------|---------|----------|---------|---------|----------------------------------------------------------------
+All files                                                 |   60.85 |    55.11 |   55.94 |   61.22 |                                                                
+ src                                                      |       0 |        0 |       0 |       0 |                                                                
+  app.controller.ts                                       |       0 |        0 |       0 |       0 | 1-10                                                           
+  app.service.ts                                          |       0 |      100 |       0 |       0 | 1-6                                                            
+ src/common/exceptions                                    |   69.23 |        0 |   33.33 |   69.23 |                                                                
+  business.exceptions.ts                                  |   69.23 |        0 |   33.33 |   69.23 | 21,33,39,45                                                    
+ src/common/filters                                       |       0 |        0 |       0 |       0 |                                                                
+  http-exception.filter.ts                                |       0 |        0 |       0 |       0 | 1-51                                                           
+ src/config                                               |       0 |        0 |       0 |       0 |                                                                
+  database.config.ts                                      |       0 |        0 |       0 |       0 | 3                                                              
+ src/modules/auth/api/controllers                         |       0 |        0 |       0 |       0 |                                                                
+  auth.controller.ts                                      |       0 |        0 |       0 |       0 | 1-81                                                           
+ src/modules/auth/api/decorators                          |       0 |      100 |       0 |       0 |                                                                
+  current-user.decorator.ts                               |       0 |      100 |       0 |       0 | 1-30                                                           
+  public.decorator.ts                                     |       0 |      100 |       0 |       0 | 1-21                                                           
+ src/modules/auth/api/dto                                 |       0 |      100 |     100 |       0 |                                                                
+  login.dto.ts                                            |       0 |      100 |     100 |       0 | 1-18                                                           
+  register.dto.ts                                         |       0 |      100 |     100 |       0 | 1-37                                                           
+ src/modules/auth/api/guards                              |       0 |        0 |       0 |       0 |                                                                
+  jwt-auth.guard.ts                                       |       0 |        0 |       0 |       0 | 1-58                                                           
+ src/modules/auth/application/services                    |   98.14 |    76.92 |     100 |   98.07 |                                                                
+  auth.service.ts                                         |   97.18 |    78.12 |     100 |    97.1 | 68,77                                                          
+  jwt.service.ts                                          |     100 |       75 |     100 |     100 | 20,68-78,90                                                    
+ src/modules/auth/application/use-cases                   |   93.02 |    84.61 |      75 |   92.68 |                                                                
+  register-user.use-case.ts                               |   93.02 |    84.61 |      75 |   92.68 | 70,86,102                                                      
+ src/modules/common/application/services                  |     100 |       90 |     100 |     100 |                                                                
+  email.service.ts                                        |     100 |       90 |     100 |     100 | 16                                                             
+ src/modules/common/core                                  |    38.7 |       35 |   44.44 |    38.7 |                                                                
+  result.ts                                               |   63.15 |    58.33 |      80 |   63.15 | 9,14,29,46-51                                                  
+  value-object.ts                                         |       0 |        0 |       0 |       0 | 1-27                                                           
+ src/modules/common/health                                |       0 |      100 |       0 |       0 |                                                                
+  health.controller.ts                                    |       0 |      100 |       0 |       0 | 1-29                                                           
+ src/modules/common/infrastructure/redis                  |   17.85 |       15 |       0 |    12.5 |                                                                
+  redis.service.ts                                        |   17.85 |       15 |       0 |    12.5 | 8-51                                                           
+ src/modules/project/application/dto                      |       0 |      100 |       0 |       0 |                                                                
+  calendar-view.dto.ts                                    |       0 |      100 |     100 |       0 | 3-18                                                           
+  create-project.dto.ts                                   |       0 |      100 |       0 |       0 | 1-61                                                           
+  kanban-view.dto.ts                                      |       0 |      100 |     100 |       0 | 1-22                                                           
+  list-view.dto.ts                                        |       0 |      100 |     100 |       0 | 3-10                                                           
+  project-stats.dto.ts                                    |       0 |      100 |     100 |       0 | 1-8                                                            
+  project.dto.ts                                          |       0 |      100 |     100 |       0 | 3-12                                                           
+  template.dto.ts                                         |       0 |      100 |     100 |       0 | 3-11                                                           
+  trending-data.dto.ts                                    |       0 |      100 |     100 |       0 | 1-17                                                           
+  update-project.dto.ts                                   |       0 |      100 |     100 |       0 | 1-4                                                            
+ src/modules/project/application/services                 |   90.02 |    70.28 |    93.5 |   90.41 |                                                                
+  progress-calculation.service.ts                         |   97.56 |    82.35 |     100 |   97.46 | 51,138                                                         
+  project-view.service.ts                                 |    85.8 |    60.24 |   89.18 |   86.33 | 79-80,328-330,336-338,347-369                                  
+  project.service.ts                                      |   88.73 |    76.59 |     100 |    88.4 | 45,108,112,116-117,187,191,211,215,239,243,276,289,293,336-337 
+  template.service.ts                                     |   97.14 |    65.78 |   91.66 |     100 | 210-216,248-253,275,299-312,314-315,323                        
+ src/modules/project/domain/entities                      |   76.66 |    66.07 |    87.5 |   76.66 |                                                                
+  project.entity.ts                                       |   76.66 |    66.07 |    87.5 |   76.66 | 56,62,65,72,74,84,169,172,185,188,197-212,223,229              
+ src/modules/project/domain/value-objects                 |    22.8 |    28.57 |      28 |   25.49 |                                                                
+  project-settings.vo.ts                                  |      52 |       50 |   46.66 |   56.52 | 74-147                                                         
+  task-count.vo.ts                                        |       0 |        0 |       0 |       0 | 1-107                                                          
+ src/modules/task/api/controllers                         |       0 |        0 |       0 |       0 |                                                                
+  task.controller.ts                                      |       0 |        0 |       0 |       0 | 1-182                                                          
+ src/modules/task/api/dto                                 |       0 |        0 |       0 |       0 |                                                                
+  create-task-api.dto.ts                                  |       0 |      100 |     100 |       0 | 1-33                                                           
+  task-query.dto.ts                                       |       0 |      100 |     100 |       0 | 1-33                                                           
+  task-response.dto.ts                                    |       0 |        0 |       0 |       0 | 1-14                                                           
+  update-task-api.dto.ts                                  |       0 |      100 |     100 |       0 | 1-28                                                           
+ src/modules/task/api/guards                              |       0 |        0 |       0 |       0 |                                                                
+  task-ownership.guard.ts                                 |       0 |        0 |       0 |       0 | 1-45                                                           
+ src/modules/task/application/dto                         |     100 |      100 |     100 |     100 |                                                                
+  create-task.dto.ts                                      |     100 |      100 |     100 |     100 |                                                                
+  task-filters.dto.ts                                     |     100 |      100 |     100 |     100 |                                                                
+  update-task.dto.ts                                      |     100 |      100 |     100 |     100 |                                                                
+ src/modules/task/application/services                    |      94 |    83.33 |     100 |   93.75 |                                                                
+  task.service.ts                                         |      94 |    83.33 |     100 |   93.75 | 63,96,121                                                      
+ src/modules/task/application/use-cases                   |     100 |    92.42 |     100 |     100 |                                                                
+  change-task-status.use-case.ts                          |     100 |    92.85 |     100 |     100 | 10                                                             
+  create-task.use-case.ts                                 |     100 |    92.85 |     100 |     100 | 11                                                             
+  delete-task.use-case.ts                                 |     100 |     87.5 |     100 |     100 | 9                                                              
+  get-tasks.use-case.ts                                   |     100 |    93.75 |     100 |     100 | 15                                                             
+  update-task.use-case.ts                                 |     100 |    92.85 |     100 |     100 | 11                                                             
+ src/modules/task/domain/entities                         |   84.09 |    83.33 |    86.2 |   84.09 |                                                                
+  task.entity.ts                                          |   84.09 |    83.33 |    86.2 |   84.09 | 64,67,129,141-142,156-168,197,228,231                          
+ src/modules/task/domain/value-objects                    |       0 |        0 |       0 |       0 |                                                                
+  tag.vo.ts                                               |       0 |        0 |       0 |       0 | 6-77                                                           
+  task-priority.vo.ts                                     |       0 |        0 |       0 |       0 | 3-115                                                          
+  task-status.vo.ts                                       |       0 |        0 |       0 |       0 | 4-108                                                          
+ src/modules/task/infrastructure/persistence/entities     |       0 |        0 |       0 |       0 |                                                                
+  task.entity.ts                                          |       0 |        0 |       0 |       0 | 1-62                                                           
+ src/modules/task/infrastructure/persistence/mappers      |       0 |        0 |       0 |       0 |                                                                
+  task.mapper.ts                                          |       0 |        0 |       0 |       0 | 1-51                                                           
+ src/modules/task/infrastructure/persistence/repositories |       0 |        0 |       0 |       0 |                                                                
+  task.repository.ts                                      |       0 |        0 |       0 |       0 | 1-122                                                          
+ src/modules/user/application/repositories                |     100 |      100 |     100 |     100 |                                                                
+  user.repository.ts                                      |     100 |      100 |     100 |     100 |                                                                
+ src/modules/user/domain/entities                         |   52.54 |    46.15 |      50 |   52.54 |                                                                
+  user.entity.ts                                          |   52.54 |    46.15 |      50 |   52.54 | 61-65,73-81,88,92,110-127,139-141,151-162                      
+ src/modules/user/domain/value-objects                    |   73.46 |    68.96 |   73.33 |   76.59 |                                                                
+  email.vo.ts                                             |   82.35 |       75 |   83.33 |    87.5 | 17,48                                                          
+  password.vo.ts                                          |   68.75 |    66.66 |   66.66 |   70.96 | 15,26,30,40,56,67,72,77-78                                     
+ src/modules/user/infrastructure/persistence              |       0 |        0 |       0 |       0 |                                                                
+  typeorm-user.repository.ts                              |       0 |        0 |       0 |       0 | 1-94                                                           
+  user.entity.ts                                          |       0 |        0 |     100 |       0 | 1-67                                                           
+----------------------------------------------------------|---------|----------|---------|---------|----------------------------------------------------------------
+
+Test Suites: 21 passed, 21 total
+Tests:       262 passed, 262 total
+Snapshots:   0 total
+Time:        7.417 s

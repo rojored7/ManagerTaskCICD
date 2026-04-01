@@ -1,0 +1,625 @@
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    🔧 Setting up test application...
+
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:24:13)
+
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+(node:54172) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+(node:49060) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:52000) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+[31m[Nest] 49060  - [39m31/03/2026, 9:37:25 a.m. [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (1)...[39m
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+QueryFailedError: column "updatedAt" of relation "users" does not exist
+    at PostgresQueryRunner.query (C:\Users\Itac\Proyectos\PruebaAgents\src\driver\postgres\PostgresQueryRunner.ts:325:19)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at PostgresQueryRunner.executeQueries (C:\Users\Itac\Proyectos\PruebaAgents\src\query-runner\BaseQueryRunner.ts:681:13)
+    at PostgresQueryRunner.dropColumn (C:\Users\Itac\Proyectos\PruebaAgents\src\driver\postgres\PostgresQueryRunner.ts:2517:9)
+    at PostgresQueryRunner.dropColumns (C:\Users\Itac\Proyectos\PruebaAgents\src\driver\postgres\PostgresQueryRunner.ts:2531:13)
+    at RdbmsSchemaBuilder.dropRemovedColumns (C:\Users\Itac\Proyectos\PruebaAgents\src\schema-builder\RdbmsSchemaBuilder.ts:799:13)
+    at RdbmsSchemaBuilder.executeSchemaSyncOperationsInProperOrder (C:\Users\Itac\Proyectos\PruebaAgents\src\schema-builder\RdbmsSchemaBuilder.ts:226:9)
+    at RdbmsSchemaBuilder.build (C:\Users\Itac\Proyectos\PruebaAgents\src\schema-builder\RdbmsSchemaBuilder.ts:95:13)
+    at DataSource.synchronize (C:\Users\Itac\Proyectos\PruebaAgents\src\data-source\DataSource.ts:340:9)
+    at DataSource.initialize (C:\Users\Itac\Proyectos\PruebaAgents\src\data-source\DataSource.ts:278:43)
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+[31m[Nest] 52000  - [39m31/03/2026, 9:37:25 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/database-constraints.integration.spec.ts:34:7)
+(node:50548) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 50548  - [39m31/03/2026, 9:37:25 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 68 |[39m     [90m// Add global validation pipe (same as production)[39m
+     [90m 69 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 70 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 71 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 72 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 73 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/project.integration.spec.ts:70:7)
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:60:11)
+
+  console.log
+    ✅ Integration Tests Completed
+
+      at Object.<anonymous> (test/integration.setup.ts:61:11)
+
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+(node:30628) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 49060  - [39m31/03/2026, 9:37:28 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m     [90m// Apply global pipes[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:34:7)
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+[31m[Nest] 30628  - [39m31/03/2026, 9:37:28 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/database-constraints.integration.spec.ts:34:7)
+(node:33712) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 33712  - [39m31/03/2026, 9:37:29 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 68 |[39m     [90m// Add global validation pipe (same as production)[39m
+     [90m 69 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 70 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 71 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 72 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 73 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/project.integration.spec.ts:70:7)
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    🔧 Setting up test application...
+
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:24:13)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+(node:32332) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+(node:37144) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 32332  - [39m31/03/2026, 9:37:32 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m     [90m// Apply global pipes[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:34:7)
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+[31m[Nest] 37144  - [39m31/03/2026, 9:37:32 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/database-constraints.integration.spec.ts:34:7)
+(node:49024) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 49024  - [39m31/03/2026, 9:37:33 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 68 |[39m     [90m// Add global validation pipe (same as production)[39m
+     [90m 69 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 70 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 71 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 72 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 73 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/project.integration.spec.ts:70:7)
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    🔧 Setting up test application...
+
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:24:13)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+(node:30960) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+[31m[Nest] 30960  - [39m31/03/2026, 9:37:36 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m     [90m// Apply global pipes[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:34:7)
+(node:53596) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+[31m[Nest] 53596  - [39m31/03/2026, 9:37:36 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/database-constraints.integration.spec.ts:34:7)
+(node:29960) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+FAIL test/integration/database-constraints.integration.spec.ts
+  ● Test suite failed to run
+
+    Jest worker encountered 4 child process exceptions, exceeding retry limit
+
+      at ChildProcessWorker.initialize (../node_modules/jest-worker/build/index.js:805:21)
+
+[31m[Nest] 29960  - [39m31/03/2026, 9:37:36 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 68 |[39m     [90m// Add global validation pipe (same as production)[39m
+     [90m 69 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 70 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 71 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 72 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 73 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/project.integration.spec.ts:70:7)
+FAIL test/integration/project.integration.spec.ts
+  ● Test suite failed to run
+
+    Jest worker encountered 4 child process exceptions, exceeding retry limit
+
+      at ChildProcessWorker.initialize (../node_modules/jest-worker/build/index.js:805:21)
+
+  console.log
+    🚀 Starting Integration Tests
+
+      at Object.<anonymous> (test/integration.setup.ts:51:11)
+
+  console.log
+    📊 Database: taskmanager_test on port 5434
+
+      at Object.<anonymous> (test/integration.setup.ts:52:11)
+
+  console.log
+    🔄 Redis: Mock implementation (in-memory)
+
+      at Object.<anonymous> (test/integration.setup.ts:55:11)
+
+  console.log
+
+
+      at Object.<anonymous> (test/integration.setup.ts:56:11)
+
+  console.log
+    🔧 Setting up test application...
+
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:24:13)
+
+  console.log
+    Using in-memory Redis mock for development
+
+      at new RedisService (src/modules/common/infrastructure/redis/redis.service.ts:11:13)
+          at async Promise.all (index 7)
+          at async Promise.all (index 7)
+
+(node:53700) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 53700  - [39m31/03/2026, 9:37:39 a.m. [31m  ERROR[39m [38;5;3m[PackageLoader] [39m[31mThe "class-validator" package is missing. Please, make sure to install it to take advantage of ValidationPipe.[39m
+  ●  process.exit called with "1"
+
+    [0m [90m 32 |[39m     [90m// Apply global pipes[39m
+     [90m 33 |[39m     app[33m.[39museGlobalPipes(
+    [31m[1m>[22m[39m[90m 34 |[39m       [36mnew[39m [33mValidationPipe[39m({
+     [90m    |[39m       [31m[1m^[22m[39m
+     [90m 35 |[39m         whitelist[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 36 |[39m         forbidNonWhitelisted[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 37 |[39m         transform[33m:[39m [36mtrue[39m[33m,[39m[0m
+
+      at loadPackage (../node_modules/@nestjs/common/utils/load-package.util.js:14:17)
+      at ValidationPipe.loadValidator (../node_modules/@nestjs/common/pipes/validation.pipe.js:44:49)
+      at new ValidationPipe (../node_modules/@nestjs/common/pipes/validation.pipe.js:39:31)
+      at Object.<anonymous> (test/integration/auth-debug.integration.spec.ts:34:7)
+FAIL test/integration/auth-debug.integration.spec.ts
+  ● Test suite failed to run
+
+    Jest worker encountered 4 child process exceptions, exceeding retry limit
+
+      at ChildProcessWorker.initialize (../node_modules/jest-worker/build/index.js:805:21)
+
+Test Suites: 3 failed, 1 passed, 4 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        19.266 s
+Ran all test suites.

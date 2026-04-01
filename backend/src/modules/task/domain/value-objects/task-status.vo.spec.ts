@@ -1,4 +1,4 @@
-import { TaskStatus } from './task-status.vo';
+import { TaskStatusValueObject as TaskStatus } from './task-status.vo';
 
 describe('TaskStatus Value Object', () => {
   describe('create', () => {
@@ -11,7 +11,7 @@ describe('TaskStatus Value Object', () => {
       expect(status.isTodo()).toBe(true);
       expect(status.isInProgress()).toBe(false);
       expect(status.isDone()).toBe(false);
-      expect(status.isArchived()).toBe(false);
+      expect(status.isCancelled()).toBe(false);
     });
 
     it('should create a status with specified value', () => {
@@ -23,7 +23,7 @@ describe('TaskStatus Value Object', () => {
       expect(status.isTodo()).toBe(false);
       expect(status.isInProgress()).toBe(true);
       expect(status.isDone()).toBe(false);
-      expect(status.isArchived()).toBe(false);
+      expect(status.isCancelled()).toBe(false);
     });
 
     it('should create all valid status types', () => {
@@ -31,7 +31,7 @@ describe('TaskStatus Value Object', () => {
       expect(TaskStatus.create('TODO').value).toBe('TODO');
       expect(TaskStatus.create('IN_PROGRESS').value).toBe('IN_PROGRESS');
       expect(TaskStatus.create('DONE').value).toBe('DONE');
-      expect(TaskStatus.create('ARCHIVED').value).toBe('ARCHIVED');
+      expect(TaskStatus.create('CANCELLED').value).toBe('CANCELLED');
     });
 
     it('should fail when creating with invalid status', () => {
@@ -59,8 +59,8 @@ describe('TaskStatus Value Object', () => {
         expect(status.canTransitionTo('DONE')).toBe(false);
       });
 
-      it('should allow transition to ARCHIVED', () => {
-        expect(status.canTransitionTo('ARCHIVED')).toBe(true);
+      it('should allow transition to CANCELLED', () => {
+        expect(status.canTransitionTo('CANCELLED')).toBe(true);
       });
 
       it('should allow transition to same state (TODO)', () => {
@@ -83,8 +83,8 @@ describe('TaskStatus Value Object', () => {
         expect(status.canTransitionTo('DONE')).toBe(true);
       });
 
-      it('should allow transition to ARCHIVED', () => {
-        expect(status.canTransitionTo('ARCHIVED')).toBe(true);
+      it('should allow transition to CANCELLED', () => {
+        expect(status.canTransitionTo('CANCELLED')).toBe(true);
       });
 
       it('should allow transition to same state', () => {
@@ -107,8 +107,8 @@ describe('TaskStatus Value Object', () => {
         expect(status.canTransitionTo('IN_PROGRESS')).toBe(false);
       });
 
-      it('should allow transition to ARCHIVED', () => {
-        expect(status.canTransitionTo('ARCHIVED')).toBe(true);
+      it('should not allow transition to CANCELLED', () => {
+        expect(status.canTransitionTo('CANCELLED')).toBe(false);
       });
 
       it('should allow transition to same state', () => {
@@ -116,15 +116,15 @@ describe('TaskStatus Value Object', () => {
       });
     });
 
-    describe('from ARCHIVED', () => {
+    describe('from CANCELLED', () => {
       let status: TaskStatus;
 
       beforeEach(() => {
-        status = TaskStatus.create('ARCHIVED');
+        status = TaskStatus.create('CANCELLED');
       });
 
-      it('should not allow transition to TODO', () => {
-        expect(status.canTransitionTo('TODO')).toBe(false);
+      it('should allow transition to TODO', () => {
+        expect(status.canTransitionTo('TODO')).toBe(true);
       });
 
       it('should not allow transition to IN_PROGRESS', () => {
@@ -135,8 +135,8 @@ describe('TaskStatus Value Object', () => {
         expect(status.canTransitionTo('DONE')).toBe(false);
       });
 
-      it('should allow transition to same state (ARCHIVED)', () => {
-        expect(status.canTransitionTo('ARCHIVED')).toBe(true);
+      it('should allow transition to same state (CANCELLED)', () => {
+        expect(status.canTransitionTo('CANCELLED')).toBe(true);
       });
     });
   });
@@ -164,16 +164,24 @@ describe('TaskStatus Value Object', () => {
       );
     });
 
-    it('should successfully transition from any state to ARCHIVED', () => {
+    it('should successfully transition from TODO to CANCELLED', () => {
       // Act & Assert
-      expect(TaskStatus.create('TODO').transition('ARCHIVED').value).toBe(
-        'ARCHIVED',
+      expect(TaskStatus.create('TODO').transition('CANCELLED').value).toBe(
+        'CANCELLED',
       );
+    });
+
+    it('should successfully transition from IN_PROGRESS to CANCELLED', () => {
+      // Act & Assert
       expect(
-        TaskStatus.create('IN_PROGRESS').transition('ARCHIVED').value,
-      ).toBe('ARCHIVED');
-      expect(TaskStatus.create('DONE').transition('ARCHIVED').value).toBe(
-        'ARCHIVED',
+        TaskStatus.create('IN_PROGRESS').transition('CANCELLED').value,
+      ).toBe('CANCELLED');
+    });
+
+    it('should successfully transition from CANCELLED back to TODO', () => {
+      // Act & Assert
+      expect(TaskStatus.create('CANCELLED').transition('TODO').value).toBe(
+        'TODO',
       );
     });
   });
@@ -224,9 +232,9 @@ describe('TaskStatus Value Object', () => {
       expect(status.value).toBe('DONE');
     });
 
-    it('should provide ARCHIVED status', () => {
-      const status = TaskStatus.ARCHIVED();
-      expect(status.value).toBe('ARCHIVED');
+    it('should provide CANCELLED status', () => {
+      const status = TaskStatus.CANCELLED();
+      expect(status.value).toBe('CANCELLED');
     });
   });
 
@@ -235,14 +243,14 @@ describe('TaskStatus Value Object', () => {
       expect(TaskStatus.fromString('TODO').value).toBe('TODO');
       expect(TaskStatus.fromString('IN_PROGRESS').value).toBe('IN_PROGRESS');
       expect(TaskStatus.fromString('DONE').value).toBe('DONE');
-      expect(TaskStatus.fromString('ARCHIVED').value).toBe('ARCHIVED');
+      expect(TaskStatus.fromString('CANCELLED').value).toBe('CANCELLED');
     });
 
     it('should handle case-insensitive strings', () => {
       expect(TaskStatus.fromString('todo').value).toBe('TODO');
       expect(TaskStatus.fromString('in_progress').value).toBe('IN_PROGRESS');
       expect(TaskStatus.fromString('Done').value).toBe('DONE');
-      expect(TaskStatus.fromString('archived').value).toBe('ARCHIVED');
+      expect(TaskStatus.fromString('cancelled').value).toBe('CANCELLED');
     });
 
     it('should fail for invalid string', () => {

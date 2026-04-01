@@ -1,0 +1,8 @@
+No tests found, exiting with code 1
+Run with `--passWithNoTests` to exit with code 0
+In C:\Users\Itac\Proyectos\PruebaAgents\backend\src
+  155 files checked.
+  testMatch:  - 0 matches
+  testPathIgnorePatterns: \\node_modules\\ - 155 matches
+  testRegex: .*\.spec\.ts$ - 64 matches
+Pattern: test/integration - 0 matches

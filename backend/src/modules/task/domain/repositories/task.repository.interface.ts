@@ -80,4 +80,11 @@ export interface ITaskRepository {
    * @returns Array of tasks
    */
   findByUserIdAndTag(userId: string, tag: string): Promise<Task[]>;
+
+  /**
+   * Find tasks by project ID
+   * @param projectId Project ID
+   * @returns Array of tasks
+   */
+  findByProjectId(projectId: string): Promise<Task[]>;
 }

@@ -17,6 +17,7 @@ describe('Task Entity', () => {
       expect(task.id).toBeDefined();
       expect(task.title).toBe('Test Task');
       expect(task.userId).toBe('user-123');
+      expect(task.projectId).toBeNull();
       expect(task.description).toBeNull();
       expect(task.status).toBe(TaskStatus.TODO);
       expect(task.priority).toBe(TaskPriority.MEDIUM);
@@ -99,6 +100,36 @@ describe('Task Entity', () => {
 
       // Act & Assert
       expect(() => Task.create(props)).toThrow('User ID is required');
+    });
+
+    it('should create a task with projectId', () => {
+      // Arrange
+      const props: TaskProps = {
+        title: 'Project Task',
+        userId: 'user-123',
+        projectId: 'project-456',
+      };
+
+      // Act
+      const task = Task.create(props);
+
+      // Assert
+      expect(task.projectId).toBe('project-456');
+    });
+
+    it('should create a personal task without projectId', () => {
+      // Arrange
+      const props: TaskProps = {
+        title: 'Personal Task',
+        userId: 'user-123',
+        projectId: null,
+      };
+
+      // Act
+      const task = Task.create(props);
+
+      // Assert
+      expect(task.projectId).toBeNull();
     });
   });
 
@@ -333,6 +364,7 @@ describe('Task Entity', () => {
         title: 'Original Task',
         description: 'Original description',
         userId: 'user-123',
+        projectId: 'project-789',
         priority: TaskPriority.HIGH,
         tags: ['urgent', 'important'],
       });
@@ -345,11 +377,136 @@ describe('Task Entity', () => {
       expect(cloned.title).toBe(original.title);
       expect(cloned.description).toBe(original.description);
       expect(cloned.userId).toBe(original.userId);
+      expect(cloned.projectId).toBe(original.projectId);
       expect(cloned.priority).toBe(original.priority);
       expect(cloned.status).toBe(TaskStatus.TODO); // Reset to TODO
       expect(cloned.tags).toEqual(original.tags);
       expect(cloned.createdAt).toBeInstanceOf(Date);
       expect(cloned.updatedAt).toBeInstanceOf(Date);
+    });
+  });
+
+  describe('assignToProject', () => {
+    let task: Task;
+
+    beforeEach(() => {
+      task = Task.create({
+        title: 'Test Task',
+        userId: 'user-123',
+      });
+    });
+
+    it('should assign task to a project', () => {
+      // Act
+      task.assignToProject('project-123');
+
+      // Assert
+      expect(task.projectId).toBe('project-123');
+      expect(task.updatedAt).toBeInstanceOf(Date);
+    });
+
+    it('should change project assignment', () => {
+      // Arrange
+      task.assignToProject('project-123');
+
+      // Act
+      task.assignToProject('project-456');
+
+      // Assert
+      expect(task.projectId).toBe('project-456');
+    });
+
+    it('should not update if assigning to same project', () => {
+      // Arrange
+      task.assignToProject('project-123');
+      const originalUpdatedAt = task.updatedAt;
+
+      // Act
+      task.assignToProject('project-123');
+
+      // Assert
+      expect(task.projectId).toBe('project-123');
+      expect(task.updatedAt).toBe(originalUpdatedAt);
+    });
+
+    it('should fail when assigning to archived project', () => {
+      // Act & Assert
+      expect(() => task.assignToProject('project-123', true)).toThrow(
+        'Cannot assign task to archived project',
+      );
+    });
+
+    it('should allow assigning null projectId', () => {
+      // Arrange
+      task.assignToProject('project-123');
+
+      // Act
+      task.assignToProject(null);
+
+      // Assert
+      expect(task.projectId).toBeNull();
+    });
+  });
+
+  describe('removeFromProject', () => {
+    it('should remove task from project', () => {
+      // Arrange
+      const task = Task.create({
+        title: 'Test Task',
+        userId: 'user-123',
+        projectId: 'project-456',
+      });
+
+      // Act
+      task.removeFromProject();
+
+      // Assert
+      expect(task.projectId).toBeNull();
+      expect(task.updatedAt).toBeInstanceOf(Date);
+    });
+
+    it('should handle removing from project when already null', () => {
+      // Arrange
+      const task = Task.create({
+        title: 'Test Task',
+        userId: 'user-123',
+      });
+
+      // Act
+      task.removeFromProject();
+
+      // Assert
+      expect(task.projectId).toBeNull();
+    });
+  });
+
+  describe('update with projectId', () => {
+    let task: Task;
+
+    beforeEach(() => {
+      task = Task.create({
+        title: 'Test Task',
+        userId: 'user-123',
+      });
+    });
+
+    it('should update projectId through update method', () => {
+      // Act
+      task.update({ projectId: 'project-789' });
+
+      // Assert
+      expect(task.projectId).toBe('project-789');
+    });
+
+    it('should clear projectId through update method', () => {
+      // Arrange
+      task.assignToProject('project-123');
+
+      // Act
+      task.update({ projectId: null });
+
+      // Assert
+      expect(task.projectId).toBeNull();
     });
   });
 
@@ -361,6 +518,7 @@ describe('Task Entity', () => {
         title: 'Test Task',
         description: 'Test description',
         userId: 'user-123',
+        projectId: 'project-456',
         priority: TaskPriority.HIGH,
         status: TaskStatus.IN_PROGRESS,
         tags: ['urgent'],
@@ -375,10 +533,12 @@ describe('Task Entity', () => {
         title: 'Test Task',
         description: 'Test description',
         userId: 'user-123',
+        projectId: 'project-456',
         priority: 'HIGH',
         status: 'IN_PROGRESS',
         dueDate: null,
         tags: ['urgent'],
+        assignedTo: null,
         createdAt: expect.any(String),
         updatedAt: expect.any(String),
       });

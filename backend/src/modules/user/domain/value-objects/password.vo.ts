@@ -56,7 +56,7 @@ export class Password {
       return this._value;
     }
 
-    const salt = await bcrypt.genSalt(10);
+    const salt = await bcrypt.genSalt(12);
     return await bcrypt.hash(this._value, salt);
   }
 

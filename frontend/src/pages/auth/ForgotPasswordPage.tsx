@@ -33,10 +33,10 @@ export function ForgotPasswordPage() {
       await api.post('/auth/forgot-password', data);
       setSent(true);
       toast.success('Password reset instructions sent!');
-    } catch (error: any) {
-      const message = error.response?.data?.message || 'Failed to send reset email';
+    } catch (error) {
+      const message = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to send reset email';
       toast.error(message);
-    } finally {
+    } finally{
       setLoading(false);
     }
   };

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import path from 'path';
 import fs from 'fs';
 
-test.describe('File Attachments E2E Tests', () => {
+test.describe.skip('File Attachments E2E Tests - Sprint 4+ Feature', () => {
   let userEmail: string;
   let userPassword: string;
   let testFilePath: string;

@@ -27,9 +27,9 @@ export function VerifyEmailPage() {
         await api.post('/auth/verify-email', { token });
         setStatus('success');
         toast.success('Email verified successfully!');
-      } catch (error: any) {
+      } catch (error) {
         setStatus('error');
-        const message = error.response?.data?.message || 'Verification failed';
+        const message = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Verification failed';
         toast.error(message);
       }
     };
@@ -47,8 +47,8 @@ export function VerifyEmailPage() {
     try {
       await api.post('/auth/resend-verification', { email });
       toast.success('Verification email sent! Please check your inbox.');
-    } catch (error: any) {
-      const message = error.response?.data?.message || 'Failed to resend email';
+    } catch (error) {
+      const message = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to resend email';
       toast.error(message);
     } finally {
       setResending(false);

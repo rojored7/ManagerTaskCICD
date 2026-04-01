@@ -11,12 +11,12 @@ export class RedisService implements OnModuleDestroy {
     console.log('Using in-memory Redis mock for development');
   }
 
-  async set(key: string, value: string, ttl?: number): Promise<void> {
+  set(key: string, value: string, ttl?: number): void {
     const expiry = ttl ? Date.now() + ttl * 1000 : undefined;
     this.cache.set(key, { value, expiry });
   }
 
-  async get(key: string): Promise<string | null> {
+  get(key: string): string | null {
     const item = this.cache.get(key);
     if (!item) return null;
 
@@ -28,15 +28,15 @@ export class RedisService implements OnModuleDestroy {
     return item.value;
   }
 
-  async del(key: string): Promise<number> {
+  del(key: string): number {
     return this.cache.delete(key) ? 1 : 0;
   }
 
-  async exists(key: string): Promise<boolean> {
+  exists(key: string): boolean {
     return this.cache.has(key);
   }
 
-  async expire(key: string, seconds: number): Promise<boolean> {
+  expire(key: string, seconds: number): boolean {
     const item = this.cache.get(key);
     if (item) {
       item.expiry = Date.now() + seconds * 1000;
@@ -45,7 +45,7 @@ export class RedisService implements OnModuleDestroy {
     return false;
   }
 
-  async ttl(key: string): Promise<number> {
+  ttl(key: string): number {
     const item = this.cache.get(key);
     if (!item || !item.expiry) return -1;
     return Math.max(0, Math.floor((item.expiry - Date.now()) / 1000));

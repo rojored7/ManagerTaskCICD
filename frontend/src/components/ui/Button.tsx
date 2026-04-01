@@ -42,8 +42,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       return (
         <span
           className={cn(buttonVariants({ variant, size, className }))}
-          ref={ref as any}
-          {...props as any}
+          ref={ref as React.Ref<HTMLButtonElement>}
+          {...(props as React.HTMLAttributes<HTMLSpanElement>)}
         >
           {children}
         </span>
@@ -66,4 +66,5 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
 Button.displayName = 'Button';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export { Button, buttonVariants };

@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import type { Task, TaskStatus, Priority } from '@/features/tasks/types/task.types';
+import type { Project } from '@/features/projects/types';
 
 // Create a custom render function that includes providers
 export function renderWithProviders(
@@ -81,6 +82,42 @@ export const createMockTasksResponse = (tasks?: any[], total?: number) => ({
   total: total ?? (tasks?.length || 2),
   page: 1,
   limit: 10,
+});
+
+// Mock project data factory
+export const createMockProject = (overrides?: Partial<Project>): Project => ({
+  id: 'project-1',
+  userId: 'user-1',
+  name: 'Test Project',
+  description: 'Test Description',
+  color: '#3B82F6',
+  icon: 'Folder',
+  isArchived: false,
+  settings: {
+    defaultView: 'list',
+    sortOrder: 'createdAt',
+    groupBy: 'none',
+    showCompletedTasks: true,
+    showSubtasks: true,
+    theme: 'light',
+  },
+  createdAt: '2024-01-15T10:00:00Z',
+  updatedAt: '2024-01-15T10:00:00Z',
+  taskCount: 0,
+  completedTaskCount: 0,
+  progress: 0,
+  ...overrides,
+});
+
+// Mock project list response
+export const createMockProjectsResponse = (projects?: any[], total?: number) => ({
+  items: projects || [
+    createMockProject({ id: 'project-1', name: 'Project 1' }),
+    createMockProject({ id: 'project-2', name: 'Project 2' }),
+  ],
+  total: total ?? (projects?.length || 2),
+  page: 1,
+  limit: 20,
 });
 
 // Wait for async operations

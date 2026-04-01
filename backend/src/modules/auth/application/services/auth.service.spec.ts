@@ -42,6 +42,10 @@ describe('AuthService', () => {
     jwtService = module.get(JwtService);
   });
 
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
   describe('register', () => {
     it('debe registrar usuario nuevo correctamente', async () => {
       const registerDto = {
@@ -253,9 +257,9 @@ describe('AuthService', () => {
     });
 
     it('debe rechazar refresh token inválido', async () => {
-      jwtService.verifyRefreshToken.mockRejectedValue(
-        new Error('Invalid refresh token'),
-      );
+      jwtService.verifyRefreshToken.mockImplementation(() => {
+        throw new Error('Invalid refresh token');
+      });
 
       const result = await service.refreshTokens('invalid-token');
 

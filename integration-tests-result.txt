@@ -1,0 +1,9 @@
+==================================================
+POST-HOOK: Integration Tests Validation
+==================================================
+
+Step 1: Verifying backend compiles...
+✅ Backend compiles
+
+Step 2: Running integration tests...
+

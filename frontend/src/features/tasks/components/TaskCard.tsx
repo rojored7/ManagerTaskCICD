@@ -29,10 +29,18 @@ export function TaskCard({
   const isOverdue = task.dueDate && new Date(task.dueDate) < new Date() && task.status !== 'DONE';
 
   // Handle both actual counts and legacy count properties
-  const attachmentsCount = task.attachments?.length || (task as any).attachmentsCount || 0;
-  const commentsCount = task.comments?.length || (task as any).commentsCount || 0;
-  const subtasksCount = task.subtasks?.length || (task as any).subtasksCount || 0;
-  const completedSubtasksCount = task.subtasks?.filter(st => st.status === 'DONE').length || (task as any).completedSubtasksCount || 0;
+  type TaskWithCounts = typeof task & {
+    attachmentsCount?: number;
+    commentsCount?: number;
+    subtasksCount?: number;
+    completedSubtasksCount?: number;
+  };
+  const taskWithCounts = task as TaskWithCounts;
+
+  const attachmentsCount = task.attachments?.length || taskWithCounts.attachmentsCount || 0;
+  const commentsCount = task.comments?.length || taskWithCounts.commentsCount || 0;
+  const subtasksCount = task.subtasks?.length || taskWithCounts.subtasksCount || 0;
+  const completedSubtasksCount = task.subtasks?.filter(st => st.status === 'DONE').length || taskWithCounts.completedSubtasksCount || 0;
 
   const handleClick = (e: React.MouseEvent) => {
     if (onClick) {
