@@ -18,12 +18,11 @@ PruebaAgents/
 
 ## old/ - Framework Antiguo (BACKUP)
 
-Contiene el framework VIEJO que había en este proyecto:
+Contiene el framework VIEJO que habia en este proyecto:
 - .claude/ (config antigua de framework)
 - scripts/ (scripts antiguos de framework)
-- 01-05.md (archivos de fase antiguos)
 
-NO modificar. Solo para referencia o recuperación.
+NO modificar. Solo para referencia o recuperacion.
 
 ---
 
@@ -33,9 +32,9 @@ Framework COMPLETO importado desde C:\Users\Itac\Proyectos\Framework
 
 Contenido:
 - 21 agents (incluye Agent 21 - Learning)
-- Scripts de automatización
+- Scripts de automatizacion
 - Sistema de aprendizaje
-- Metodología completa
+- Metodologia completa
 
 Usar para ejecutar agents:
 lanza el agente 01-product-discovery ...
@@ -45,18 +44,18 @@ lanza el agente 21-learning-agent
 
 ## proyecto/ - Task Manager MVP
 
-TODO lo del proyecto está aquí:
+TODO lo del proyecto esta aqui:
 
-Código:
+Codigo:
 - backend/ (NestJS)
 - frontend/ (React)
 - infra/, infrastructure/
 - docker-compose.yml, package.json
 
-Planificación del proyecto:
+Planificacion del proyecto:
 - 06_epics/ (epics del Task Manager)
 - 07_user_stories/ (user stories del proyecto)
-- 08_implementation_breakdown/ (breakdown técnico)
+- 08_implementation_breakdown/ (breakdown tecnico)
 - 09_sprint_plan/ (sprints del proyecto)
 
 Outputs de agents:
@@ -76,7 +75,7 @@ cd proyecto/frontend && npm run dev
 Usar agents:
 lanza el agente [XX]-[nombre] ...
 
-Ver planificación:
+Ver planificacion:
 cd proyecto/06_epics/
 cd proyecto/07_user_stories/
 cd proyecto/09_sprint_plan/

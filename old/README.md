@@ -1,20 +1,20 @@
 # old/ - Framework Antiguo (BACKUP)
 
-Este directorio contiene el FRAMEWORK ANTIGUO que había en este proyecto.
+Este directorio contiene el FRAMEWORK ANTIGUO que habia en este proyecto.
 
 ## Contenido
 
-- .claude/ - Configuración antigua de framework
-- scripts/ - Scripts antiguos de framework  
-- 01-05.md - Archivos de fase antiguos
+- .claude/ - Configuracion antigua de framework
+- scripts/ - Scripts antiguos de framework
 
 ## NO contiene
 
-NO contiene archivos del proyecto (esos están en proyecto/)
+NO contiene archivos del proyecto (esos estan en proyecto/)
+NO contiene outputs de agents (esos estan en proyecto/outputs/)
 
 ## Uso
 
-Solo para referencia o recuperación de configuraciones antiguas.
+Solo para referencia o recuperacion de configuraciones antiguas.
 NO modificar.
 
 Para usar framework, ver: framework/
